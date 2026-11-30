@@ -1,0 +1,43 @@
+<!--
+  Owner Portal — Bookings tab (fragment). DO NOT paste this file whole into
+  owner-portal.html. It is a fragment so the portal file stays owned by one
+  editor at a time (parallel builds are running on other tabs).
+  ==========================================================================
+  INSERTION SPEC — apply to ~/workspace/nocturnal-site/pages/owner-portal.html:
+  --------------------------------------------------------------------------
+  1. TAB BUTTON — inside <section id="view">, in the <div class="tabs">
+     after the Trust button (id="tabTrust", line ~126):
+       <button type="button" id="tabBookings" class="ghost" role="tab" aria-selected="false">Bookings</button>
+
+  2. PANEL — after the Trust panel's closing </div> (line 244, the line
+     after "Plan written November 16, 2026…" — the trustData div opened
+     at line 194; insert the panel between that </div> and the
+     "<p class=\"muted\">Same numbers as the front door ticker…" line):
+       <div id="bookingsData" class="hidden" role="tabpanel"><p class="muted">Loading bookings…</p></div>
+
+  3. TAB WIRING — in the portal <script>, extend the TAB_IDS map (line ~357):
+       var TAB_IDS = {hq:['tabHq','hqData'], overview:['tabOverview','ownerData'], map:['tabMap','mapData'], team:['tabTeam','teamData'], data:['tabData','dataData'], trust:['tabTrust','trustData'], bookings:['tabBookings','bookingsData']};
+     and add, next to the other tab listeners (after the tabTrust listener):
+       document.getElementById('tabBookings').addEventListener('click', function(){ showTab('bookings'); });
+     and inside showTab(which), next to the other lazy loaders:
+       if(which === 'bookings') loadBookings();
+     (loadBookings is defined in portal-bookings.js; it no-ops safely if the
+     table is missing, and showTab already toggles the panel + button state
+     from TAB_IDS, so no other change is needed.)
+
+  4. SCRIPT TAG — just before the portal's closing </script> is NOT right;
+     add after the portal's own <script> block ends, before </body>:
+       <script src="portal-bookings.js"></script>
+     portal-bookings.js reads window.sb (the portal's Supabase client) and
+     the owner's session token — it never holds a key of its own. It reuses
+     the portal's esc() helper when present and falls back to its own.
+  ==========================================================================
+  STYLE: reuses the portal's existing classes (.tabs button, .card,
+  .roster-table, .muted, .hidden, .chip-style status). No new CSS needed.
+-->
+
+<!-- 1. TAB BUTTON (insert after #tabTrust inside .tabs) -->
+<button type="button" id="tabBookings" class="ghost" role="tab" aria-selected="false">Bookings</button>
+
+<!-- 2. PANEL (insert after the #trustData panel, inside #view) -->
+<div id="bookingsData" class="hidden" role="tabpanel"><p class="muted">Loading bookings…</p></div>

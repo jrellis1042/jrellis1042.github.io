@@ -1,0 +1,93 @@
+<!-- ================================================================
+  PIPELINE TAB FRAGMENT — Kanban board for the owner portal
+  (GoHighLevel steal #2: visual pipeline board, $0 build)
+  ----------------------------------------------------------------
+  DO NOT paste this whole file into owner-portal.html. It has four
+  pieces, each going to a different place (another agent is editing the
+  same file for a different tab — merge by hand, piece by piece):
+    A. <style> block  -> inside the portal's existing <style>...</style>
+    B. Tab button     -> inside <div class="tabs" role="tablist">,
+                         AFTER the Trust button (id="tabTrust")
+    C. Panel div      -> inside <section id="view">, AFTER the Trust
+                         panel (<div id="trustData" ...>...</div>)
+    D. PATCH + script -> the TAB_IDS/showTab/listener patch goes in the
+                         portal's inline <script>; then add
+                         <script src="portal-pipeline.js"></script>
+                         immediately BEFORE </body>, AFTER the portal's
+                         own inline <script> (portal-pipeline.js uses
+                         the portal's `sb` Supabase client).
+  Board logic lives in portal-pipeline.js — this file is markup + CSS.
+  No external asset refs anywhere in this fragment.
+  ================================================================ -->
+
+<!-- ============ A. CSS — paste inside the portal <style> block ============ -->
+<style>
+/* Pipeline kanban board — matches portal palette (#ff2e88 / #ffd75e). */
+.pipeline-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:.75rem 0}
+.pipeline-bar select{background:#101018;color:#f4f2ee;border:1px solid #555;border-radius:10px;padding:.5rem;font-family:Manrope,system-ui,sans-serif}
+.pipeline-note{font-size:.85rem;color:#bbb}
+.pipeline-board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start;-webkit-overflow-scrolling:touch}
+.pipeline-col{flex:0 0 264px;min-width:264px;max-width:264px;background:#101018;border:1px solid #333;border-radius:18px;padding:.75rem}
+.pipeline-col h3{margin:.1rem 0 .5rem;font-size:.95rem;color:#ffd75e}
+.pipeline-col h3 .count{color:#bbb;font-weight:400}
+.pipeline-col.drag-over{border-color:#ff2e88;box-shadow:0 0 0 1px #ff2e88 inset}
+.pipeline-cards{min-height:60px;display:flex;flex-direction:column;gap:8px}
+.pipeline-card{background:#1b1b28;border:1px solid #444;border-radius:12px;padding:.6rem .7rem;cursor:grab;font-size:.88rem}
+.pipeline-card:active{cursor:grabbing}
+.pipeline-card.dragging{opacity:.45}
+.pipeline-card .card-title{font-weight:700;color:#fff}
+.pipeline-card .card-org{color:#bbb;font-size:.82rem}
+.pipeline-card .card-meta{color:#bbb;font-size:.78rem;margin-top:.25rem}
+.pipeline-card.pending{border-color:#ffd75e;border-style:dashed}
+.pipeline-badge{display:inline-block;margin-top:.35rem;padding:.1rem .5rem;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.04em}
+.pipeline-badge.pending{background:#ffd75e;color:#111}
+.pipeline-badge.setup{background:transparent;color:#ffd75e;border:1px solid #ffd75e}
+</style>
+
+<!-- ============ B. TAB BUTTON — paste after the Trust button ============ -->
+<button type="button" id="tabPipeline" class="ghost" role="tab" aria-selected="false">Pipeline</button>
+
+<!-- ============ C. PANEL — paste after the Trust panel (trustData) ============ -->
+<div id="pipelineData" class="hidden" role="tabpanel">
+  <h2>Pipeline — Deals on the Board</h2>
+  <p class="muted">Drag a deal from one stage to the next. A move is only a
+  request until the CRM confirms it — moved cards stay badged
+  <b>PENDING</b> until the applier applies them (every few minutes), then
+  the badge clears on the next snapshot refresh. Nothing here is ever
+  shown as done before the CRM says so.</p>
+  <div class="pipeline-bar">
+    <label for="pipelineSelect" class="muted">Pipeline</label>
+    <select id="pipelineSelect"></select>
+    <span id="pipelineMeta" class="pipeline-note">Loading the board…</span>
+    <button type="button" id="pipelineRefresh" class="ghost">Refresh</button>
+  </div>
+  <div id="pipelineSetup" class="pipeline-note hidden"></div>
+  <div id="pipelineBoard" class="pipeline-board" aria-label="Pipeline board"></div>
+</div>
+
+<!-- ============ D. PORTAL PATCH — apply by hand to owner-portal.html ============
+  1. TAB_IDS — extend the existing line:
+     OLD:
+       var TAB_IDS = {hq:['tabHq','hqData'], overview:['tabOverview','ownerData'], map:['tabMap','mapData'], team:['tabTeam','teamData'], data:['tabData','dataData'], trust:['tabTrust','trustData']};
+     NEW (append pipeline entry):
+       var TAB_IDS = {hq:['tabHq','hqData'], overview:['tabOverview','ownerData'], map:['tabMap','mapData'], team:['tabTeam','teamData'], data:['tabData','dataData'], trust:['tabTrust','trustData'], pipeline:['tabPipeline','pipelineData']};
+
+  2. showTab — add one line after the trust line:
+       if(which === 'trust') loadTrustTab();
+     NEW:
+       if(which === 'trust') loadTrustTab();
+       if(which === 'pipeline') loadPipelineTab();
+
+  3. Listeners — add after the Trust listener line:
+       document.getElementById('tabTrust').addEventListener('click', function(){ showTab('trust'); });
+     NEW:
+       document.getElementById('tabTrust').addEventListener('click', function(){ showTab('trust'); });
+       document.getElementById('tabPipeline').addEventListener('click', function(){ showTab('pipeline'); });
+
+  4. Script include — add immediately BEFORE </body>, AFTER the portal's
+     own inline <script> block:
+       <script src="portal-pipeline.js"></script>
+  loadPipelineTab() is defined in portal-pipeline.js (window scope). If
+  the script has not loaded, showTab's call is guarded — the tab still
+  opens, it just shows the loading line until the script arrives.
+  ======================================================================== -->

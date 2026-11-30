@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "generated_at_utc": "2026-11-30T04:22:24Z",
+  "generated_at_local": "2026-11-30T04:22:24 UTC",
+  "source_account": "joshua.ellis.staffing@gmail.com",
+  "note": "Read-only v1. Facebook Page inbox is not readable via the Facebook CLI — open it in Facebook to reply. Google Voice texts appear here only when Voice email notifications are on; otherwise open Voice directly.",
+  "counts": {
+    "email": 10,
+    "facebook": 0,
+    "voice": 0,
+    "total": 10,
+    "unread": 10
+  },
+  "channels": {
+    "email": {
+      "label": "Email",
+      "available": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox",
+      "note": "Recent business-inbox threads, last 7 days."
+    },
+    "facebook": {
+      "label": "Facebook Page",
+      "available": false,
+      "deep_link": "https://www.facebook.com/1401264826410238/inbox/",
+      "note": "The Facebook CLI cannot read the Page inbox (no inbox/conversations command). Open the Page inbox in Facebook to read and reply."
+    },
+    "voice": {
+      "label": "Google Voice",
+      "available": true,
+      "deep_link": "https://voice.google.com/u/0/messages",
+      "note": "Texts/voicemails forwarded to Gmail as notifications, last 30 days. None arrived in that window — open Voice directly for the live inbox."
+    }
+  },
+  "threads": [
+    {
+      "channel": "email",
+      "id": "1a229bd48fe7532e",
+      "sender": "Cash App",
+      "subject": "Your $22.85 payment at PlayStation Store was declined",
+      "snippet": "PlayStation Store Cash App Pay $22.85 Payment details Payment amount $22.85 Declined Purchase from PlayStation Store Payment source Cash...",
+      "time_utc": "2026-11-29T23:56:40.000Z",
+      "time_local": "2026-11-29T18:56:40.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a229bd48fe7532e"
+    },
+    {
+      "channel": "email",
+      "id": "1a227dbbc90d9d7a",
+      "sender": "Kajabi",
+      "subject": "24 hours left for 30% off Kajabi.",
+      "snippet": "The offer ends tomorrow, November 30. ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌...",
+      "time_utc": "2026-11-29T15:10:40.000Z",
+      "time_local": "2026-11-29T10:10:40.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a227dbbc90d9d7a"
+    },
+    {
+      "channel": "email",
+      "id": "1a227d65419218ec",
+      "sender": "Base44",
+      "subject": "Big plans? Get 30% off this Cyber Monday",
+      "snippet": "Build bigger and save all year long | Ends soon ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌  ͏ ‌...",
+      "time_utc": "2026-11-29T15:04:15.000Z",
+      "time_local": "2026-11-29T10:04:15.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a227d65419218ec"
+    },
+    {
+      "channel": "email",
+      "id": "1a22615d0f05a16b",
+      "sender": "LinkedIn",
+      "subject": "Digraj Singh Rajput, Co-Founder and CEO, is popular in your network",
+      "snippet": "See your recommendations ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏...",
+      "time_utc": "2026-11-29T06:54:53.000Z",
+      "time_local": "2026-11-29T01:54:53.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a22615d0f05a16b"
+    },
+    {
+      "channel": "email",
+      "id": "1a224cee82f5866e",
+      "sender": "InfinityFree",
+      "subject": "if0_43083969 (Website for Nocturnalstaffing.site.je) is suspended for inactivity!",
+      "snippet": "InfinityFree Hi, Your InfinityFree account if0_43083969 (Website for Nocturnalstaffing.site.je) has been suspended for inactivity. Your a...",
+      "time_utc": "2026-11-29T00:57:49.000Z",
+      "time_local": "2026-11-28T19:57:49.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a224cee82f5866e"
+    },
+    {
+      "channel": "email",
+      "id": "1a224a2213704319",
+      "sender": "LinkedIn",
+      "subject": "You have 1 new invitation",
+      "snippet": "You have 1 new invitation ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏...",
+      "time_utc": "2026-11-29T00:08:54.000Z",
+      "time_local": "2026-11-28T19:08:54.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a224a2213704319"
+    },
+    {
+      "channel": "email",
+      "id": "1a22493a577884f6",
+      "sender": "Cash App",
+      "subject": "Your $22.85 payment at PlayStation Store was declined",
+      "snippet": "PlayStation Store Cash App Pay $22.85 Payment details Payment amount $22.85 Declined Purchase from PlayStation Store Payment source Cash...",
+      "time_utc": "2026-11-28T23:53:05.000Z",
+      "time_local": "2026-11-28T18:53:05.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a22493a577884f6"
+    },
+    {
+      "channel": "email",
+      "id": "1a2243faff168bf8",
+      "sender": "ChatGPT",
+      "subject": "4 new image styles to try",
+      "snippet": "Newspaper or film strip? ChatGPT See your photos in a new way Pick an idea below and see what's possible. Newspaper Try it Film strip Try...",
+      "time_utc": "2026-11-28T22:21:21.000Z",
+      "time_local": "2026-11-28T17:21:21.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a2243faff168bf8"
+    },
+    {
+      "channel": "email",
+      "id": "1a2207f23a59c76c",
+      "sender": "Cash App",
+      "subject": "You spent $14 at Hard Rock Bet",
+      "snippet": "Hard Rock Bet Today at 11:52 PM $14.00 Transaction details Pending The merchant is finalizing this purchase. Once that's complete, the am...",
+      "time_utc": "2026-11-28T04:52:12.000Z",
+      "time_local": "2026-11-27T23:52:12.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a2207f23a59c76c"
+    },
+    {
+      "channel": "email",
+      "id": "1a2203646eb7197f",
+      "sender": "Cash App",
+      "subject": "You withdrew $25.99 from an ATM at Pai Atm. You were charged $3.49 by the ATM operator and $2.50 by Cash App.",
+      "snippet": "ATM Withdrawal Today at 10:32 PM $25.99 Transaction details Complete My Cash Payment method Cash App Card Withdrawal details Amount withd...",
+      "time_utc": "2026-11-28T03:32:37.000Z",
+      "time_local": "2026-11-27T22:32:37.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a2203646eb7197f"
+    }
+  ]
+}

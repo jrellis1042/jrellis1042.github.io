@@ -1,0 +1,57 @@
+<!--
+  UNIFIED CONVERSATIONS INBOX v1 — portal fragment (READ-ONLY)
+  ============================================================
+  Do NOT edit owner-portal.html directly from this file. This fragment
+  holds the exact markup to paste in, in three pieces (see INSERTION SPEC
+  at the bottom). portal-inbox.js registers the tab with the portal's
+  existing showTab() — no change to the portal's inline script is needed.
+
+  PIECE 1 — TAB BUTTON: paste after the Trust tab button (line 126).
+  PIECE 2 — TAB PANEL: paste after the closing </div> of the trustData
+            panel (line 244), before the "Same numbers as the front door
+            ticker" paragraph.
+  PIECE 3 — SCRIPT TAG: paste after the portal's closing </script>
+            (line 886), before </body> (line 887):
+              <script src="portal-inbox.js"></script>
+
+  INSERTION SPEC (exact anchors, owner-portal.html sha256
+  623710f4e7579e96bdc4d54f6d9c267348ff8c1c999c60cea15633bc4d2e8777,
+  verified identical to live 2026-11-30):
+    1. Button — after this line:
+         <button type="button" id="tabTrust" class="ghost" role="tab" aria-selected="false">Trust</button>
+    2. Panel — after the trustData panel's closing </div>, i.e. after the
+       line "<p class=\"muted\">Plan written November 16, 2026. This tab
+       refreshes when the plan updates — a plan change means a redeploy.</p>"
+       followed by "</div>", and before:
+         <p class="muted">Same numbers as the front door ticker. Rosters, approvals, daily takes, and Ask Juju live in House Command in the Nocturnal app.</p>
+    3. Script — after the portal's final "</script>" and before "</body>".
+-->
+
+<!-- ============ PIECE 1 — TAB BUTTON ============ -->
+<button type="button" id="tabInbox" class="ghost" role="tab" aria-selected="false">Inbox</button>
+
+<!-- ============ PIECE 2 — TAB PANEL ============ -->
+<div id="inboxData" class="hidden" role="tabpanel">
+<style>
+#inboxData .inbox-meta{font-size:.85rem}
+#inboxData .inbox-chan{margin:1rem 0 .25rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#inboxData .inbox-chan h3{margin:0;font-size:1rem}
+#inboxData .inbox-chan a{font-size:.85rem;font-weight:700;white-space:nowrap}
+#inboxData .inbox-row{display:block;border-bottom:1px solid #222;padding:.6rem .1rem;text-decoration:none;color:inherit}
+#inboxData .inbox-row:hover{background:rgba(255,255,255,.03)}
+#inboxData .inbox-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#inboxData .inbox-sender{font-weight:600;color:#fff}
+#inboxData .inbox-row.inbox-unread .inbox-sender{font-weight:800}
+#inboxData .inbox-dot{color:#ff2e88;font-weight:800}
+#inboxData .inbox-time{margin-left:auto;font-size:.8rem;color:#bbb;white-space:nowrap}
+#inboxData .inbox-subj{font-size:.92rem;margin:.15rem 0 0}
+#inboxData .inbox-snip{font-size:.85rem;color:#bbb;margin:.15rem 0 0}
+#inboxData .inbox-badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;border:1px solid #555;border-radius:999px;padding:.05rem .45rem;color:#ffd75e}
+#inboxData .inbox-reply{font-size:.82rem;font-weight:700;color:#ff2e88}
+@media (max-width:520px){#inboxData .inbox-time{margin-left:0}}
+</style>
+<h2>Conversations — One Inbox</h2>
+<p class="muted">Read-only v1. Email, Facebook Page messages, and Google Voice texts in one place. Replies happen in the native app — tap a thread to open it where it lives. Nothing here sends, marks read, or deletes.</p>
+<div id="inboxBody"><p class="muted">Loading the inbox…</p></div>
+<p><button id="inboxRefresh" type="button" class="ghost">Refresh inbox</button></p>
+</div>

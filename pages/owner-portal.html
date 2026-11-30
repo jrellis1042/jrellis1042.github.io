@@ -87,6 +87,26 @@
 .suggest-item .suggest-status{color:#ffd75e;font-weight:700}
 .irene-fab{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ff2e88,#ff6a3d);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(255,46,136,.5);cursor:pointer;border:0;z-index:50;padding:0}
 .irene-fab span{font-size:.62rem;font-weight:800;position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);color:#f4f2ee;letter-spacing:.05em;white-space:nowrap}
+/* Pipeline kanban board — matches portal palette (#ff2e88 / #ffd75e). */
+.pipeline-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:.75rem 0}
+.pipeline-bar select{background:#101018;color:#f4f2ee;border:1px solid #555;border-radius:10px;padding:.5rem;font-family:Manrope,system-ui,sans-serif}
+.pipeline-note{font-size:.85rem;color:#bbb}
+.pipeline-board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start;-webkit-overflow-scrolling:touch}
+.pipeline-col{flex:0 0 264px;min-width:264px;max-width:264px;background:#101018;border:1px solid #333;border-radius:18px;padding:.75rem}
+.pipeline-col h3{margin:.1rem 0 .5rem;font-size:.95rem;color:#ffd75e}
+.pipeline-col h3 .count{color:#bbb;font-weight:400}
+.pipeline-col.drag-over{border-color:#ff2e88;box-shadow:0 0 0 1px #ff2e88 inset}
+.pipeline-cards{min-height:60px;display:flex;flex-direction:column;gap:8px}
+.pipeline-card{background:#1b1b28;border:1px solid #444;border-radius:12px;padding:.6rem .7rem;cursor:grab;font-size:.88rem}
+.pipeline-card:active{cursor:grabbing}
+.pipeline-card.dragging{opacity:.45}
+.pipeline-card .card-title{font-weight:700;color:#fff}
+.pipeline-card .card-org{color:#bbb;font-size:.82rem}
+.pipeline-card .card-meta{color:#bbb;font-size:.78rem;margin-top:.25rem}
+.pipeline-card.pending{border-color:#ffd75e;border-style:dashed}
+.pipeline-badge{display:inline-block;margin-top:.35rem;padding:.1rem .5rem;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.04em}
+.pipeline-badge.pending{background:#ffd75e;color:#111}
+.pipeline-badge.setup{background:transparent;color:#ffd75e;border:1px solid #ffd75e}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,6 +144,9 @@
   <button type="button" id="tabTeam" class="ghost" role="tab" aria-selected="false">Team</button>
   <button type="button" id="tabData" class="ghost" role="tab" aria-selected="false">Data</button>
   <button type="button" id="tabTrust" class="ghost" role="tab" aria-selected="false">Trust</button>
+  <button type="button" id="tabInbox" class="ghost" role="tab" aria-selected="false">Inbox</button>
+  <button type="button" id="tabPipeline" class="ghost" role="tab" aria-selected="false">Pipeline</button>
+  <button type="button" id="tabBookings" class="ghost" role="tab" aria-selected="false">Bookings</button>
 </div>
 <div id="hqData" role="tabpanel"><p class="muted">Loading Nocturnal HQ…</p></div>
 <div id="ownerData" class="hidden" role="tabpanel"><p class="muted">Loading the live numbers…</p></div>
@@ -243,6 +266,47 @@
 <p><b>Decisions still owed:</b> Track A amount and premium (Phase 2 numbers); term vs. permanent; beneficiary design; reopen the LLC (opens Track B); Tye's place; agent and carrier. No agent or carrier is named anywhere in the plan.</p>
 <p class="muted">Plan written November 16, 2026. This tab refreshes when the plan updates — a plan change means a redeploy.</p>
 </div>
+<div id="inboxData" class="hidden" role="tabpanel">
+<style>
+#inboxData .inbox-meta{font-size:.85rem}
+#inboxData .inbox-chan{margin:1rem 0 .25rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#inboxData .inbox-chan h3{margin:0;font-size:1rem}
+#inboxData .inbox-chan a{font-size:.85rem;font-weight:700;white-space:nowrap}
+#inboxData .inbox-row{display:block;border-bottom:1px solid #222;padding:.6rem .1rem;text-decoration:none;color:inherit}
+#inboxData .inbox-row:hover{background:rgba(255,255,255,.03)}
+#inboxData .inbox-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#inboxData .inbox-sender{font-weight:600;color:#fff}
+#inboxData .inbox-row.inbox-unread .inbox-sender{font-weight:800}
+#inboxData .inbox-dot{color:#ff2e88;font-weight:800}
+#inboxData .inbox-time{margin-left:auto;font-size:.8rem;color:#bbb;white-space:nowrap}
+#inboxData .inbox-subj{font-size:.92rem;margin:.15rem 0 0}
+#inboxData .inbox-snip{font-size:.85rem;color:#bbb;margin:.15rem 0 0}
+#inboxData .inbox-badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;border:1px solid #555;border-radius:999px;padding:.05rem .45rem;color:#ffd75e}
+#inboxData .inbox-reply{font-size:.82rem;font-weight:700;color:#ff2e88}
+@media (max-width:520px){#inboxData .inbox-time{margin-left:0}}
+</style>
+<h2>Conversations — One Inbox</h2>
+<p class="muted">Read-only v1. Email, Facebook Page messages, and Google Voice texts in one place. Replies happen in the native app — tap a thread to open it where it lives. Nothing here sends, marks read, or deletes.</p>
+<div id="inboxBody"><p class="muted">Loading the inbox…</p></div>
+<p><button id="inboxRefresh" type="button" class="ghost">Refresh inbox</button></p>
+</div>
+<div id="pipelineData" class="hidden" role="tabpanel">
+  <h2>Pipeline — Deals on the Board</h2>
+  <p class="muted">Drag a deal from one stage to the next. A move is only a
+  request until the CRM confirms it — moved cards stay badged
+  <b>PENDING</b> until the applier applies them (every few minutes), then
+  the badge clears on the next snapshot refresh. Nothing here is ever
+  shown as done before the CRM says so.</p>
+  <div class="pipeline-bar">
+    <label for="pipelineSelect" class="muted">Pipeline</label>
+    <select id="pipelineSelect"></select>
+    <span id="pipelineMeta" class="pipeline-note">Loading the board…</span>
+    <button type="button" id="pipelineRefresh" class="ghost">Refresh</button>
+  </div>
+  <div id="pipelineSetup" class="pipeline-note hidden"></div>
+  <div id="pipelineBoard" class="pipeline-board" aria-label="Pipeline board"></div>
+</div>
+<div id="bookingsData" class="hidden" role="tabpanel"><p class="muted">Loading bookings…</p></div>
 <p class="muted">Same numbers as the front door ticker. Rosters, approvals, daily takes, and Ask Juju live in House Command in the Nocturnal app.</p>
 <p><button id="out" type="button" class="ghost">Sign out</button></p>
 <button id="ireneFab" type="button" class="irene-fab" title="Irene — send an idea to Juju" aria-label="Irene — send an idea to Juju">💬<span>Irene</span></button>
@@ -354,7 +418,7 @@ function renderOwner(snap, pub){
   }
   el.innerHTML = html || '<p class="muted">Numbers unavailable right now — reload the page.</p>';
 }
-var TAB_IDS = {hq:['tabHq','hqData'], overview:['tabOverview','ownerData'], map:['tabMap','mapData'], team:['tabTeam','teamData'], data:['tabData','dataData'], trust:['tabTrust','trustData']};
+var TAB_IDS = {hq:['tabHq','hqData'], overview:['tabOverview','ownerData'], map:['tabMap','mapData'], team:['tabTeam','teamData'], data:['tabData','dataData'], trust:['tabTrust','trustData'], inbox:['tabInbox','inboxData'], pipeline:['tabPipeline','pipelineData'], bookings:['tabBookings','bookingsData']};
 function showTab(which){
   Object.keys(TAB_IDS).forEach(function(k){
     var on = k === which;
@@ -367,6 +431,8 @@ function showTab(which){
   if(which === 'map') renderMap();
   if(which === 'data') loadDataTab();
   if(which === 'trust') loadTrustTab();
+  if(which === 'pipeline') loadPipelineTab();
+  if(which === 'bookings') loadBookings();
 }
 document.getElementById('tabHq').addEventListener('click', function(){ showTab('hq'); });
 document.getElementById('tabOverview').addEventListener('click', function(){ showTab('overview'); });
@@ -374,6 +440,8 @@ document.getElementById('tabMap').addEventListener('click', function(){ showTab(
 document.getElementById('tabTeam').addEventListener('click', function(){ showTab('team'); });
 document.getElementById('tabData').addEventListener('click', function(){ showTab('data'); });
 document.getElementById('tabTrust').addEventListener('click', function(){ showTab('trust'); });
+document.getElementById('tabPipeline').addEventListener('click', function(){ showTab('pipeline'); });
+document.getElementById('tabBookings').addEventListener('click', function(){ showTab('bookings'); });
 
 /* Data tab: live strip from the snapshot already fetched by loadOwner,
    plus the suggestion box (Supabase portal_suggestions: anon INSERT,
@@ -884,5 +952,8 @@ document.getElementById('setpw').addEventListener('click', async function(){
   });
 })();
 </script>
+<script src="portal-inbox.js"></script>
+<script src="portal-pipeline.js"></script>
+<script src="portal-bookings.js"></script>
 </body>
 </html>
