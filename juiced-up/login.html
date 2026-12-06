@@ -369,6 +369,15 @@ color:var(--ink);
 .foot-col a:hover{ color:var(--gold); }
 .foot-base{ margin-top:48px; padding-top:24px; border-top:1px solid var(--line); display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between; align-items:center; color:var(--ink-faint); font-size:13.5px; }
 .foot-base .holdings{ font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:12.5px; }
+      .owners-login-tab{
+        display:flex; align-items:center; justify-content:center; text-align:center;
+        min-height:44px; margin-top:20px; padding:12px 16px;
+        border:1px solid var(--gold); border-radius:10px;
+        color:var(--gold); text-decoration:none;
+        font-weight:800; font-size:14px; letter-spacing:.14em; text-transform:uppercase;
+      }
+      .owners-login-tab:hover{ background:rgba(255,201,60,.08); color:var(--gold); }
+
 
 /* Juice — floating AI helper (Juiced Up mascot). Mirrors Eddie on Staffing. */
 .juice-fab{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ff2e88,#ff6a3d);color:white;border:none;border-radius:999px;padding:12px 16px 12px 12px;font-weight:900;box-shadow:0 14px 34px rgba(0,0,0,.45);cursor:pointer;font-family:inherit}
@@ -1000,6 +1009,7 @@ startTimer();
           <span class="holdings">Part of Nocturnal Holdings</span>
           <a href="/pages/owner-portal.html" style="color:var(--ink-faint)">Owner</a>
         </div>
+        <a class="owners-login-tab" href="/pages/owner-portal.html">Owners Login</a>
       </div>
     </footer>
 
