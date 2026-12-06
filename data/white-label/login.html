@@ -99,10 +99,20 @@
 .hs-item:focus-visible{outline:2px solid var(--bar-accent,#d8a94e);outline-offset:1px}
 .hs-item.active{color:var(--bar-accent,#d8a94e);font-weight:700;text-shadow:0 0 10px color-mix(in srgb,var(--bar-accent,#d8a94e) 80%,transparent)}
 .hs-item.active img{border-color:var(--bar-accent,#d8a94e);box-shadow:0 0 16px color-mix(in srgb,var(--bar-accent,#d8a94e) 80%,transparent)}
+@media(max-width:600px){
+  /* Phone: hide the per-item count so names + icons fit; scroll instead of clipping. */
+  .hs-topbar{margin:8px 8px;padding:6px;gap:6px}
+  .hs-menu-tab{padding:6px 9px;font-size:12px}
+  .hs-item .hs-count{display:none}
+  .hs-switcher{overflow-x:auto;scrollbar-width:none;scroll-padding:0 8px}
+  .hs-switcher::-webkit-scrollbar{display:none}
+  .hs-item{flex:0 0 auto;min-width:52px;padding:6px 4px}
+}
+
 
 /* Billboard ticker — real store counts only. */
 .ticker{max-width:1060px; margin:6px auto 0; padding:0 24px;}
-.ticker-in{overflow:hidden; border:1px solid rgba(255,184,28,.55); border-radius:14px; background:rgba(255,255,255,.04); padding:11px 0;}
+.ticker-in{overflow:hidden; border:1px solid rgba(255,184,28,.55); border-radius:14px; background:rgba(255,255,255,.04); padding:11px 0; -webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent); mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);}
 .ticker-track{display:inline-flex; gap:0; white-space:nowrap; animation:tick 36s linear infinite; will-change:transform;}
 .ticker-track span{font-size:.86rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2); padding:0 18px;}
 .ticker-track span b{color:var(--gold);}
@@ -172,6 +182,12 @@
 .gate-list li::before{content:"○"; width:22px; height:22px; border-radius:50%; border:1px solid rgba(255,184,28,.6); color:var(--gold); display:grid; place-items:center; font-size:12px; font-weight:900; flex:none; margin-top:1px;}
 .gate-list li b{color:#fff;}
 .gate-list li.done::before{content:"✓"; background:rgba(45,212,191,.18); border-color:transparent; color:var(--pink);}
+/* Exclusion lists — ✕, never the green ✓ of the positive lists. */
+.xlist{list-style:none; margin:0; padding:0; display:grid; gap:9px;}
+.xlist li{display:flex; gap:10px; font-size:.93rem; align-items:flex-start; color:var(--ink2); line-height:1.5;}
+.xlist li::before{content:"✕"; width:22px; height:22px; border-radius:50%; background:rgba(255,138,128,.16); color:#FF8A80; display:grid; place-items:center; font-size:11px; font-weight:900; flex:none; margin-top:1px;}
+.xlist li b{color:#fff;}
+
 </style>
 </head>
 <body>
@@ -393,7 +409,7 @@
     </section>
     <section class="panel" style="margin-bottom:0">
       <h2>What stays Nocturnal&rsquo;s</h2>
-      <ul class="checklist">
+      <ul class="xlist">
         <li><span><b>Sourcing, verifying, and refreshing</b> every venue record</span></li>
         <li><span><b>The full store</b> beyond any one partner&rsquo;s territory</span></li>
         <li><span><b>Which partners get which territories</b></span></li>
