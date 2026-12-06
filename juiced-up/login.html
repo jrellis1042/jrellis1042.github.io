@@ -220,13 +220,46 @@ color:var(--ink);
         position:absolute; left:20px; bottom:18px; z-index:2;
         font-weight:800; letter-spacing:.16em; text-transform:uppercase; font-size:12.5px; color:#fff;
       }
-.jd-marketing .slide-dots{ display:flex; gap:8px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+.jd-marketing .slide-dots{ display:flex; gap:6px; justify-content:center; margin:14px auto 0; padding:8px 12px; width:fit-content; max-width:100%; flex-wrap:wrap; background:rgba(8,8,13,.55); border:1px solid rgba(255,184,28,.22); border-radius:999px; }
 .jd-marketing .slide-dots button{
-        width:36px; height:36px; border-radius:50%; border:none; background:transparent; cursor:pointer;
+        width:28px; height:28px; border-radius:50%; border:none; background:transparent; cursor:pointer;
         display:flex; align-items:center; justify-content:center; padding:0;
       }
-.jd-marketing .slide-dots button span{ width:9px; height:9px; border-radius:50%; background:var(--line); transition:background .2s, transform .2s; }
-.jd-marketing .slide-dots button.active span{ background:var(--neon); transform:scale(1.35); }
+.jd-marketing .slide-dots button span{ width:8px; height:8px; border-radius:999px; background:rgba(255,255,255,.30); transition:width .25s ease, background .25s ease, box-shadow .25s ease; }
+.jd-marketing .slide-dots button.active span{ width:22px; background:linear-gradient(90deg,#ffc93c,#ff8a2a); box-shadow:0 0 12px rgba(255,184,28,.7); transform:none; }
+      .jd-marketing .slide-dots button:focus-visible{ outline:2px solid #ffb81c; outline-offset:2px; }
+      /* ——— PHONE FIT FIX (2026-12-06): the 18 photos are mostly portrait (0.54–0.75)
+             and all 6 videos are 9:16, but the frame was a wide 4/3.4 with cover —
+             on phones over half of a portrait shot was cropped away. On phones the
+             frame goes portrait (4/5) and media fits entirely inside it, so no
+             subject is ever cut. Desktop is untouched. ——— */
+      @media (max-width:640px){
+        .slideshow, .jd-marketing .slideshow{ aspect-ratio:4/5; }
+        .slide img, .slide video, .jd-marketing .slide img, .jd-marketing .slide video{ object-fit:contain; }
+      }
+      /* ——— TV STATIC (2026-12-06): faint animated grain over the hero at all times,
+             plus a brief static burst on every slide change. CSS-only (SVG turbulence
+             tile), no assets; off under prefers-reduced-motion. The overlay sits at
+             z-index 1 — above slide media, below caption (2), count (3), progress (4)
+             and Prev/Next (5) — and never intercepts taps. ——— */
+      .slideshow .hero-static{
+        position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.06;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+        background-size:140px 140px;
+        animation:heroStatic .8s steps(4) infinite;
+        transition:opacity .12s ease;
+      }
+      .slideshow.static-burst .hero-static{ opacity:.38; animation-duration:.26s; }
+      @keyframes heroStatic{
+        0%{ background-position:0 0; }
+        25%{ background-position:-46px 32px; }
+        50%{ background-position:38px -52px; }
+        75%{ background-position:-28px -24px; }
+        100%{ background-position:0 0; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .slideshow .hero-static{ display:none; }
+      }
 .jd-marketing .sec-head{ max-width:720px; }
 .jd-marketing .sec-head h2{ font-size:clamp(34px,4.4vw,54px); text-transform:uppercase; }
 .jd-marketing .sec-head .lede{ margin-top:14px; }
@@ -623,6 +656,7 @@ color:var(--ink);
               </div>
               <div class="slide-count"><span id="heroCur">01</span> / 24</div>
               <div class="slide-prog" aria-hidden="true"><i id="slideProg"></i></div>
+            <div class="hero-static" aria-hidden="true"></div>
             
             </div>
             <div class="slide-dots" id="slideDots" aria-label="Choose a photo"></div>
@@ -1493,7 +1527,19 @@ var NocturnalAuth = (function(){
           prog.style.transition = 'none';
           prog.style.width = w;
         }
+                var _burstT = null;
+        function staticBurst() {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var sh = document.getElementById('slideshow');
+          if (!sh) return;
+          if (_burstT) window.clearTimeout(_burstT);
+          sh.classList.remove('static-burst');
+          void sh.offsetWidth;
+          sh.classList.add('static-burst');
+          _burstT = window.setTimeout(function(){ sh.classList.remove('static-burst'); }, 260);
+        }
         function go(i) {
+          staticBurst();
           setVideo(current, false);
           slides[current].classList.remove('active');
           dots[current].classList.remove('active');
