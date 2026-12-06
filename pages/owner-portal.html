@@ -345,18 +345,16 @@ function closeView(){
   document.getElementById('reset').classList.add('hidden');
   document.getElementById('login').classList.remove('hidden');
 }
-/* Owner gate: this portal is owners only. A session counts as owner when
-   user_metadata.owner === true OR user_metadata.lanes includes 'owner'.
-   A non-owner is refused the view but NOT signed out — their tokens may be
-   shared with a business-page session, and signing out would log them out
-   there too. */
-var OWNER_ONLY_MSG = 'This portal is for Nocturnal owners only. Your account does not have owner access. If you should have it, ask an owner to add it to your account.';
+/* Owner gate: this portal is owners only. Access is by EMAIL ALLOWLIST —
+   only the two owner emails below may open it. user_metadata is NOT
+   trusted: any signed-in user can set their own metadata, so the old
+   metadata check (owner === true / lanes includes 'owner') was
+   self-grantable and offered no protection. */
+var OWNER_EMAILS = ['jrellis1042@gmail.com', 'tyemiller19@outlook.com'];
+var OWNER_ONLY_MSG = 'This portal is for Nocturnal owners only. Your account does not have owner access. If you should have it, ask an owner to add your email to the owner list.';
 function isOwner(user){
-  if(!user) return false;
-  var md = user.user_metadata || {};
-  if(md.owner === true) return true;
-  var lanes = md.lanes || [];
-  return Array.isArray(lanes) && lanes.indexOf('owner') !== -1;
+  if(!user || !user.email) return false;
+  return OWNER_EMAILS.indexOf(String(user.email).toLowerCase()) !== -1;
 }
 function openOwnerView(user, msgEl){
   if(!isOwner(user)){ show(msgEl || msg, OWNER_ONLY_MSG, 'err'); return false; }
