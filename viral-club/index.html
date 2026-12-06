@@ -2058,7 +2058,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
       /* Fix round 2026-12-06: per-post delete for your own real posts. */
       var db = document.createElement("button");
       db.className = "delete-btn"; db.type = "button"; db.textContent = "Delete";
-      db.addEventListener("click", function(){ vcDeletePost(p.id, art); });
+      db.addEventListener("click", function(){ vcDeletePost(p.id, db, art); });
       art.querySelector(".post-actions").appendChild(db);
     }
     return art;
@@ -2134,10 +2134,26 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
   }
   /* Fix round 2026-12-06: delete your own post. RLS "vc_posts delete own"
      + the post_likes FK (on delete cascade) mean the post and its likes go
-     together; other members' posts never get the button (see vcPostArticle). */
-  function vcDeletePost(postId, art){
+     together; other members' posts never get the button (see vcPostArticle).
+     Delete-fix 2026-12-06: the old window.confirm() gate silently failed in
+     headless/automated browsers (and WebViews with no dialog delegate) —
+     confirm() returns false with no dialog, so every click died with no
+     removal, no dialog, no error. Two-tap arm on the button itself instead:
+     first tap arms it ("Tap again to delete", auto-disarms after 4s),
+     second tap deletes. No native dialog anywhere on this path. */
+  function vcDeletePost(postId, btn, art){
     if (!vcSession || vcBackend.posts === false || !postId) return;
-    if (!window.confirm("Delete this post? It will be removed from the feed for everyone.")) return;
+    if (btn && !btn.__vcDeleteArmed){
+      btn.__vcDeleteArmed = true;
+      btn.setAttribute("data-vc-label", btn.textContent);
+      btn.textContent = "Tap again to delete";
+      btn.__vcDeleteTimer = setTimeout(function(){
+        btn.__vcDeleteArmed = false;
+        btn.textContent = btn.getAttribute("data-vc-label") || "Delete";
+      }, 4000);
+      return;
+    }
+    if (btn) clearTimeout(btn.__vcDeleteTimer);
     vcRest("/vc_posts?id=eq." + postId, "DELETE", null, "return=minimal").then(function(res){
       if (res.status === 200 || res.status === 204){ if (art && art.parentNode) art.parentNode.removeChild(art); }
       else { window.alert("Couldn't delete that post \u2014 check your connection and try again."); }
