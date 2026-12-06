@@ -147,6 +147,7 @@
   <button type="button" id="tabInbox" class="ghost" role="tab" aria-selected="false">Inbox</button>
   <button type="button" id="tabPipeline" class="ghost" role="tab" aria-selected="false">Pipeline</button>
   <button type="button" id="tabBookings" class="ghost" role="tab" aria-selected="false">Bookings</button>
+  <button type="button" id="tabApprovals" class="ghost" role="tab" aria-selected="false">Approvals</button>
 </div>
 <div id="hqData" role="tabpanel"><p class="muted">Loading Nocturnal HQ…</p></div>
 <div id="ownerData" class="hidden" role="tabpanel"><p class="muted">Loading the live numbers…</p></div>
@@ -320,6 +321,12 @@
   <div id="pipelineBoard" class="pipeline-board" aria-label="Pipeline board"></div>
 </div>
 <div id="bookingsData" class="hidden" role="tabpanel"><p class="muted">Loading bookings…</p></div>
+<div id="approvalsData" class="hidden" role="tabpanel">
+  <h2>Approvals</h2>
+  <p class="muted">Posts waiting for your call — approve or request changes right here. Approvers with the share link still decide with no sign-in; this changes nothing about that flow.</p>
+  <iframe id="approvalsFrame" src="approvals.html" title="Approvals board" style="width:100%;min-height:900px;border:1px solid #333;border-radius:18px;background:#0b0b14"></iframe>
+  <p><button id="approvalsRefresh" type="button" class="ghost">Refresh board</button> <span class="muted"><a href="approvals.html" target="_blank" rel="noopener">Open the approvals board in a new tab</a></span></p>
+</div>
 <p class="muted">Same numbers as the front door ticker. Rosters, approvals, daily takes, and Ask Juju live in House Command in the Nocturnal app.</p>
 <p><button id="out" type="button" class="ghost">Sign out</button></p>
 <button id="ireneFab" type="button" class="irene-fab" title="Irene — send an idea to Juju" aria-label="Irene — send an idea to Juju">💬<span>Irene</span></button>
@@ -429,7 +436,7 @@ function renderOwner(snap, pub){
   }
   el.innerHTML = html || '<p class="muted">Numbers unavailable right now — reload the page.</p>';
 }
-var TAB_IDS = {hq:['tabHq','hqData'], overview:['tabOverview','ownerData'], map:['tabMap','mapData'], team:['tabTeam','teamData'], data:['tabData','dataData'], trust:['tabTrust','trustData'], inbox:['tabInbox','inboxData'], pipeline:['tabPipeline','pipelineData'], bookings:['tabBookings','bookingsData']};
+var TAB_IDS = {hq:['tabHq','hqData'], overview:['tabOverview','ownerData'], map:['tabMap','mapData'], team:['tabTeam','teamData'], data:['tabData','dataData'], trust:['tabTrust','trustData'], inbox:['tabInbox','inboxData'], pipeline:['tabPipeline','pipelineData'], bookings:['tabBookings','bookingsData'], approvals:['tabApprovals','approvalsData']};
 function showTab(which){
   Object.keys(TAB_IDS).forEach(function(k){
     var on = k === which;
@@ -444,6 +451,26 @@ function showTab(which){
   if(which === 'trust') loadTrustTab();
   if(which === 'pipeline') loadPipelineTab();
   if(which === 'bookings') loadBookings();
+  if(which === 'approvals') refreshApprovalsFrame();
+}
+/* Approvals tab: the approvals board lives in its own page, so the panel
+   shows that page in an iframe — same board, same approve / request-changes
+   controls, same share-link flow (untouched). The frame reloads on every
+   visit to the tab so the board is fresh and picks up the signed-in session
+   (the iframe loads once at page load, possibly before sign-in). */
+function sizeApprovalsFrame(){
+  var f = document.getElementById('approvalsFrame');
+  if(!f) return;
+  try{
+    var d = f.contentDocument;
+    var h = d && d.body ? d.body.scrollHeight : 0;
+    if(h > 400) f.style.height = (h + 32) + 'px';
+  }catch(e){ /* not loaded yet — the min-height holds */ }
+}
+function refreshApprovalsFrame(){
+  var f = document.getElementById('approvalsFrame');
+  if(!f) return;
+  f.src = 'approvals.html';
 }
 document.getElementById('tabHq').addEventListener('click', function(){ showTab('hq'); });
 document.getElementById('tabOverview').addEventListener('click', function(){ showTab('overview'); });
@@ -453,6 +480,9 @@ document.getElementById('tabData').addEventListener('click', function(){ showTab
 document.getElementById('tabTrust').addEventListener('click', function(){ showTab('trust'); });
 document.getElementById('tabPipeline').addEventListener('click', function(){ showTab('pipeline'); });
 document.getElementById('tabBookings').addEventListener('click', function(){ showTab('bookings'); });
+document.getElementById('tabApprovals').addEventListener('click', function(){ showTab('approvals'); });
+document.getElementById('approvalsFrame').addEventListener('load', sizeApprovalsFrame);
+document.getElementById('approvalsRefresh').addEventListener('click', refreshApprovalsFrame);
 
 /* Data tab: live strip from the snapshot already fetched by loadOwner,
    plus the suggestion box (Supabase portal_suggestions: anon INSERT,
