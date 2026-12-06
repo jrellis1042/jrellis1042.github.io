@@ -187,8 +187,13 @@ function missingTable(res){
   if (typeof b.message === "string" && /relation .* does not exist|Could not find the table/i.test(b.message)) return true;
   return false;
 }
-function rest(path, method, body){
-  var h = {"apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": "application/json", "Prefer": "return=representation"};
+function rest(path, method, body, prefer){
+  /* Prefer defaults to return=representation for GETs. POSTs that create
+     rows MUST pass return=minimal: anon has an INSERT policy but no SELECT
+     policy, so asking PostgREST to return the row makes the whole request
+     fail with 42501 even though the insert itself would succeed (proven
+     Dec 6, 2026 — the booking form failed this way for a week). */
+  var h = {"apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": "application/json", "Prefer": prefer || "return=representation"};
   var o = {method: method || "GET", headers: h};
   if (body !== undefined && body !== null) o.body = JSON.stringify(body);
   return fetch(REST + path, o).then(function(r){
@@ -267,19 +272,21 @@ function initBookingPage(){
       contact_phone: phone, booking_type: type,
       booking_date: dateStr, booking_time: timeStr + ":00",
       notes: notes || null, status: "pending"
-    }).then(function(res){
+    }, "return=minimal").then(function(res){
       btn.disabled = false; btn.textContent = "Request this booking";
       if (missingTable(res)){
         showSetup();
         showError("The booking system is being set up — your request was NOT saved. Call (863) 288-0341 and we will book it with you.");
         return;
       }
-      if (res.status !== 201 || !res.body){
+      if (res.status !== 201){
         showError("That request did not save — please call (863) 288-0341 and we will book it with you.");
         return;
       }
-      var row = Array.isArray(res.body) ? res.body[0] : res.body;
-      var ref = row && row.id ? "NOC-" + String(row.id).slice(0, 8).toUpperCase() : "NOC-PENDING";
+      /* With return=minimal there is no row to read an id from — the
+         reference is generated here (date + random 4 digits). The desk
+         matches a booking by venue + date + time. */
+      var ref = "NOC-" + dateStr.replace(/-/g, "") + "-" + String(Math.floor(1000 + Math.random() * 9000));
       $("doneRef").textContent = ref;
       $("doneSummary").textContent = typeLabel(type) + " · " + fmtDate(dateStr) + " at " + slotLabel(timeStr) + " Eastern · " + venue;
       $("bookCard").classList.add("hidden");
