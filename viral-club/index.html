@@ -329,6 +329,8 @@ h1 .pg-glow,h2 .pg-glow,h3 .pg-glow{font-style:italic}
 .post-actions button{flex:1;background:transparent;border:0;color:var(--muted);font-weight:700;font-size:.85rem;border-radius:9px;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:7px}
 .post-actions button:hover{background:var(--surface2);color:var(--juice)}
 .post-actions button.liked{color:var(--live)}
+.post-actions button.delete-btn{color:#ff8a8a}
+.post-actions button.delete-btn:hover{background:rgba(255,60,60,.12);color:#ff5c5c}
 .event-strip{display:flex;gap:14px;margin:12px 16px 0;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;align-items:center}
 .date-box{flex:none;width:58px;text-align:center;background:var(--juice);color:#fff;border-radius:10px;padding:7px 0}
 .date-box b{font-family:"Anton",sans-serif;font-size:1.3rem;display:block;line-height:1}
@@ -783,7 +785,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
     </div>
   </div>
 
-  <p class="sample-note" role="note"><b>Template preview — example content.</b> The posts, stories, profiles and activity on this page are samples showing how <span class="pg-glow-soft">Viral Club</span> works. Nobody shown is live right now, and the reactions on sample posts are illustrative, not real counts.</p>
+  <p class="sample-note" role="note"><b>Live club — real posts, real members.</b> Posts, chats and shouts you make here are live on the real club — other members see them, and they stay after you reload. Items marked <b>Sample</b> are examples showing how <span class="pg-glow-soft">Viral Club</span> works, and the reactions on sample posts are illustrative, not real counts.</p>
 
   <!-- ================= SHELL: rails + feed ================= -->
   <div class="shell">
@@ -855,7 +857,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
 
       <!-- COMPOSER -->
       <div class="card card-p" id="feed">
-        <p class="sample-note" role="note" style="margin:0 0 14px"><b>Interactive preview.</b> The Night Feed is a preview — posts you make here show on this page for this visit only. Nobody else sees them yet.</p>
+        <p class="sample-note" role="note" style="margin:0 0 14px"><b>The Night Feed is live.</b> Posts you make here save to the real club — other members see them, and they stay after you reload. Posts marked Sample are examples, not real posts.</p>
         <div class="composer">
           <div class="avatar" id="composerAvatar">?</div>
           <div style="flex:1;min-width:0">
@@ -1239,7 +1241,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
       <h2>Live Chat Rooms — By Role, By Night</h2>
       <p>Not quiet group pages — <b style="color:var(--ink)">live chat rooms</b>. One room for every job in the night, and one room for every kind of night. Walk in, see who is in the room, read the chat as it moves, and talk in real time. Tap any room below to preview its chat up top.</p>
     </div>
-    <p class="sample-note" role="note"><b>Interactive preview — sample chat, illustrative only.</b> The people, names, online lists and messages in these rooms are samples showing how live chat works on <span class="pg-glow-soft">Viral Club</span>. Every sample name is labelled “Sample.” Nobody shown is actually live or chatting right now.</p>
+    <p class="sample-note" role="note" id="chatSampleNote"><b>Interactive preview — sample chat, illustrative only.</b> The people, names, online lists and messages in these rooms are samples showing how live chat works on <span class="pg-glow-soft">Viral Club</span>. Every sample name is labelled “Sample.” Nobody shown is actually live or chatting right now.</p>
 
     <!-- Featured live chat window -->
     <div class="card chat-stage" style="margin-top:18px">
@@ -1253,7 +1255,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
           <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
           <p class="chat-typing" id="chatTyping">Sample chatter is typing…</p>
           <form class="chat-input-row" id="chatForm">
-            <input id="chatInput" placeholder="Type a message as a guest preview…" aria-label="Type a chat message" autocomplete="off" />
+            <input id="chatInput" placeholder="Type a message…" aria-label="Type a chat message" autocomplete="off" />
             <button class="btn btn-juice btn-sm" type="submit">Send</button>
           </form>
         </div>
@@ -1298,7 +1300,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
       <h2>Make Your Page Look — And Sound — Like You</h2>
       <p>Back in the early social days, the best profiles felt personal the second you landed on them: a background that was unmistakably <i>theirs</i>, and a favorite song playing as you arrived. <span class="pg-glow-soft">Viral Club</span> brings that feeling back — the safe, built-in way. Pick a background, pick an accent, pick your anthem. No code to paste, nothing to break. Backgrounds are free for everybody — your profile anthem is a Juice+ Verified perk.</p>
     </div>
-    <p class="sample-note" role="note"><b>Interactive preview.</b> Profile Studio is a preview — backgrounds and anthems you pick here stay on this page for this visit only.</p>
+    <p class="sample-note" role="note"><b>Your look saves to your profile.</b> Backgrounds, accents and anthems you pick here save to your real profile — they come back when you reload, and visitors see them on your page. Uploaded audio files play from this device only, for this visit.</p>
     <div class="studio-grid">
       <div class="card card-p" style="border-radius:20px">
         <h3 style="font-size:1.15rem">1 · Pick Your Background</h3>
@@ -1348,20 +1350,24 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
           <button class="btn btn-ghost btn-sm" type="button" id="anthemClearCustom">Back To Sample Tracks</button>
         </div>
         <label class="anthem-upload">Or upload the audio file<input id="anthemFile" type="file" accept="audio/*" /></label>
-        <p class="anthem-custom-note" id="anthemCustomStatus" role="status">No custom anthem yet — the 4 sample tracks above are playing for now.</p>
+        <p class="anthem-custom-note" id="anthemCustomStatus" role="status">No custom anthem yet — pick one of the 4 sample tracks above, or set your own below.</p>
         <div class="anthem-embed" id="anthemEmbedWrap" hidden></div>
         <p class="anthem-custom-fine">Links play from their source (YouTube / Spotify) when someone visits your page. Uploads play from the file on this device, for this visit only. If a browser holds autoplay, the player bar stays on screen with Play / Pause, Mute and Stop always visible — press Play.</p>
       </div>
         </div>
         <p style="font-size:.8rem;color:var(--muted);margin:14px 0 0">Song titles above are sample placeholders showing how the anthem picker works — your anthem comes from your own link or upload: any artist, any song.</p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-juice" type="button" id="studioSaveBtn">Save My Look</button>
+          <span id="studioSaveStatus" role="status" style="font-size:.86rem;color:var(--muted)">Your picks save as you choose them — or tap Save My Look.</span>
+        </div>
       </div>
       <div>
         <div class="profile-preview" id="profilePreview">
           <div class="profile-cover" id="profileCover"></div>
           <div class="profile-body">
-            <div class="avatar">YP</div>
-            <h3>Your Name Here <span class="badge badge-vetted">Sample Profile</span><span class="v-badge" id="previewVerified" hidden><span class="v-check">✓</span>Verified</span></h3>
-            <p class="role-line">Promoter · Your City · This preview updates as you pick</p>
+            <div class="avatar" id="previewAvatar">YP</div>
+            <h3><span id="previewName">Your Name Here</span> <span class="badge badge-vetted" id="previewSampleBadge">Sample Profile</span><span class="v-badge" id="previewVerified" hidden><span class="v-check">✓</span>Verified</span></h3>
+            <p class="role-line" id="previewRoleLine">Promoter · Your City · This preview updates as you pick</p>
             <p style="font-size:.92rem;color:var(--ink2);margin:10px 0 0">“This is my page — my background, my accent, my anthem. When you land here, you know whose room you just walked into.”</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
               <button class="btn btn-juice btn-sm profile-accent-btn" type="button">Follow</button>
@@ -1425,7 +1431,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
         <button class="btn btn-juice btn-sm" type="submit">Shout It</button>
       </form>
       <p id="shoutLimitNote" style="font-size:.82rem;color:var(--muted);margin:10px 0 0">Free: 140 characters per shout · Juice+ Verified: 280.</p>
-      <p class="sample-note" style="margin-top:10px">Sample shouts — illustrative only. Your shout shows on this page for this visit.</p>
+      <p class="sample-note" style="margin-top:10px"><b>The Shout Wall is live.</b> Your shout saves to the real club — other members see it. Shouts marked Sample are examples.</p>
     </div>
   </section>
 
@@ -1543,7 +1549,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
       <div class="kicker">Join The Scene</div>
       <h2>Create Your Free Profile</h2>
       <p>Sixty seconds. Create your real Viral Club account — then Juice walks you through your first move.</p>
-      <p class="sample-note" role="note"><b>Interactive preview.</b> Creating your profile here creates your real account. The Feed, rooms and shout wall are an interactive preview for now — posts and chats stay on this page for this visit only.</p>
+      <p class="sample-note" role="note"><b>Your account is real — and so is the club.</b> Creating your profile here creates your real account. The Feed, rooms and shout wall are live — posts, chats and shouts save to the real club and other members see them.</p>
     </div>
     <div class="register">
       <div class="juice-side">
@@ -1869,12 +1875,32 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
       return null;
     }).catch(function(){ return null; });
   }
+  /* Studio save status line (fix round 2026-12-06): picks used to save
+     silently — a failed PATCH looked exactly like a saved one, and a pick
+     made before the profile row loaded was dropped with no retry. Saves now
+     report success/failure in #studioSaveStatus and to the console, and a
+     missing profile row is reloaded once before giving up. */
+  function vcStudioStatus(msg, ok){
+    var el = document.getElementById("studioSaveStatus"); if (!el) return;
+    el.textContent = msg; el.style.color = ok ? "#00f5d4" : "#ffb627";
+  }
+  function vcSaveProfileNow(patch){
+    return vcRest("/vc_profiles?id=eq." + vcUserId, "PATCH", patch, "return=minimal").then(function(res){
+      if (vcMissing(res)){ vcBackend.profiles = false; vcStudioStatus("Couldn't save \u2014 the club backend isn't ready yet.", false); return false; }
+      if (res.status === 200 || res.status === 204){ for (var k in patch) vcProfile[k] = patch[k]; vcStudioStatus("Saved \u2713 \u2014 your look is on your profile.", true); return true; }
+      console.log("[ViralClub] profile save failed: HTTP " + res.status + " " + (res.text || "").slice(0, 200));
+      vcStudioStatus("Couldn't save (error " + res.status + ") \u2014 check your connection and try again.", false); return false;
+    }).catch(function(err){ console.log("[ViralClub] profile save failed: " + (err && err.message ? err.message : err)); vcStudioStatus("Couldn't save \u2014 check your connection and try again.", false); return false; });
+  }
   function vcSaveProfile(patch){
-    if (!vcSession || !vcProfile || vcBackend.profiles === false) return;
-    vcRest("/vc_profiles?id=eq." + vcUserId, "PATCH", patch, "return=minimal").then(function(res){
-      if (vcMissing(res)) vcBackend.profiles = false;
-      else if (res.status === 200 || res.status === 204){ for (var k in patch) vcProfile[k] = patch[k]; }
-    }).catch(function(){});
+    if (!vcSession || vcBackend.profiles === false){ vcStudioStatus("Couldn't save \u2014 you're signed out or the club backend isn't ready.", false); return Promise.resolve(false); }
+    if (!vcProfile){
+      return vcLoadProfile().then(function(){
+        if (!vcProfile){ vcStudioStatus("Couldn't save \u2014 your profile didn't load. Reload the page and try again.", false); return false; }
+        return vcSaveProfileNow(patch);
+      });
+    }
+    return vcSaveProfileNow(patch);
   }
   /* Anthem hooks used by the custom-anthem script below (separate IIFE):
      save a link anthem to the profile (device-only blob: uploads are never
@@ -1898,9 +1924,18 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
     var mr = $("#myRole"); if (mr) mr.textContent = role + (vcProfile.city ? " · " + vcProfile.city : "");
     var ma = $("#myAvatar"); if (ma) ma.textContent = initials(name);
     var ca = $("#composerAvatar"); if (ca) ca.textContent = initials(name);
+    /* Fix round 2026-12-06: the Studio preview card kept saying "Your Name
+       Here / Sample Profile" for a signed-in member. Show their real name. */
+    var pn2 = document.getElementById("previewName"); if (pn2) pn2.textContent = name;
+    var pr2 = document.getElementById("previewRoleLine"); if (pr2) pr2.textContent = role + (vcProfile.city ? " \u00b7 " + vcProfile.city : "") + " \u00b7 This preview updates as you pick";
+    var pa2 = document.getElementById("previewAvatar"); if (pa2) pa2.textContent = initials(name);
+    var psb = document.getElementById("previewSampleBadge"); if (psb) psb.style.display = "none";
     if (vcProfile.is_verified) setTier("verified");
     if (vcProfile.background && typeof bgStyles !== "undefined" && bgStyles[vcProfile.background]){
       var pc = $("#profileCover"); if (pc) pc.style.background = bgStyles[vcProfile.background];
+      /* Fix round 2026-12-06: the saved cover used to come back but the
+         swatch highlight stayed on Neon Sunset, which read as "reverted". */
+      $$("#bgGrid .bg-swatch").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-bg") === vcProfile.background); });
     }
     if (vcProfile.accent){
       var pp = $("#profilePreview"); if (pp) pp.style.setProperty("--preview-accent", vcProfile.accent);
@@ -1958,7 +1993,9 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
         }
         rows.forEach(function(m){ vcAddChatBubble(m); });
         if (rows.length) vcNewestMsgId = rows[rows.length - 1].id;
-        $("#chatTyping").textContent = "Live — messages from members in this room.";
+        $("#chatTyping").textContent = "Live \u2014 messages from members in this room.";
+        var ci = $("#chatInput"); if (ci) ci.setAttribute("placeholder", "Type a message in this room\u2026");
+        var cn = document.getElementById("chatSampleNote"); if (cn) cn.innerHTML = "<b>Live chat.</b> Messages here are from real members in this room \u2014 they save to the club.";
         var ol = $("#chatOnlineList"); if (ol) ol.innerHTML = "";
         var pill = document.querySelector(".chat-stage .sample-pill"); if (pill) pill.textContent = "Live";
         var oh = document.querySelector(".chat-online h4"); if (oh) oh.textContent = "In This Room";
@@ -2016,6 +2053,13 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
       fb.textContent = vcMyFollows[p.user_id] ? "Following" : "Follow";
       fb.addEventListener("click", function(e){ e.stopPropagation(); vcToggleFollow(p.user_id, fb); });
       art.querySelector(".post-head").appendChild(fb);
+    }
+    if (vcUserId && p.user_id === vcUserId){
+      /* Fix round 2026-12-06: per-post delete for your own real posts. */
+      var db = document.createElement("button");
+      db.className = "delete-btn"; db.type = "button"; db.textContent = "Delete";
+      db.addEventListener("click", function(){ vcDeletePost(p.id, art); });
+      art.querySelector(".post-actions").appendChild(db);
     }
     return art;
   }
@@ -2087,6 +2131,17 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
         if (res.status === 201 || res.status === 200){ vcMyFollows[userId] = true; btn.classList.add("following"); btn.textContent = "Following"; }
       }).catch(function(){});
     }
+  }
+  /* Fix round 2026-12-06: delete your own post. RLS "vc_posts delete own"
+     + the post_likes FK (on delete cascade) mean the post and its likes go
+     together; other members' posts never get the button (see vcPostArticle). */
+  function vcDeletePost(postId, art){
+    if (!vcSession || vcBackend.posts === false || !postId) return;
+    if (!window.confirm("Delete this post? It will be removed from the feed for everyone.")) return;
+    vcRest("/vc_posts?id=eq." + postId, "DELETE", null, "return=minimal").then(function(res){
+      if (res.status === 200 || res.status === 204){ if (art && art.parentNode) art.parentNode.removeChild(art); }
+      else { window.alert("Couldn't delete that post \u2014 check your connection and try again."); }
+    }).catch(function(){ window.alert("Couldn't delete that post \u2014 check your connection and try again."); });
   }
   function vcPublishPostReal(text, ptype){
     return vcRest("/vc_posts", "POST", { user_id: vcUserId, body: text.slice(0, 2000), type: ptype }, "return=representation").then(function(res){
@@ -2245,8 +2300,8 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
   /* registration — real account via Supabase Auth (2026-11-22 fix 1).
      Mirrors the login door's join form: signUp() with lanes metadata.
      Nothing is marked live until signUp succeeds; on failure we show
-     the error and publish nothing. The Feed / rooms stay an interactive
-     preview (see the labels) — the account is real, the social layer is not yet. */
+     the error and publish nothing. The Feed / rooms / shouts are live on the real club now (fix 4 + fix
+     round 2026-12-06) — the account is real and the social layer is real. */
   $("#regForm").addEventListener("submit", function(e){
     e.preventDefault();
     var name = $("#f-name").value.trim(), email = $("#f-email").value.trim();
@@ -2281,9 +2336,9 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
       $("#profileBar").style.width = "100%";
       $("#profileNote").textContent = "Profile 100% — your account is created. The Feed and rooms below are an interactive preview.";
       var bio = $("#f-bio").value.trim();
-      $("#regSuccessText").textContent = name + " (" + handle + ") — " + role + " · " + city + (bio ? " · “" + bio + "”" : "") + (isJuicedUp ? " You're verified — Juiced Up member, so your subscriber version is on: the badge, your anthem, Top 16, the lot." : " Your account is created and you're signed in. Posts and chats here are a preview — they stay on this page for this visit only.");
+      $("#regSuccessText").textContent = name + " (" + handle + ") — " + role + " · " + city + (bio ? " · “" + bio + "”" : "") + (isJuicedUp ? " You're verified — Juiced Up member, so your subscriber version is on: the badge, your anthem, Top 16, the lot." : " Your account is created and you're signed in. Your posts and chats are live on the real club.");
       $("#regSuccess").classList.add("show");
-      juiceSay(isJuicedUp ? ("Your account is created, " + name.split(" ")[0] + ". You're verified — Juiced Up member, so your subscriber version is on: the badge, your anthem, Top 16, the lot. The Feed and rooms are an interactive preview for now — try a preview post below.") : ("Your account is created, " + name.split(" ")[0] + ". Your profile is set up — the Feed and rooms are an interactive preview for now, so posts and chats stay on this page. Want the verified badge and your anthem? That's Juice+ — say the word."));
+      juiceSay(isJuicedUp ? ("Your account is created, " + name.split(" ")[0] + ". You're verified — Juiced Up member, so your subscriber version is on: the badge, your anthem, Top 16, the lot. The Feed and rooms are live — try a post below.") : ("Your account is created, " + name.split(" ")[0] + ". Your profile is set up — the Feed and rooms are live, so posts and chats save to the real club. Want the verified badge and your anthem? That's Juice+ — say the word."));
       openJuice();
       vcAfterRegister({ name: name, handle: handle, role: role, city: city, bio: bio, juiced: isJuicedUp });
     }
@@ -2350,7 +2405,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
   function juiceAnswer(q){
     var s = q.toLowerCase();
     if (s.indexOf("profile") > -1 || s.indexOf("register") > -1 || s.indexOf("join") > -1 || s.indexOf("sign") > -1)
-      return "Easy money: hit Create Your Free Profile — name, role, city, one-line intro, email, and a password. Sixty seconds and your real account is created. No card, no fee. The Feed and rooms are an interactive preview for now — the form's right on this page, scroll to Join The Scene.";
+      return "Easy money: hit Create Your Free Profile — name, role, city, one-line intro, email, and a password. Sixty seconds and your real account is created. No card, no fee. The Feed and rooms are live once your account is created — the form's right on this page, scroll to Join The Scene.";
     if (s.indexOf("brief") > -1 || s.indexOf("pitch") > -1 || s.indexOf("book") > -1 && s.indexOf("venue") === -1)
       return "Here's the flow: a venue posts a brief — that's the introduction, nobody cold-messages. You pitch the briefs that fit your room. If you're picked, Juiced Up vets it, the agreement names you in writing, and you get paid after the night and the report.";
     if (s.indexOf("venue") > -1 || s.indexOf("book") > -1)
@@ -2497,6 +2552,27 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
     $("#profilePreview").style.setProperty("--preview-accent", this.value);
     clearTimeout(vcAccentT);
     vcAccentT = setTimeout(function(){ var ac = $("#accentColor"); if (ac) vcSaveProfile({ accent: ac.value }); }, 800);
+  });
+
+  /* ---------- PROFILE STUDIO: explicit Save (fix round 2026-12-06) ----------
+     Picks also auto-save as chosen, but there was no visible save control and
+     no feedback. This button saves the currently-selected look in one PATCH
+     and reports the result in #studioSaveStatus. A custom link anthem already
+     saves itself when chosen, so it is left out of this patch. */
+  var studioSaveBtn = $("#studioSaveBtn");
+  if (studioSaveBtn) studioSaveBtn.addEventListener("click", function(){
+    var patch = {};
+    var onBg = document.querySelector("#bgGrid .bg-swatch.on");
+    if (onBg) patch.background = onBg.getAttribute("data-bg");
+    var ac = $("#accentColor"); if (ac && ac.value) patch.accent = ac.value;
+    var customActive = window.__vcCustomAnthem && window.__vcCustomAnthem.active;
+    if (!customActive && typeof anthemTitle !== "undefined" && anthemTitle){
+      patch.anthem_title = anthemTitle; patch.anthem_kind = "sample";
+      patch.anthem_src = null; patch.anthem_artist = null; patch.anthem_song = null;
+    }
+    if (!Object.keys(patch).length){ vcStudioStatus("Nothing to save yet \u2014 pick a background, accent or anthem first.", false); return; }
+    vcStudioStatus("Saving your look\u2026", true);
+    vcSaveProfile(patch);
   });
 
   /* ---------- PROFILE ANTHEM: WebAudio sample loop + always-visible player ---------- */
