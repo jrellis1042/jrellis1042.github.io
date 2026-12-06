@@ -56,6 +56,7 @@
     if (!el) return;
     var list = rows.filter(function(r){ return filter === "all" || r.status === filter; });
     var h = "<h2>Venue Bookings (" + rows.length + ")</h2>";
+    h += '<p class="muted">Fee collection: the Reserve / placement fee for a booking is collected in Juju\u2019s private conversation with the venue \u2014 not on this page and not by a payment link. When it happens, file the fee-collection activity on the venue\u2019s P2 deal (hidden_files/fee-collection-activity-template.md). P2 (NSA Placements) stays empty by design until the first booking lands \u2014 the mirror creates the CRM deal then.</p>';
     h += '<div class="filters" id="bookingFilters" style="margin:.5rem 0">'
       + ["all", "pending", "confirmed", "done", "cancelled"].map(function(f){
           return '<button class="btn ghost' + (filter === f ? " on" : "") + '" data-f="' + f + '" style="padding:.4rem .9rem;font-size:.85rem">' + (f === "all" ? "All" : statusLabel(f)) + "</button>";
