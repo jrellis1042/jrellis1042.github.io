@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generated_at_utc": "2026-12-06T05:07:05Z",
-  "generated_at_local": "2026-12-06T05:07:05 UTC",
+  "generated_at_utc": "2026-12-06T08:40:44Z",
+  "generated_at_local": "2026-12-06T08:40:44 UTC",
   "source_account": "joshua.ellis.staffing@gmail.com",
   "note": "Two-way inbox v2 (Monday steal). Email threads can be replied to from the owner portal — a reply queues in Supabase table inbox_replies and sends from the business Gmail within a few minutes; sent replies show under their thread. Facebook Page inbox is not readable via the Facebook CLI — open it in Facebook to reply. Google Voice texts appear here only when Voice email notifications are on; otherwise open Voice directly.",
   "counts": {
@@ -34,6 +34,54 @@
   "threads": [
     {
       "channel": "email",
+      "id": "1a24a42e9a2c74db",
+      "sender": "Cash App",
+      "sender_email": "cash@square.com",
+      "subject": "Your $89.99 payment at PlayStation Store was declined",
+      "snippet": "PlayStation Store Cash App Pay $89.99 Payment details Payment amount $89.99 Declined Purchase from PlayStation Store Payment source Cash...",
+      "time_utc": "2026-12-06T07:30:28.000Z",
+      "time_local": "2026-12-06T02:30:28.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a24a42e9a2c74db"
+    },
+    {
+      "channel": "email",
+      "id": "1a24a42ab3b9740a",
+      "sender": "Cash App",
+      "sender_email": "cash@square.com",
+      "subject": "Your $8.99 payment at PlayStation Store was declined",
+      "snippet": "PlayStation Store Cash App Pay $8.99 Payment details Payment amount $8.99 Declined Purchase from PlayStation Store Payment source Cash Ap...",
+      "time_utc": "2026-12-06T07:30:12.000Z",
+      "time_local": "2026-12-06T02:30:12.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a24a42ab3b9740a"
+    },
+    {
+      "channel": "email",
+      "id": "1a24a3fef757decb",
+      "sender": "Cash App",
+      "sender_email": "cash@square.com",
+      "subject": "Your $8.99 payment at PlayStation Store was declined",
+      "snippet": "PlayStation Store Cash App Pay $8.99 Payment details Payment amount $8.99 Declined Purchase from PlayStation Store Payment source Cash Ap...",
+      "time_utc": "2026-12-06T07:27:13.000Z",
+      "time_local": "2026-12-06T02:27:13.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a24a3fef757decb"
+    },
+    {
+      "channel": "email",
+      "id": "1a24a3fe23a2500a",
+      "sender": "Cash App",
+      "sender_email": "cash@square.com",
+      "subject": "Your $8.99 payment at PlayStation Store was declined",
+      "snippet": "PlayStation Store Cash App Pay $8.99 Payment details Payment amount $8.99 Declined Purchase from PlayStation Store Payment source Cash Ap...",
+      "time_utc": "2026-12-06T07:27:10.000Z",
+      "time_local": "2026-12-06T02:27:10.000-05:00",
+      "unread": true,
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a24a3fe23a2500a"
+    },
+    {
+      "channel": "email",
       "id": "1a249bf3a566e336",
       "sender": "joshua.ellis.staffing@gmail.com",
       "sender_email": "joshua.ellis.staffing@gmail.com",
@@ -54,7 +102,9 @@
       "time_utc": "2026-12-06T05:06:33.000Z",
       "time_local": "2026-12-06T00:06:33.000-05:00",
       "unread": true,
-      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a249bf2548af381"
+      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a249bf2548af381",
+      "portal_reply_pending": true,
+      "portal_reply_queued_at": "2026-12-06T05:19:25.004379+00:00"
     },
     {
       "channel": "email",
@@ -103,54 +153,6 @@
       "time_local": "2026-12-05T18:25:40.000-05:00",
       "unread": true,
       "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a248870f89bf17d"
-    },
-    {
-      "channel": "email",
-      "id": "1a248869abfa3456",
-      "sender": "Cash App",
-      "sender_email": "cash@square.com",
-      "subject": "Payment received",
-      "snippet": "Derrick Ellis paid you $20. Derrick Ellis Today For Food +$20.00 Transaction details Complete Payment received Payment between Recipient:...",
-      "time_utc": "2026-12-05T23:25:10.000Z",
-      "time_local": "2026-12-05T18:25:10.000-05:00",
-      "unread": true,
-      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a248869abfa3456"
-    },
-    {
-      "channel": "email",
-      "id": "1a247eb60e34125b",
-      "sender": "Cash App",
-      "sender_email": "cash@square.com",
-      "subject": "We’ve updated the Cash App Terms of Service and Cardholder Agreements",
-      "snippet": "These changes affect how you use Cash App Updated Terms of Service We wanted to let you know we've made some updates to the following doc...",
-      "time_utc": "2026-12-05T20:35:37.000Z",
-      "time_local": "2026-12-05T15:35:37.000-05:00",
-      "unread": true,
-      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a247eb60e34125b"
-    },
-    {
-      "channel": "email",
-      "id": "1a2449aa20e882c9",
-      "sender": "SITE123",
-      "sender_email": "info@site123.com",
-      "subject": "⏱ Last 2 hours: 60% off your website plan",
-      "snippet": "SITE123 Final hours 60% OFF On selected yearly and multi-year plans ⏱ Ends in 2 hours Upgrade Now Time left on your offer Hi Joshua, Your...",
-      "time_utc": "2026-12-05T05:08:34.000Z",
-      "time_local": "2026-12-05T00:08:34.000-05:00",
-      "unread": true,
-      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a2449aa20e882c9"
-    },
-    {
-      "channel": "email",
-      "id": "1a243b267b401bba",
-      "sender": "LinkedIn",
-      "sender_email": "updates-noreply@linkedin.com",
-      "subject": "Summer De Rego recently posted",
-      "snippet": "⬇️ Recent and upcoming GCU graduates ⬇️ Members of my HR team are hosting a… ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏...",
-      "time_utc": "2026-12-05T00:54:54.000Z",
-      "time_local": "2026-12-04T19:54:54.000-05:00",
-      "unread": true,
-      "deep_link": "https://mail.google.com/mail/u/0/#inbox/1a243b267b401bba"
     }
   ]
 }
