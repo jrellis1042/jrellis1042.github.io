@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Book a Call or Site Visit — Nocturnal Staffing Agency</title>
+<!--
+  Book a Call or Site Visit — GoHighLevel steal #3, built in-house on the no-cost stack.
+  - A venue picks a phone call or a site visit, Tuesday–Sunday, 11:00 AM–6:00 PM
+    (America/New_York). Mondays are closed; slots run every 30 minutes, last
+    start 5:30 PM. Past dates and past times are rejected in the browser.
+  - On submit the booking POSTs to the Supabase table venue_bookings via raw
+    fetch() to Supabase REST, same pattern as approvals.html — no CDN, no
+    supabase-js, the page stays self-contained. The anon key below is public
+    by design; Row Level Security decides what it can do (anon INSERT only).
+    The service key is NEVER in this page.
+  - Backend: run hidden_files/supabase-venue-bookings.sql in the Supabase
+    dashboard to create the table. Until then this page degrades honestly:
+    the form is disabled with a "being set up — call (863) 288-0341" note,
+    and nothing is ever presented as saved when it is not.
+  - No prices, no talent names, no private family matters anywhere on this page.
+-->
+<style>
+*{box-sizing:border-box}
+body{font-family:Manrope,system-ui,sans-serif;max-width:720px;margin:0 auto;padding:1.25rem 1rem 3rem;background:#08080d;color:#f4f2ee}
+h1{font-family:Anton,Impact,sans-serif;font-size:2rem;letter-spacing:.04em;color:#fff;margin:.25rem 0}
+h2{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.4rem;letter-spacing:.06em;color:#ffd75e;margin:1.5rem 0 .5rem}
+p{line-height:1.55}
+a{color:#ffd75e}
+.sub{color:#bbb;margin-top:0}
+.gold{color:#ffd75e}.pink{color:#ff2e88}
+.mini-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:18px}
+.mini-nav a{color:inherit;text-decoration:none}
+.mini-nav .lockup{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.14em}
+.mini-nav .lockup span{color:#ff2e88}
+.mini-nav .home{font-size:.85rem;font-weight:700;color:#ff2e88}
+.card{background:#101018;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:1rem;margin:1rem 0}
+.note{border:1px dashed rgba(255,255,255,.35);border-radius:12px;padding:.8rem 1rem;color:#bbb;font-size:.9rem;margin:1rem 0}
+.note b{color:#ffd75e}
+.note.setup{border-color:#ffd75e}
+.note.err{border-color:#ff2e88}
+.note.err b{color:#ff2e88}
+.note.ok{border-color:#3c3}
+.note.ok b{color:#3c3}
+label{display:block;font-size:.85rem;font-weight:700;color:#bbb;margin:.5rem 0 0}
+input,select,textarea{width:100%;background:#0b0b14;color:#f4f2ee;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.6rem;margin:.3rem 0 .8rem;font-family:Manrope,sans-serif;font-size:.95rem}
+input:disabled,select:disabled,textarea:disabled{opacity:.5}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.7rem 1.4rem;font-weight:800;font-family:Manrope,sans-serif;font-size:1rem;cursor:pointer;margin:.25rem .25rem .25rem 0}
+.btn.book{background:#ffd75e;color:#111}
+.btn.ghost{background:rgba(255,255,255,.09);color:#f4f2ee}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hours{font-size:.92rem;color:#bbb}
+.hours b{color:#ffd75e}
+.ref{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.08em;color:#ffd75e}
+.hidden{display:none}
+@media (max-width:520px){h1{font-size:1.6rem}.mini-nav .lockup{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<header class="mini-nav"><a class="lockup" href="https://nocturnalstaffing.com">NOCTURNAL <span>STAFFING</span> AGENCY</a><a class="home" href="https://nocturnalstaffing.com">&larr; Home</a></header>
+
+<h1>BOOK A <span class="gold">CALL</span> OR <span class="pink">SITE VISIT</span></h1>
+<p class="sub">Talk with us about staffing your room — a phone call, or we come to you. Pick a day and a time that works, and we will confirm it with you.</p>
+<p class="hours">Hours: <b>Tuesday – Sunday, 11:00 AM – 6:00 PM</b> (Eastern). Closed Mondays. Calls and visits run 30 minutes.</p>
+
+<div id="setupNote" class="note setup hidden"><b>The booking system is being set up.</b> Online booking is not live yet — nothing you enter here is saved. To book right now, call <a href="tel:+18632880341">(863) 288-0341</a> and we will set it up with you.</div>
+
+<div id="bookCard" class="card">
+  <form id="bookForm" novalidate>
+    <label for="fVenue">Venue name</label>
+    <input id="fVenue" type="text" autocomplete="organization" placeholder="e.g. The Brass Tap — Lakeland" required>
+
+    <label for="fContact">Your name</label>
+    <input id="fContact" type="text" autocomplete="name" placeholder="Who should we ask for?" required>
+
+    <label for="fEmail">Email</label>
+    <input id="fEmail" type="email" autocomplete="email" placeholder="you@yourvenue.com" required>
+
+    <label for="fPhone">Phone</label>
+    <input id="fPhone" type="tel" autocomplete="tel" placeholder="(863) 555-0100" required>
+
+    <label for="fType">What would you like to book?</label>
+    <select id="fType">
+      <option value="call">Phone call — 30 minutes</option>
+      <option value="site_visit">Site visit — we come to your venue</option>
+    </select>
+
+    <label for="fDate">Date (Tuesday – Sunday)</label>
+    <input id="fDate" type="date" required>
+
+    <label for="fTime">Time (11:00 AM – 5:30 PM, every 30 minutes)</label>
+    <select id="fTime" required></select>
+
+    <label for="fNotes">Anything we should know? (optional)</label>
+    <textarea id="fNotes" rows="3" placeholder="e.g. Best entrance, who to ask for, what nights you need covered…"></textarea>
+
+    <div id="formError" class="note err hidden" role="alert"></div>
+    <button class="btn book" id="bookBtn" type="submit">Request this booking</button>
+    <p class="sub" style="font-size:.85rem">We confirm every booking personally — this request holds your slot while we reach out. Prefer to talk now? Call <a href="tel:+18632880341">(863) 288-0341</a>.</p>
+  </form>
+</div>
+
+<div id="doneCard" class="card hidden">
+  <h2>BOOKING REQUESTED</h2>
+  <p>Thank you — your request is in. We will confirm it with you by email or phone.</p>
+  <p>Your reference: <span class="ref" id="doneRef"></span></p>
+  <p id="doneSummary" class="sub"></p>
+  <p class="sub">Need to change it? Call <a href="tel:+18632880341">(863) 288-0341</a> and quote your reference.</p>
+  <button class="btn ghost" id="bookAnother" type="button">Book another time</button>
+</div>
+
+<script>
+var REST = "https://mkyrzikeqpqncgemlsds.supabase.co/rest/v1";
+var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1reXJ6aWtlcXBxbmNnZW1sc2RzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNjU0MjcsImV4cCI6MjEwNzk0MTQyN30.N1v7Ndd8hjDDkYCzu5kvQU3St3_mkzNpxwlZVy_SD4g";
+var TZ = "America/New_York";
+/* Hours: Tue–Sun, 11:00 AM–6:00 PM venue-local. 30-minute slots, last start 5:30 PM. */
+var OPEN_MIN = 11 * 60, CLOSE_MIN = 18 * 60, SLOT_STEP = 30;
+
+function slotMinutes(t){
+  var p = String(t == null ? "" : t).split(":");
+  if (p.length !== 2) return NaN;
+  var h = parseInt(p[0], 10), m = parseInt(p[1], 10);
+  if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return NaN;
+  return h * 60 + m;
+}
+function isAllowedSlot(t){
+  var mins = slotMinutes(t);
+  if (isNaN(mins)) return false;
+  return mins >= OPEN_MIN && mins <= CLOSE_MIN - SLOT_STEP && ((mins - OPEN_MIN) % SLOT_STEP === 0);
+}
+function slotLabel(t){
+  var mins = slotMinutes(t);
+  if (isNaN(mins)) return t;
+  var h = Math.floor(mins / 60), m = mins % 60, ap = h >= 12 ? "PM" : "AM";
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return h12 + ":" + (m < 10 ? "0" + m : m) + " " + ap;
+}
+function allSlots(){
+  var out = [];
+  for (var mins = OPEN_MIN; mins <= CLOSE_MIN - SLOT_STEP; mins += SLOT_STEP){
+    var h = Math.floor(mins / 60), m = mins % 60;
+    out.push((h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m));
+  }
+  return out;
+}
+function isMonday(dateStr){
+  var p = String(dateStr || "").split("-");
+  if (p.length !== 3) return false;
+  var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10), 12, 0, 0, 0);
+  return d.getDay() === 1;
+}
+function nyParts(now){
+  var f = new Intl.DateTimeFormat("en-CA", {timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
+  var parts = {};
+  f.formatToParts(now || new Date()).forEach(function(x){ parts[x.type] = x.value; });
+  return parts;
+}
+function todayNY(now){
+  var p = nyParts(now);
+  return p.year + "-" + p.month + "-" + p.day;
+}
+function nowMinutesNY(now){
+  var p = nyParts(now);
+  return parseInt(p.hour, 10) * 60 + parseInt(p.minute, 10);
+}
+/* Pure validation: dateStr "YYYY-MM-DD", timeStr "HH:MM", now a Date (defaults to now).
+   Returns {ok:true} or {ok:false, error:"..."} — Monday, past date, past time,
+   and out-of-hours slots are all rejected here. */
+function validateBooking(dateStr, timeStr, now){
+  if (!dateStr) return {ok: false, error: "Pick a date for your call or visit."};
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return {ok: false, error: "That date does not look right — pick it from the calendar."};
+  var today = todayNY(now);
+  if (dateStr < today) return {ok: false, error: "That date is in the past — pick a future date."};
+  if (isMonday(dateStr)) return {ok: false, error: "We are closed on Mondays — pick Tuesday through Sunday."};
+  if (!timeStr) return {ok: false, error: "Pick a time slot."};
+  if (!isAllowedSlot(timeStr)) return {ok: false, error: "Time slots run 11:00 AM to 5:30 PM, every 30 minutes."};
+  if (dateStr === today && slotMinutes(timeStr) <= nowMinutesNY(now)) return {ok: false, error: "That time has already passed today — pick a later slot."};
+  return {ok: true, error: ""};
+}
+function missingTable(res){
+  if (!res) return true;
+  if (res.status === 404) return true;
+  var b = res.body || {};
+  if (b.code === "PGRST205" || b.code === "PGRST204") return true;
+  if (typeof b.message === "string" && /relation .* does not exist|Could not find the table/i.test(b.message)) return true;
+  return false;
+}
+function rest(path, method, body, prefer){
+  /* Prefer defaults to return=representation for GETs. POSTs that create
+     rows MUST pass return=minimal: anon has an INSERT policy but no SELECT
+     policy, so asking PostgREST to return the row makes the whole request
+     fail with 42501 even though the insert itself would succeed (proven
+     Dec 6, 2026 — the booking form failed this way for a week). */
+  var h = {"apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": "application/json", "Prefer": prefer || "return=representation"};
+  var o = {method: method || "GET", headers: h};
+  if (body !== undefined && body !== null) o.body = JSON.stringify(body);
+  return fetch(REST + path, o).then(function(r){
+    return r.text().then(function(t){ var j = null; try { j = JSON.parse(t); } catch(e){} return {status: r.status, body: j, text: t}; });
+  });
+}
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function showError(msg){
+  var el = $("formError");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+function hideError(){ $("formError").classList.add("hidden"); }
+function setFormEnabled(on){
+  ["fVenue","fContact","fEmail","fPhone","fType","fDate","fTime","fNotes","bookBtn"].forEach(function(id){
+    var el = $(id); if (el) el.disabled = !on;
+  });
+}
+function showSetup(){
+  $("setupNote").classList.remove("hidden");
+  setFormEnabled(false);
+}
+function typeLabel(t){ return t === "site_visit" ? "Site visit" : "Phone call"; }
+function fmtDate(dateStr){
+  var p = dateStr.split("-");
+  var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10), 12, 0, 0, 0);
+  return d.toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric", year: "numeric"});
+}
+
+function initBookingPage(){
+  var dateEl = $("fDate"), timeEl = $("fTime");
+  dateEl.min = todayNY();
+  allSlots().forEach(function(t){
+    var opt = document.createElement("option");
+    opt.value = t; opt.textContent = slotLabel(t);
+    timeEl.appendChild(opt);
+  });
+  dateEl.addEventListener("change", function(){
+    var v = validateBooking(dateEl.value, timeEl.value, new Date());
+    if (dateEl.value && !v.ok && (isMonday(dateEl.value) || dateEl.value < todayNY())) showError(v.error);
+    else hideError();
+  });
+  timeEl.addEventListener("change", function(){
+    var v = validateBooking(dateEl.value, timeEl.value, new Date());
+    if (dateEl.value && timeEl.value && !v.ok) showError(v.error);
+    else hideError();
+  });
+  /* Backend probe on load: if the table is not live yet, say so honestly
+     and disable the form — never let a venue believe a booking saved. */
+  rest("/venue_bookings?select=id&limit=1").then(function(res){
+    if (missingTable(res)) showSetup();
+  }).catch(function(){ /* network blip: leave the form live; submit will surface the truth */ });
+
+  $("bookForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    hideError();
+    var venue = $("fVenue").value.trim(), contact = $("fContact").value.trim();
+    var email = $("fEmail").value.trim(), phone = $("fPhone").value.trim();
+    var type = $("fType").value, dateStr = dateEl.value, timeStr = timeEl.value;
+    var notes = $("fNotes").value.trim();
+    if (!venue || !contact || !email || !phone){
+      showError("Venue name, your name, email, and phone are all needed so we can confirm your booking.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      showError("That email does not look right — check it and try again.");
+      return;
+    }
+    var v = validateBooking(dateStr, timeStr, new Date());
+    if (!v.ok){ showError(v.error); return; }
+    var btn = $("bookBtn");
+    btn.disabled = true; btn.textContent = "Requesting…";
+    rest("/venue_bookings", "POST", {
+      venue_name: venue, contact_name: contact, contact_email: email,
+      contact_phone: phone, booking_type: type,
+      booking_date: dateStr, booking_time: timeStr + ":00",
+      notes: notes || null, status: "pending"
+    }, "return=minimal").then(function(res){
+      btn.disabled = false; btn.textContent = "Request this booking";
+      if (missingTable(res)){
+        showSetup();
+        showError("The booking system is being set up — your request was NOT saved. Call (863) 288-0341 and we will book it with you.");
+        return;
+      }
+      if (res.status !== 201){
+        showError("That request did not save — please call (863) 288-0341 and we will book it with you.");
+        return;
+      }
+      /* With return=minimal there is no row to read an id from — the
+         reference is generated here (date + random 4 digits). The desk
+         matches a booking by venue + date + time. */
+      var ref = "NOC-" + dateStr.replace(/-/g, "") + "-" + String(Math.floor(1000 + Math.random() * 9000));
+      $("doneRef").textContent = ref;
+      $("doneSummary").textContent = typeLabel(type) + " · " + fmtDate(dateStr) + " at " + slotLabel(timeStr) + " Eastern · " + venue;
+      $("bookCard").classList.add("hidden");
+      $("doneCard").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = "Request this booking";
+      showError("Connection problem — your request was NOT saved. Call (863) 288-0341 and we will book it with you.");
+    });
+  });
+  $("bookAnother").addEventListener("click", function(){
+    $("doneCard").classList.add("hidden");
+    $("bookCard").classList.remove("hidden");
+    $("bookForm").reset();
+    dateEl.min = todayNY();
+    hideError();
+  });
+}
+if (typeof document !== "undefined" && document.getElementById && document.getElementById("bookForm")){
+  initBookingPage();
+}
+</script>
+</body>
+</html>
