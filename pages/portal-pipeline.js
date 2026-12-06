@@ -125,7 +125,14 @@ function renderBoard(){
   board.innerHTML = h || '<p class="muted">No open deals in this pipeline yet.</p>';
   wireDragDrop();
   var total = deals.length;
-  setMeta(total + " open deal" + (total === 1 ? "" : "s") + " · snapshot " + fmtDate(snapshot.generated_at) + (snapshot.meta && snapshot.meta.unmapped_stage_ids && snapshot.meta.unmapped_stage_ids.length ? " · " + snapshot.meta.unmapped_stage_ids.length + " stage(s) without a known name" : ""));
+  /* T9 fix (Dec 6): the old line printed the SELECTED pipeline's count as
+     "N open deals" — with P1 selected that read as the portal's total
+     (440 from the stale Nov 30 snapshot). Name the pipeline and show the
+     snapshot-wide total from meta.open_deals alongside it. */
+  var allTotal = (snapshot.meta && typeof snapshot.meta.open_deals === "number") ? snapshot.meta.open_deals : snapshot.deals.length;
+  var pname = "";
+  for (var i = 0; i < snapshot.pipelines.length; i++){ if (snapshot.pipelines[i].id === selectedPipeline){ pname = snapshot.pipelines[i].name; break; } }
+  setMeta(total + " open deal" + (total === 1 ? "" : "s") + " in " + (pname || "this pipeline") + " · " + allTotal + " open across all pipelines · snapshot " + fmtDate(snapshot.generated_at) + (snapshot.meta && snapshot.meta.unmapped_stage_ids && snapshot.meta.unmapped_stage_ids.length ? " · " + snapshot.meta.unmapped_stage_ids.length + " stage(s) without a known name" : ""));
 }
 
 function renderPipelineSelect(){
