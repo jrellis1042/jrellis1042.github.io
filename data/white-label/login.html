@@ -112,12 +112,9 @@
 
 /* Billboard ticker — real store counts only. */
 .ticker{max-width:1060px; margin:6px auto 0; padding:0 24px;}
-.ticker-in{position:relative; isolation:isolate; overflow:hidden; border:1px solid rgba(255,184,28,.55); border-radius:14px; background:rgba(255,255,255,.04); padding:11px 0;}
-/* Edge fades as overlays (not mask-image): iOS WebKit drops the animated track when it must composite through an ancestor mask, leaving the pill empty at phone width. Overlays fade the text identically with no mask involved. translateZ(0) on the overlays is load-bearing: the track's will-change:transform + running animation promotes it to its own compositing layer, and a composited child layer paints above all non-layer content of its parent — so without their own layers the z-index:2 overlays sat UNDER the track, the text hard-clipped at the pill edge, and only the caps showed above/below the text line. With both sides composited, z-index orders the layers and the 40px gradient actually fades the letters. isolation:isolate keeps the z-index battle inside this pill. */
-.ticker-in::before,.ticker-in::after{content:""; position:absolute; top:0; bottom:0; width:40px; z-index:2; pointer-events:none; transform:translateZ(0);}
-.ticker-in::before{left:0; background:linear-gradient(90deg,#0b1c28,rgba(11,28,40,0)); border-radius:14px 0 0 14px;}
-.ticker-in::after{right:0; background:linear-gradient(270deg,#0b1c28,rgba(11,28,40,0)); border-radius:0 14px 14px 0;}
-.ticker-track{display:inline-flex; gap:0; white-space:nowrap; animation:tick 36s linear infinite; will-change:transform;}
+.ticker-in{position:relative; overflow:hidden; border:1px solid rgba(255,184,28,.55); border-radius:14px; background:rgba(255,255,255,.04); padding:11px 0;}
+/* Edge fade as a mask on the TRACK itself (the animated element): the overlay-gradient approach rendered solid in WKWebView, and a mask on the ancestor .ticker-in made iOS WebKit drop the composited track entirely. A mask on the animated element is the standard marquee technique — no ancestor mask, no overlay pseudo-elements. */
+.ticker-track{display:inline-flex; gap:0; white-space:nowrap; animation:tick 36s linear infinite; will-change:transform; -webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent); mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);}
 .ticker-track span{font-size:.86rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2); padding:0 18px;}
 .ticker-track span b{color:var(--gold);}
 .ticker-track span i{color:var(--pink); font-style:normal;}
