@@ -9,16 +9,19 @@
  *     snapshot the first time the tab opens.
  *
  * Data comes from inbox-snapshot.json (written by hidden_files/
- * inbox-snapshot.py from the business Gmail only). Email threads get a
- * Reply composer: typing a reply inserts a PENDING row into Supabase
- * table inbox_replies (raw fetch() + anon key, same pattern as
- * portal-pipeline.js; the anon key is public by design, RLS decides
- * what it can do). hidden_files/apply-inbox-replies.py (cron) sends it
- * from the business Gmail with `gmail +reply` — a true in-thread reply
- * whose recipients come from the source message. The tab NEVER shows a
- * reply as sent before Gmail confirms it: a queued reply carries a
- * QUEUED badge, and the next snapshot refresh shows the sent reply
- * under its thread. Facebook / Voice rows stay deep-link only.
+ * inbox-snapshot.py from the business Gmail, Google Voice
+ * notifications, and Instagram DMs for @nocturnalstaffing). Email
+ * threads get a Reply composer: typing a reply inserts a PENDING row
+ * into Supabase table inbox_replies (raw fetch() + anon key, same
+ * pattern as portal-pipeline.js; the anon key is public by design,
+ * RLS decides what it can do). hidden_files/apply-inbox-replies.py
+ * (cron) sends it from the business Gmail with `gmail +reply` — a
+ * true in-thread reply whose recipients come from the source message.
+ * The tab NEVER shows a reply as sent before Gmail confirms it: a
+ * queued reply carries a QUEUED badge, and the next snapshot refresh
+ * shows the sent reply under its thread. Instagram / Facebook /
+ * Voice rows stay deep-link only (Facebook is deep-link only because
+ * the CLI cannot read it — labeled as such, not silently absent).
  */
 (function () {
   'use strict';
@@ -38,8 +41,16 @@
   /* Deep links used when the snapshot cannot be fetched at all. */
   var FALLBACK_LINKS = {
     email: 'https://mail.google.com/mail/u/0/#inbox',
+    instagram: 'https://www.instagram.com/direct/inbox/',
     facebook: 'https://www.facebook.com/1401264826410238/inbox/',
     voice: 'https://voice.google.com/u/0/messages'
+  };
+
+  /* Human label for the "Reply in …" deep-link line (non-email rows). */
+  var CHANNEL_LABELS = {
+    instagram: 'Instagram',
+    facebook: 'Facebook',
+    voice: 'Google Voice'
   };
 
   function el(id) { return document.getElementById(id); }
@@ -172,7 +183,7 @@
         + (t.snippet ? '<span class="inbox-snip">' + esc(t.snippet) + '</span>' : '')
         + (state ? '<br>' + state : '')
         + '<br><span class="inbox-reply">Reply in '
-        + esc(t.channel === 'facebook' ? 'Facebook' : 'Google Voice')
+        + esc(CHANNEL_LABELS[t.channel] || t.channel || '')
         + ' &rarr;</span>'
         + '</a>';
     }
@@ -204,7 +215,8 @@
     var info = (snap.channels && snap.channels[channel]) || {};
     var link = info.deep_link || FALLBACK_LINKS[channel] || '#';
     var openLabel = channel === 'email' ? 'Open in Gmail'
-      : channel === 'facebook' ? 'Open Page inbox' : 'Open Google Voice';
+      : channel === 'instagram' ? 'Open Instagram DMs'
+      : channel === 'facebook' ? 'Open Page inbox (deep-link only)' : 'Open Google Voice';
     var h = '<div class="inbox-chan"><h3>' + esc(label) + ' (' + threads.length + ')</h3>'
       + '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + openLabel + ' &rarr;</a></div>';
     if (info.note) h += '<p class="muted inbox-meta">' + esc(info.note) + '</p>';
@@ -239,7 +251,8 @@
     };
     body.innerHTML = meta
       + sectionHtml('Email', 'email', snap, byChan('email'))
-      + sectionHtml('Facebook Page', 'facebook', snap, byChan('facebook'))
+      + sectionHtml('Instagram', 'instagram', snap, byChan('instagram'))
+      + sectionHtml('Facebook Page (deep-link only)', 'facebook', snap, byChan('facebook'))
       + sectionHtml('Google Voice', 'voice', snap, byChan('voice'));
   }
 
@@ -249,6 +262,7 @@
     body.innerHTML = '<p class="muted">The inbox snapshot could not be loaded '
       + 'right now — it refreshes every 30 minutes. Open the apps directly:</p>'
       + '<p><a href="' + FALLBACK_LINKS.email + '" target="_blank" rel="noopener">Gmail inbox &rarr;</a><br>'
+      + '<a href="' + FALLBACK_LINKS.instagram + '" target="_blank" rel="noopener">Instagram DMs &rarr;</a><br>'
       + '<a href="' + FALLBACK_LINKS.facebook + '" target="_blank" rel="noopener">Facebook Page inbox &rarr;</a><br>'
       + '<a href="' + FALLBACK_LINKS.voice + '" target="_blank" rel="noopener">Google Voice messages &rarr;</a></p>';
   }
