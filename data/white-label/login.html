@@ -110,18 +110,33 @@
 }
 
 
-/* Billboard ticker — real store counts only. */
-.ticker{max-width:1060px; margin:6px auto 0; padding:0 24px;}
-.ticker-in{position:relative; isolation:isolate; overflow:hidden; border:1px solid rgba(255,184,28,.55); border-radius:14px; background:rgba(255,255,255,.04); padding:11px 0;}
-/* Edge fades as overlays (not mask-image): iOS WebKit drops the animated track when it must composite through an ancestor mask, leaving the pill empty at phone width. Overlays fade the text identically with no mask involved. translateZ(0) on the overlays is load-bearing: the track's will-change:transform + running animation promotes it to its own compositing layer, and a composited child layer paints above all non-layer content of its parent — so without their own layers the z-index:2 overlays sat UNDER the track, the text hard-clipped at the pill edge, and only the caps showed above/below the text line. With both sides composited, z-index orders the layers and the 40px gradient actually fades the letters. isolation:isolate keeps the z-index battle inside this pill. */
-.ticker-in::before,.ticker-in::after{content:""; position:absolute; top:0; bottom:0; width:40px; z-index:2; pointer-events:none; transform:translateZ(0);}
-.ticker-in::before{left:0; background:linear-gradient(90deg,#0b1c28,rgba(11,28,40,0)); border-radius:14px 0 0 14px;}
-.ticker-in::after{right:0; background:linear-gradient(270deg,#0b1c28,rgba(11,28,40,0)); border-radius:0 14px 14px 0;}
-.ticker-track{display:inline-flex; gap:0; white-space:nowrap; animation:tick 36s linear infinite; will-change:transform;}
-.ticker-track span{font-size:.86rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2); padding:0 18px;}
-.ticker-track span b{color:var(--gold);}
-.ticker-track span i{color:var(--pink); font-style:normal;}
-@keyframes tick{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+/* Store counts spotlight (v2, Dec 6 2026) — replaces the scrolling marquee.
+   The marquee died three ways in iOS WebKit: an ancestor mask dropped the
+   track, overlay gradients rendered solid, a track mask made the text vanish.
+   This design never needs an edge fade: one stat at a time, large and
+   centered, swapped by plain opacity/transform transitions on ordinary
+   elements. No masks, no overlay gradients, no infinite animation,
+   no composited layers. */
+.spot{max-width:1060px; margin:6px auto 0; padding:0 24px;}
+.spot-in{position:relative; border:1px solid rgba(255,184,28,.55); border-radius:14px; background:rgba(255,255,255,.04); padding:18px 20px 16px; text-align:center; overflow:hidden;}
+.spot-stage{position:relative; height:92px;}
+.spot-slide{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; opacity:0; transform:translateY(8px); transition:opacity .6s ease, transform .6s ease; pointer-events:none;}
+.spot-slide.is-active{opacity:1; transform:translateY(0); pointer-events:auto;}
+.spot-num{font-size:2.1rem; line-height:1; font-weight:800; letter-spacing:-.01em; color:var(--gold);}
+.spot-label{font-size:.82rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2);}
+.spot-dots{display:flex; justify-content:center; gap:7px; margin-top:12px;}
+.spot-dots button{width:7px; height:7px; padding:0; border:0; border-radius:99px; background:rgba(255,255,255,.25); cursor:pointer; transition:width .3s ease, background .3s ease;}
+.spot-dots button.is-active{width:20px; background:var(--gold);}
+.spot-bar{position:absolute; left:0; right:0; bottom:0; height:2px; background:rgba(255,255,255,.08);}
+.spot-bar i{display:block; height:100%; width:0; background:var(--gold);}
+@media(max-width:640px){
+  .spot-stage{height:82px;}
+  .spot-num{font-size:1.75rem;}
+  .spot-label{font-size:.74rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  .spot-slide{transition:none;}
+}
 
 /* Pitch sections below the door. */
 .sections{max-width:1060px; margin:0 auto; padding:26px 24px 24px;}
@@ -317,17 +332,21 @@
   </div>
 </div>
 
-<div class="ticker" aria-label="Store counts ticker">
-  <div class="ticker-in"><div class="ticker-track" id="tickerTrack">
-    <span><b>278</b> venue records</span><span><i>·</i></span>
-    <span><b>35</b> Verified Owner</span><span><i>·</i></span>
-    <span><b>21</b> Verified Contact</span><span><i>·</i></span>
-    <span><b>222</b> Candidate</span><span><i>·</i></span>
-    <span><b>56</b> verified emails</span><span><i>·</i></span>
-    <span>Gate <b>278 of 1,000</b> — 27.8%</span><span><i>·</i></span>
-    <span>Verified <b>Nov 15&ndash;Dec 6, 2026</b></span><span><i>·</i></span>
-    <span>Re-verified every <b>90 days</b></span><span><i>·</i></span>
-  </div></div>
+<div class="spot" aria-label="Store counts spotlight">
+  <div class="spot-in">
+    <div class="spot-stage" id="spotStage">
+      <div class="spot-slide is-active" data-i="0"><b class="spot-num" data-count="278">278</b><span class="spot-label">venue records</span></div>
+      <div class="spot-slide" data-i="1"><b class="spot-num" data-count="35">35</b><span class="spot-label">Verified Owner</span></div>
+      <div class="spot-slide" data-i="2"><b class="spot-num" data-count="21">21</b><span class="spot-label">Verified Contact</span></div>
+      <div class="spot-slide" data-i="3"><b class="spot-num" data-count="222">222</b><span class="spot-label">Candidate</span></div>
+      <div class="spot-slide" data-i="4"><b class="spot-num" data-count="56">56</b><span class="spot-label">verified emails</span></div>
+      <div class="spot-slide" data-i="5"><b class="spot-num">278 of 1,000</b><span class="spot-label">Launch gate — 27.8%</span></div>
+      <div class="spot-slide" data-i="6"><b class="spot-num">Nov 15&ndash;Dec 6, 2026</b><span class="spot-label">Verified</span></div>
+      <div class="spot-slide" data-i="7"><b class="spot-num">90 days</b><span class="spot-label">Re-verified every</span></div>
+    </div>
+    <div class="spot-dots" id="spotDots" role="tablist" aria-label="Choose a count"></div>
+    <div class="spot-bar" aria-hidden="true"><i id="spotBar"></i></div>
+  </div>
 </div>
 
 <div class="sections">
@@ -768,9 +787,79 @@ var NocturnalAuth = (function(){
       applyColors(t.p, t.a);
     });
   });
-  /* Ticker: duplicate the track content once for a seamless loop. */
-  var tr = el("tickerTrack");
-  if (tr) tr.innerHTML += tr.innerHTML;
+  /* Counts spotlight (v2): one stat at a time, crossfaded. Plain opacity /
+     transform transitions + a count-up on numeric slides — no scrolling
+     track, no mask, no composited layer. Dots jump to a stat; the gold bar
+     shows time until the next one. Auto-advance pauses when the tab hides,
+     and stays still entirely under prefers-reduced-motion. */
+  (function(){
+    var stage = el("spotStage");
+    if (!stage) return;
+    var slides = stage.querySelectorAll(".spot-slide");
+    var dotsBox = el("spotDots");
+    var bar = el("spotBar");
+    var n = slides.length;
+    var idx = 0;
+    var timer = null;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function countUp(numEl, target){
+      var start = null;
+      var dur = 800;
+      function step(ts){
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        numEl.textContent = Math.round(target * eased);
+        if (p < 1) requestAnimationFrame(step);
+        else numEl.textContent = target;
+      }
+      requestAnimationFrame(step);
+    }
+    function startBar(){
+      if (!bar || reduceMotion) return;
+      bar.style.transition = "none";
+      bar.style.width = "0%";
+      void bar.offsetWidth;
+      bar.style.transition = "width 4s linear";
+      bar.style.width = "100%";
+    }
+    function show(i, animate){
+      for (var s = 0; s < n; s++) slides[s].classList.toggle("is-active", s === i);
+      var dots = dotsBox ? dotsBox.children : [];
+      for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("is-active", d === i);
+      idx = i;
+      if (animate !== false) {
+        var numEl = slides[i].querySelector(".spot-num[data-count]");
+        if (numEl) countUp(numEl, parseInt(numEl.getAttribute("data-count"), 10));
+      }
+      startBar();
+    }
+    function restart(){
+      stop();
+      if (!reduceMotion) timer = setInterval(function(){ show((idx + 1) % n); }, 4000);
+    }
+    function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+    if (dotsBox) {
+      for (var k = 0; k < n; k++) {
+        (function(k){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("role", "tab");
+          var label = slides[k].querySelector(".spot-label");
+          b.setAttribute("aria-label", "Show " + (label ? label.textContent : ("count " + (k + 1))));
+          if (k === 0) b.classList.add("is-active");
+          b.addEventListener("click", function(){ show(k); restart(); });
+          dotsBox.appendChild(b);
+        })(k);
+      }
+    }
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) stop();
+      else restart();
+    });
+    show(0);
+    restart();
+  })();
   applyName();
   applyDomain();
   applyColors("#0C4A42", "#D9A441");
