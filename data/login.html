@@ -12,7 +12,7 @@
     --ink:#fff; --ink2:#d9cbbd; --muted:#9a8fb0; --line:rgba(45,212,191,.45);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;overflow-x:hidden}
   body{
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--ink); min-height:100vh;
@@ -63,14 +63,14 @@
   .btn-join{background:linear-gradient(135deg, var(--gold), #ff8a00); color:#241300;
     box-shadow:0 8px 24px rgba(255,182,39,.35);}
   .btn:active{transform:translateY(1px);}
-  .forgot{display:block; text-align:center; font-size:.9rem; margin:14px 0 4px;}
+  .forgot{display:block; text-align:center; font-size:.9rem; margin:14px 0 4px; padding:12px 0;}
   .note{display:none; font-size:.86rem; color:var(--ink2); background:rgba(255,182,39,.08);
     border:1px solid rgba(255,182,39,.3); border-radius:10px; padding:10px 12px; margin:10px 0 0; line-height:1.5;}
   .div{ display:flex; align-items:center; gap:12px; color:var(--muted); font-size:.82rem; margin:18px 0;}
   .div:before,.div:after{content:""; flex:1; height:1px; background:rgba(255,255,255,.16);}
   .fine{text-align:center; color:var(--muted); font-size:.82rem; margin:14px 0 0; line-height:1.5;}
   .fine b{color:var(--ink2);}
-  .backlink{display:block; text-align:center; font-size:.9rem; margin-top:16px;}
+  .backlink{display:block; text-align:center; font-size:.9rem; margin-top:16px; padding:12px 0;}
   .row2{display:grid; grid-template-columns:1fr 1fr; gap:0 14px;}
   .check{display:flex; gap:10px; align-items:flex-start; font-size:.88rem; color:var(--ink2);
     cursor:pointer; line-height:1.45; margin:2px 0 14px;}
