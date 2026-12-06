@@ -1,21 +1,18 @@
 {
- "generated_at": "2026-12-06T08:46:49.422399+00:00",
+ "generated_at": "2026-12-06T08:48:55.194323+00:00",
  "source": "in-house CRM via crm_local.py (open deals + organizations)",
  "stage_map_source": "hidden_files/pd_stages_cur.json (2026-11-03); no live /v1/stages endpoint exists",
  "meta": {
-  "open_deals": 485,
+  "open_deals": 483,
   "organizations": 468,
   "by_pipeline": {
    "1": 456,
-   "3": 2,
    "4": 8,
    "5": 19
   },
   "by_stage": {
    "1": 361,
    "2": 95,
-   "13": 1,
-   "18": 1,
    "19": 8,
    "27": 19
   },
@@ -587,30 +584,6 @@
    "pipeline_id": 4,
    "pipeline_name": "NSA Rotation Sources",
    "next_activity_date": "2026-10-26",
-   "value": 0
-  },
-  {
-   "id": 28,
-   "title": "Launch \u2014 QR Post Boost ($21, Oct 22\u201329)",
-   "org": null,
-   "org_id": null,
-   "stage_id": 18,
-   "stage_name": "Scale or Kill",
-   "pipeline_id": 3,
-   "pipeline_name": "NSA Marketing",
-   "next_activity_date": "2026-10-28",
-   "value": 21
-  },
-  {
-   "id": 29,
-   "title": "College Schools Recruiting Push",
-   "org": null,
-   "org_id": null,
-   "stage_id": 13,
-   "stage_name": "Idea",
-   "pipeline_id": 3,
-   "pipeline_name": "NSA Marketing",
-   "next_activity_date": "2026-10-27",
    "value": 0
   },
   {
