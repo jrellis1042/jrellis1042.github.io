@@ -283,10 +283,23 @@
 #inboxData .inbox-snip{font-size:.85rem;color:#bbb;margin:.15rem 0 0}
 #inboxData .inbox-badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;border:1px solid #555;border-radius:999px;padding:.05rem .45rem;color:#ffd75e}
 #inboxData .inbox-reply{font-size:.82rem;font-weight:700;color:#ff2e88}
+#inboxData .inbox-actions{display:flex;gap:12px;align-items:center;margin-top:.35rem;flex-wrap:wrap}
+#inboxData .inbox-actions a{font-size:.82rem;font-weight:700;color:#ff2e88}
+#inboxData .inbox-replybtn{font:inherit;font-size:.82rem;font-weight:700;color:#fff;background:#ff2e88;border:0;border-radius:999px;padding:.3rem .8rem;cursor:pointer}
+#inboxData .inbox-replybtn:hover{opacity:.85}
+#inboxData .inbox-composer{margin-top:.5rem}
+#inboxData .inbox-clabel{display:block;font-size:.82rem;color:#bbb;margin-bottom:.3rem}
+#inboxData .inbox-ta{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;color:#fff;background:#111;border:1px solid #444;border-radius:8px;padding:.5rem;resize:vertical}
+#inboxData .inbox-cbtns{display:flex;gap:8px;margin-top:.4rem;flex-wrap:wrap}
+#inboxData .inbox-send{font:inherit;font-size:.85rem;font-weight:700;color:#fff;background:#ff2e88;border:0;border-radius:999px;padding:.35rem .9rem;cursor:pointer}
+#inboxData .inbox-send:disabled{opacity:.5;cursor:default}
+#inboxData .inbox-cstatus{display:block;font-size:.82rem;color:#ffd75e;margin-top:.3rem}
+#inboxData .inbox-queued{display:block;font-size:.82rem;font-weight:700;color:#ffd75e;margin-top:.3rem}
+#inboxData .inbox-sentreply{display:block;font-size:.85rem;color:#bbb;margin-top:.3rem}
 @media (max-width:520px){#inboxData .inbox-time{margin-left:0}}
 </style>
 <h2>Conversations — One Inbox</h2>
-<p class="muted">Read-only v1. Email, Facebook Page messages, and Google Voice texts in one place. Replies happen in the native app — tap a thread to open it where it lives. Nothing here sends, marks read, or deletes.</p>
+<p class="muted">Email, Facebook Page messages, and Google Voice texts in one place. Email threads can be replied to right here — type a reply and it sends from the business Gmail, in the same thread, within a few minutes. Facebook and Voice threads still open in their native app. Nothing here marks read or deletes.</p>
 <div id="inboxBody"><p class="muted">Loading the inbox…</p></div>
 <p><button id="inboxRefresh" type="button" class="ghost">Refresh inbox</button></p>
 </div>
