@@ -155,6 +155,7 @@ var NocturnalAuth = (function(){
   --radius:18px; --shadow:0 8px 30px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
+html,body{overflow-x:hidden}
 body{margin:0;font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 button{font-family:inherit;cursor:pointer;min-height:44px}
@@ -204,7 +205,7 @@ header nav a:hover{color:var(--ink)}
 .waitlist p{margin:0 0 18px;color:var(--ink2);font-size:15px}
 .waitlist form{display:grid;gap:12px;max-width:520px}
 .waitlist label{font-size:13px;font-weight:700;color:var(--ink2)}
-.waitlist input,.waitlist select{background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:12px 14px;font-size:15px;font-family:inherit;width:100%}
+.waitlist input,.waitlist select{background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:12px 14px;font-size:16px;font-family:inherit;width:100%}
 .waitlist button{background:var(--gold);color:#1a1200;border:0;border-radius:999px;padding:13px 22px;font-weight:800;font-size:15px}
 .waitlist .note{font-size:13px;color:var(--ink3);margin:12px 0 0}
 .house-switch{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;margin:18px 0 0}
@@ -235,14 +236,14 @@ table.data-table td.num{font-family:"IBM Plex Mono",monospace}
 .preview-card p{margin:10px 0 0;color:var(--ink2);font-size:14px}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .filters label{font-size:13px;font-weight:700;color:var(--ink2)}
-.filters select{margin-top:4px;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:15px}
+.filters select{margin-top:4px;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:16px}
 
 /* Metro coverage map, Verified standard, Recently verified — added Nov 17 2026. Breakpoint-free: no width media queries. */
 .coverage-state{margin-top:22px}
 .coverage-state h3{margin:0 0 4px;font-size:17px}
 .coverage-state .state-count{color:var(--ink3);font-size:13px;margin:0 0 14px}
 .dot-grid{display:flex;flex-wrap:wrap;gap:18px 22px;align-items:flex-end}
-.metro-dot{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:92px;text-align:center}
+.metro-dot{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:104px;text-align:center}
 .metro-dot .bubble{width:var(--d,26px);height:var(--d,26px);border-radius:50%;background:var(--gold-bg);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--gold);font-size:13px}
 .metro-dot .m-name{font-size:13px;font-weight:700;color:var(--ink)}
 .metro-dot .m-count{font-size:12px;color:var(--ink3)}
@@ -282,6 +283,7 @@ table.data-table td.num{font-family:"IBM Plex Mono",monospace}
 .sage-chips button.active{background:#1b9e8f;border-color:#1b9e8f}
 .sage-view{font-size:.72rem;color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:640px){
+  .hero h1{line-height:1.05}
   .sage-fab{padding:9px 13px 9px 9px;font-size:.88rem;bottom:12px;right:12px}
   .sage-fab .avatar{width:32px;height:32px}
 }
