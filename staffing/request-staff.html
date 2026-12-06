@@ -170,26 +170,13 @@ section{position:relative;padding:86px 0;overflow:hidden}
 .btn:hover{transform:translateY(-1px)}
 /* NAV */
 .topbar{position:sticky;top:0;z-index:60}
-.nav{position:relative;z-index:61;background:rgba(8,8,13,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-in{width:min(1180px,calc(100% - 32px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
 .logo{display:flex;align-items:center;gap:10px;font-family:Bebas Neue,sans-serif;font-size:1.7rem;letter-spacing:.14em;line-height:1;text-decoration:none}
 .logo-img{height:42px;width:auto;flex-shrink:0}
 .logo span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{display:block;font-family:Manrope,sans-serif;font-size:.58rem;letter-spacing:.42em;color:var(--teal);font-weight:800}
-.nav-links{display:flex;gap:20px;font-size:.86rem;font-weight:700}
-.nav-links a{text-decoration:none;color:var(--muted)} .nav-links a:hover{color:white}
-.nav-actions{display:flex;gap:10px;align-items:center}
-.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;flex-shrink:0}
-.nav-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
-.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:860px){.nav-toggle{display:flex}.nav-links{display:none}.nav.open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,6,9,.98);border-bottom:1px solid var(--line);padding:8px 20px 16px}.nav.open .nav-links a{display:block;padding:13px 4px;font-size:1rem;border-top:1px solid rgba(255,255,255,.07)}}
 @media(max-width:640px){
-  .nav-in{gap:8px}
   .logo{font-size:1.15rem;letter-spacing:.08em}
   .logo small{font-size:.48rem;letter-spacing:.22em}
-  .nav-actions .btn{padding:9px 12px !important;font-size:.78rem;white-space:nowrap}
   .hero{padding:56px 0 60px}
 }
 
