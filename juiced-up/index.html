@@ -278,17 +278,17 @@ var NocturnalAuth = (function(){
         position:absolute; inset:0; opacity:0; transition:opacity .9s ease; pointer-events:none;
       }
       .slide.active{ opacity:1; pointer-events:auto; }
-      .slide img{ width:100%; height:100%; object-fit:cover; }
+      .slide img{ width:100%; height:100%; object-fit:cover; pointer-events:none; }
       .slide::after{
         content:""; position:absolute; inset:0;
-        background:linear-gradient(180deg, transparent 55%, rgba(8,8,13,.72) 100%);
+        background:linear-gradient(180deg, transparent 55%, rgba(8,8,13,.72) 100%); pointer-events:none;
       }
       .slide-cap{
         position:absolute; left:20px; bottom:18px; z-index:2;
         font-weight:800; letter-spacing:.16em; text-transform:uppercase; font-size:12.5px; color:#fff;
       }
       .slide-nav{
-        position:absolute; right:14px; bottom:12px; z-index:3; display:flex; gap:8px;
+        position:absolute; right:14px; bottom:12px; z-index:5; display:flex; gap:8px;
       }
       .slide-nav button{
         width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.4);
@@ -667,13 +667,13 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
 .segments{display:flex;gap:5px;margin-top:12px}
 .seg{flex:1;height:4px;background:#26262d;border-radius:2px;overflow:hidden}
 .seg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red))}
-.controls{display:flex;align-items:center;gap:12px;margin-top:12px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
 .ctl-btn{width:48px;height:48px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);
   background:var(--panel-2);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:0}
 .ctl-btn:hover{border-color:var(--gold)}
 .controls .spacer{flex:1}
 .controls .note{font-size:.82rem;color:var(--ink-dim);text-align:right}
-#filmstrip{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+#filmstrip{display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible;margin-top:12px;padding-bottom:4px}
 .thumb{position:relative;flex:0 0 auto;width:76px;height:56px;border:2px solid transparent;border-radius:8px;
   overflow:hidden;padding:0;background:var(--panel-2);min-height:0}
 .thumb.active{border-color:var(--gold)}
