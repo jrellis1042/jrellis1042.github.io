@@ -14,6 +14,11 @@
      moved cards carry a PENDING badge until the next snapshot refresh
      shows the deal in its new stage. If the queue table is not live
      yet, cards are not draggable at all and the setup note says so.
+   - P1 DERIVED STAGES (R1/T1, 2026-12-06): pipeline-1 cards are NEVER
+     draggable — their stages follow touch state (see
+     hidden_files/p1_stage_rule.py) and the applier ignores P1 drags.
+     The board says so under the P1 columns. Other pipelines drag
+     normally.
    - No external asset refs. Works in the portal's responsive layout:
      columns scroll horizontally on narrow screens, cards never cut off.
 */
@@ -86,7 +91,11 @@ function stageName(sid){
 
 function cardHTML(deal){
   var pend = pendingByDeal[deal.id];
-  var h = '<div class="pipeline-card' + (pend ? " pending" : "") + '" draggable="' + (queueLive === true ? "true" : "false") + '" data-deal-id="' + deal.id + '" data-stage-id="' + deal.stage_id + '">';
+  /* P1 cards are never draggable: their stages are derived from touch
+     state (R1/T1), not moved by hand. Every other pipeline drags when
+     the queue is live. */
+  var canDrag = (queueLive === true) && (deal.pipeline_id !== 1);
+  var h = '<div class="pipeline-card' + (pend ? " pending" : "") + '" draggable="' + (canDrag ? "true" : "false") + '" data-deal-id="' + deal.id + '" data-stage-id="' + deal.stage_id + '" data-pipeline-id="' + deal.pipeline_id + '">';
   h += '<div class="card-title">' + esc(deal.org || deal.title || ("Deal " + deal.id)) + '</div>';
   if (deal.org && deal.title && deal.title !== deal.org) h += '<div class="card-org">' + esc(deal.title) + '</div>';
   h += '<div class="card-meta">#' + deal.id;
@@ -132,7 +141,12 @@ function renderBoard(){
   var allTotal = (snapshot.meta && typeof snapshot.meta.open_deals === "number") ? snapshot.meta.open_deals : snapshot.deals.length;
   var pname = "";
   for (var i = 0; i < snapshot.pipelines.length; i++){ if (snapshot.pipelines[i].id === selectedPipeline){ pname = snapshot.pipelines[i].name; break; } }
-  setMeta(total + " open deal" + (total === 1 ? "" : "s") + " in " + (pname || "this pipeline") + " · " + allTotal + " open across all pipelines · snapshot " + fmtDate(snapshot.generated_at) + (snapshot.meta && snapshot.meta.unmapped_stage_ids && snapshot.meta.unmapped_stage_ids.length ? " · " + snapshot.meta.unmapped_stage_ids.length + " stage(s) without a known name" : ""));
+  /* P1 derived stages (R1/T1, Dec 6): say so under the P1 columns —
+     the cards are not draggable and the stage follows touch state. */
+  var p1Note = (selectedPipeline === 1)
+    ? " · P1 stages follow touch state — cards are not draggable; a stage moves when the Engine records a touch, reply, meeting, pilot, or signing."
+    : "";
+  setMeta(total + " open deal" + (total === 1 ? "" : "s") + " in " + (pname || "this pipeline") + " · " + allTotal + " open across all pipelines · snapshot " + fmtDate(snapshot.generated_at) + (snapshot.meta && snapshot.meta.unmapped_stage_ids && snapshot.meta.unmapped_stage_ids.length ? " · " + snapshot.meta.unmapped_stage_ids.length + " stage(s) without a known name" : "") + p1Note);
 }
 
 function renderPipelineSelect(){
@@ -151,6 +165,9 @@ function wireDragDrop(){
   Array.prototype.forEach.call(cards, function(card){
     card.addEventListener("dragstart", function(e){
       if (queueLive !== true){ e.preventDefault(); return; }
+      /* P1 cards never drag (derived stages, R1/T1) — belt and braces
+         behind draggable="false" in cardHTML. */
+      if (parseInt(card.getAttribute("data-pipeline-id"), 10) === 1){ e.preventDefault(); return; }
       e.dataTransfer.setData("text/plain", JSON.stringify({
         dealId: parseInt(card.getAttribute("data-deal-id"), 10),
         fromStage: parseInt(card.getAttribute("data-stage-id"), 10)
