@@ -725,6 +725,13 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
 .proof .rules-grid{text-align:left}
 .proof.faq{text-align:left}
 .screen .slide::after{display:none}
+/* ---- mobile polish (2026-12-06): collapse 3-col/2-col grids + topstrip wrap at phone width ---- */
+@media(max-width:640px){
+.review .grid,.rules-grid{grid-template-columns:1fr}
+.finale{grid-template-columns:1fr}
+.topstrip{flex-wrap:wrap}
+.topstrip .logo-cup{width:44px;height:44px}
+}
 </style>
 <div class="hs-topbar sticky" style="--bar-accent:#ff8a2a;">
   <div class="hs-menu-wrap">
