@@ -212,6 +212,7 @@ p{line-height:1.65;color:var(--muted)}
 @media(max-width:640px){
   .board-bar{flex-wrap:wrap}
   .board-tabs{margin-left:auto}
+  .board-tabs button{padding:10px 14px}
   .board-body{overflow-x:hidden;font-size:12px}
   .board-pane.active{white-space:normal;min-width:0;overflow-wrap:anywhere}
   .board-pane div{margin-bottom:2px}
@@ -266,7 +267,7 @@ section{padding:76px 0}
 .mock-row{display:flex;gap:8px;align-items:center}
 .mock-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.10)}
 .mock-bar.blue{background:rgba(47,107,255,.55)}.mock-bar.teal{background:rgba(44,232,166,.5)}.mock-bar.amber{background:rgba(255,176,58,.5)}.mock-bar.pink{background:rgba(255,92,138,.45)}
-.mock-pill{font-family:"JetBrains Mono";font-size:10px;padding:4px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.mock-pill{font-family:"JetBrains Mono";font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
 .card-body{padding:18px}
 .card-body h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .card-body p{font-size:14px;margin:8px 0 0}
@@ -352,6 +353,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 30p
   .contact{text-align:center}
   .contact .mail{display:inline-block;margin-top:20px;font-size:20px;font-weight:800;color:var(--teal);text-decoration:none;border-bottom:2px solid rgba(44,232,166,.4);padding-bottom:4px}
   .contact .mail:hover{color:#fff;border-color:var(--teal)}
+  @media(max-width:480px){.pill{flex-wrap:wrap;justify-content:center;max-width:100%;font-size:11px}.contact .mail{font-size:17px;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -404,7 +406,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
 .holden-body .msg.user{background:#047857;color:white;align-self:flex-end;border-bottom-right-radius:4px}
 .holden-body .msg a{color:#ffb03a;font-weight:800}
 .holden-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0}
-.holden-chips button{background:rgba(255,255,255,.07);border:1px solid var(--line);color:white;border-radius:999px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:.78rem;font-family:inherit}
+.holden-chips button{background:rgba(255,255,255,.07);border:1px solid var(--line);color:white;border-radius:999px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:.78rem;font-family:inherit}
 .holden-chips button.active{background:#10b981;border-color:#10b981}
 .holden-view{font-size:.72rem;color:#2ce8a6;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .holden-quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid var(--line)}
@@ -543,7 +545,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
     <div class="wrap stats-in">
       <div class="stat"><b>5</b><span>Businesses</span></div>
       <div class="stat"><b>19</b><span>Talent Registered</span></div>
-      <div class="stat"><b>278 / 1,000</b><span>Records to Launch Gate</span></div>
+      <div class="stat"><b>278 / 1,000</b><span>Records to Gate</span></div>
       <div class="stat"><b>381</b><span>Venues Tracked</span></div>
     </div>
   </div>
