@@ -1747,5 +1747,46 @@ var NocturnalAuth = (function(){
       });
       </script>
 
+
+<style>
+/* ===== BUILD-FLOW FIX 2026-12-08 — FAB SCROLL CLEARANCE =====
+   The Dec 8 weekly verification found the fixed Ask-a-host pill covering
+   page-end content (Owners Login tab, footer links) at phone width on
+   every page: the pill sits fixed at bottom:12-16px and the page had no
+   bottom clearance, so the last content could never scroll clear of it.
+   Reserve 104px of scroll clearance at phone widths. No content, layout
+   or behaviour change; the pill itself is untouched. Gate: build-flow
+   gate (c) — files/website-build-flow-2026-12-08.md. */
+@media (max-width:760px){
+  html{scroll-padding-bottom:104px}
+  body{padding-bottom:104px}
+}
+</style>
+
+<style>
+/* ===== BUILD-FLOW FIX 2026-12-08 — FOOTER + GRID-TRACK WIDTH GUARDS =====
+   Root cause (measured at 390px): this page merges several stylesheets
+   whose generic classes collide. (1) The shared footer reuses .wrap,
+   which the merged sheets render as a grid whose track sizes to the
+   content's max-content; the footer logo <img> renders at its natural
+   1201px because the page's own .logo-crop rules lose the cascade, so
+   the whole footer chain (foot-grid, foot-base, Owners Login tab) laid
+   out 1201px wide in a 390px viewport, masked only by overflow-x:hidden
+   on body. (2) Section .wrap grid tracks size with an automatic minimum
+   of the widest child's min-content, pushing the billboard counter and
+   closing line past the right screen edge; the 26-bulb row (346px)
+   exceeds the billboard's ~330px inner width. The rules below restore
+   the page's own footer-crop design and cap grid tracks and the bulb
+   row at phone width. Desktop layout is unchanged. */
+.foot-brand .logo-crop{width:220px;max-width:100%;overflow:hidden}
+.foot-brand .logo-crop img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain}
+.foot-grid,.foot-base,.foot-brand,.foot-col{min-width:0}
+.foot-brand{max-width:100%}
+.bulbs i{flex:0 1 auto;min-width:0}
+footer .wrap{display:block}
+@media (max-width:760px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </body>
 </html>
