@@ -1121,5 +1121,20 @@ document.querySelectorAll('.onyx-chip').forEach(function(c){
 });
 </script>
 
-  </body>
+  
+<style>
+/* ===== BUILD-FLOW FIX 2026-12-08 — FAB SCROLL CLEARANCE =====
+   The Dec 8 weekly verification found the fixed Ask-a-host pill covering
+   page-end content (Owners Login tab, footer links) at phone width on
+   every page: the pill sits fixed at bottom:12-16px and the page had no
+   bottom clearance, so the last content could never scroll clear of it.
+   Reserve 104px of scroll clearance at phone widths. No content, layout
+   or behaviour change; the pill itself is untouched. Gate: build-flow
+   gate (c) — files/website-build-flow-2026-12-08.md. */
+@media (max-width:760px){
+  html{scroll-padding-bottom:104px}
+  body{padding-bottom:104px}
+}
+</style>
+</body>
 </html>
