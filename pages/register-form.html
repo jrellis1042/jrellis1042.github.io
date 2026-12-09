@@ -10,13 +10,15 @@
 <meta id="form-refresh" http-equiv="refresh" content="2; url=https://docs.google.com/forms/d/e/1FAIpQLSc_Z0oPKVkEUAJmGbc_FZXkpCx9nb4PMOAgMrnE78r2KaeQoQ/viewform">
 <style>body{font-family:Manrope,system-ui,sans-serif;max-width:640px;margin:0 auto;padding:0 1rem 2rem;text-align:center;background:#08080d;color:#f4f2ee}h1{font-family:Anton,sans-serif;letter-spacing:.04em}a.btn{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border:0;border-radius:18px;background:linear-gradient(135deg,#ff2e88,#ff6a3d);color:#fff;text-decoration:none;font-weight:700}.mini-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:18px;text-align:left}.mini-nav a{color:inherit;text-decoration:none}.mini-nav .lockup{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.14em}.mini-nav .lockup span{color:#ff2e88}.mini-nav .home{font-size:.85rem;font-weight:700;color:#ff2e88}.muted{color:#9a8992;font-size:.85rem}</style>
 <script>
-/* One redirect template for both registration forms (?form=talent|venue).
-   Folded from pages/talent-form.html + pages/venue-form.html (W1-1.10, Dec 6, 2026).
+/* One redirect template for the registration forms (?form=talent|venue|academy).
+   Folded from pages/talent-form.html + pages/venue-form.html (W1-1.10, Dec 6, 2026);
+   academy added Dec 9, 2026 (Academy build — Nocturnal Training Institute enrollment intake).
    Static defaults are the talent form; the script below rewrites them for venue.
    Any query params other than `form` are forwarded to the Google Form. */
 var FORMS = {
   talent: {title: 'Talent Registration', url: 'https://docs.google.com/forms/d/e/1FAIpQLSc_Z0oPKVkEUAJmGbc_FZXkpCx9nb4PMOAgMrnE78r2KaeQoQ/viewform'},
-  venue: {title: 'Venue Registration', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfaLRp09qbRvD93g2O21mjex_pRmLq-NeJNepPXizEh7h-aQQ/viewform'}
+  venue: {title: 'Venue Registration', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfaLRp09qbRvD93g2O21mjex_pRmLq-NeJNepPXizEh7h-aQQ/viewform'},
+  academy: {title: 'Academy Enrollment', url: 'https://docs.google.com/forms/d/e/1FAIpQLSdv9iLuPRBhDYiiGTdquNvLNfFz-qX4bjAieE7CuXGRLVYdNw/viewform'}
 };
 var _params = new URLSearchParams(location.search);
 var FORM_KEY = FORMS[_params.get('form')] ? _params.get('form') : 'talent';
