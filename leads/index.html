@@ -521,6 +521,20 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
 .hs-item:focus-visible{outline:2px solid var(--bar-accent,#d8a94e);outline-offset:1px}
 .hs-item.active{color:var(--bar-accent,#d8a94e);font-weight:700;text-shadow:0 0 10px color-mix(in srgb,var(--bar-accent,#d8a94e) 80%,transparent)}
 .hs-item.active img{border-color:var(--bar-accent,#d8a94e);box-shadow:0 0 16px color-mix(in srgb,var(--bar-accent,#d8a94e) 80%,transparent)}
+
+/* Phone fit (2026-12-09) — under 560px the switcher bar compacts its own internals
+   (bar margins/padding, Menu tab, item padding, label + count type) so Menu + all
+   five businesses + every count fit the phone width exactly. Same content, same
+   order, same behavior — nothing hidden, nothing removed. */
+@media (max-width:560px){
+  .hs-topbar{gap:5px;padding:5px;margin:8px 8px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .hs-menu-tab{gap:4px;font-size:11px;padding:5px 7px;border-radius:10px}
+  .hs-menu-tab .hs-chev{font-size:8px}
+  .hs-switcher{padding:3px}
+  .hs-item{padding:5px 0;gap:2px}
+  .hs-item span{font-size:clamp(8.5px,2.4vw,12px)}
+  .hs-item .hs-count{font-size:clamp(7.5px,2vw,10px);letter-spacing:-.02em}
+}
 </style>
 <div class="hs-topbar sticky" style="--bar-accent:#5b9bff;">
   <div class="hs-menu-wrap">
