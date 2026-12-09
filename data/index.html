@@ -289,6 +289,42 @@ table.data-table td.num{font-family:"IBM Plex Mono",monospace}
 }
 
 </style>
+
+<script type="application/ld+json">
+{
+  "@type": "Organization",
+  "name": "Nocturnal Data",
+  "url": "https://nocturnalstaffing.com/data/",
+  "description": "A verified venue-records store for the nightlife industry \u2014 venue records verified record by record, sold as data to buyers who need accurate nightlife venue contacts.",
+  "@context": "https://schema.org",
+  "telephone": "+1-863-288-0341",
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Polk County, Florida"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Central Florida"
+    }
+  ],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+1-863-288-0341",
+      "contactType": "customer service",
+      "areaServed": "US-FL"
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+1-863-285-4509",
+      "contactType": "customer service",
+      "name": "Switchboard Line",
+      "areaServed": "US-FL"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -933,5 +969,22 @@ if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEve
 } else if ("DeviceOrientationEvent" in window) { enableOrient(); }
 })();</script>
 
+
+<script>
+/* Nocturnal pageview log — Supabase, no cookies, no personal data. */
+(function(){
+  try{
+    fetch('https://mkyrzikeqpqncgemlsds.supabase.co/rest/v1/pageviews', {
+      method: 'POST', keepalive: true,
+      headers: {
+        'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1reXJ6aWtlcXBxbmNnZW1sc2RzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNjU0MjcsImV4cCI6MjEwNzk0MTQyN30.N1v7Ndd8hjDDkYCzu5kvQU3St3_mkzNpxwlZVy_SD4g',
+        'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1reXJ6aWtlcXBxbmNnZW1sc2RzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNjU0MjcsImV4cCI6MjEwNzk0MTQyN30.N1v7Ndd8hjDDkYCzu5kvQU3St3_mkzNpxwlZVy_SD4g',
+        'Content-Type': 'application/json', 'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ path: window.location.pathname, referrer: document.referrer || null })
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
