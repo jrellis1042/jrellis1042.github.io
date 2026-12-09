@@ -122,6 +122,30 @@ var CARE = {
   ],
   note: 'The Lighter Membership, Under Reserve. The $29 Member Price Comes With An Active Reserve Membership; $49/Month Is The Standard Price Without One. Reserve Is The Full Membership — Member Placement Pricing Lives With Reserve.'
 };
+var FEES = {
+  venue: {
+    sub: 'Nocturnal Staffing Agency — Every Fee That Applies To Venues, In One Place.',
+    items: [
+      'First Booking — Free (Max 4 Workers, One Night)',
+      'Search — $150 Flat Per Search',
+      'Placement — $450 Member / $800 Standard',
+      'Placement Bundle (Search + Placement Together) — $600 Member / $950 Standard, One-Time',
+      'Reserve Membership — $99/Month',
+      'Venue Care Package — $29/Month For Members / $49/Month Standard',
+      'Every Placement Stands Behind A 30-Day Replacement And 12-Month Introduction Coverage'
+    ]
+  },
+  talent: {
+    sub: 'The Fees That Apply To Talent — Membership And Training, In One Place.',
+    items: [
+      'Talent Membership — $9.99/Month (Founding Talent: First 60 Days Free)',
+      'Academy Tuition — Bartending $295',
+      'Academy Tuition — Class D $150',
+      'Academy Tuition — Responsible Service $25',
+      'Academy Tuition — Full Bundle $395 (All Three Courses Together)'
+    ]
+  }
+};
 var INTENT_FORM_EMBED = 'https://docs.google.com/forms/d/e/1FAIpQLSe76fFQCe74QnUmrVeO56gnurLdMDWbo8NwA0eJpQmCZobzLA/viewform?embedded=true';
 var INTENT_FORM_FULL = 'https://docs.google.com/forms/d/e/1FAIpQLSe76fFQCe74QnUmrVeO56gnurLdMDWbo8NwA0eJpQmCZobzLA/viewform';
 </script>
@@ -158,6 +182,12 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   document.getElementById('intent-frame').src = INTENT_FORM_EMBED;
   document.getElementById('intent-full').href = INTENT_FORM_FULL;
+  var F = FEES[KIND];
+  document.getElementById('fees-sub').textContent = F.sub;
+  var ful = document.getElementById('fees-list');
+  F.items.forEach(function(b){
+    var li = document.createElement('li'); li.textContent = b; ful.appendChild(li);
+  });
 
   if (KIND === 'venue') {
     document.getElementById('care-mname').textContent = CARE.mname;
@@ -179,6 +209,7 @@ document.addEventListener('DOMContentLoaded', function(){
     ['offer-card','care-card','pending-panel','success-panel'].forEach(function(x){
       document.getElementById(x).classList.toggle('hidden', x !== id);
     });
+    document.getElementById('fees-card').classList.toggle('hidden', id !== 'offer-card');
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
   document.getElementById('activate-btn').addEventListener('click', function(){
@@ -219,6 +250,13 @@ document.addEventListener('DOMContentLoaded', function(){
   <p class="note" id="care-note"></p>
   <button class="btn" id="care-activate-btn" type="button">Activate Venue Care</button>
   <p class="fineprint">Membership Is Optional — Your Registration Is Complete Either Way, And Skipping Changes Nothing About It.</p>
+</div>
+
+<div class="card" id="fees-card">
+  <p class="mname" style="font-size:1.2rem">The Full Fee Schedule</p>
+  <p class="tagline" id="fees-sub"></p>
+  <ul class="benefits" id="fees-list"></ul>
+  <p class="fineprint">Every Fee, Up Front — The Same Numbers For Everyone, Right Here During Registration.</p>
 </div>
 
 <div class="card hidden" id="pending-panel">
