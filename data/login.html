@@ -40,6 +40,14 @@
   .host .who small{display:block; color:var(--gold); font-size:.8rem; margin-top:6px; letter-spacing:.4px; text-transform:uppercase;}
   .preview{margin-top:22px; max-width:460px; background:rgba(255,255,255,.04);
     border:1px solid rgba(255,255,255,.14); border-radius:18px; padding:16px 18px;}
+.sub-highlight{margin-top:14px;background:linear-gradient(135deg,rgba(255,184,28,.16),rgba(255,184,28,.04));border:1px solid var(--gold);border-radius:18px;padding:16px 18px;max-width:460px;box-shadow:0 0 28px rgba(255,184,28,.14);}
+.sub-highlight h3{margin:0 0 6px;font-size:.82rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);}
+.sub-highlight .sub-name{font-size:1.02rem;font-weight:800;color:var(--ink);margin:0 0 2px;}
+.sub-highlight p{margin:0 0 8px;font-size:.92rem;line-height:1.45;color:var(--ink2);}
+.sub-highlight .sub-row{padding-top:10px;margin-top:10px;border-top:1px solid rgba(255,184,28,.25);}
+.sub-highlight .sub-row.first{padding-top:0;margin-top:0;border-top:0;}
+.sub-highlight a.sub-cta{display:inline-block;font-weight:800;color:var(--gold);text-decoration:none;letter-spacing:.02em;}
+.sub-highlight a.sub-cta:hover,.sub-highlight a.sub-cta:focus-visible{text-decoration:underline;}
   .preview h3{margin:0 0 8px; font-size:.8rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--gold);}
   .preview p{margin:0 0 8px; font-size:.92rem; line-height:1.55; color:var(--ink2);}
   .preview p:last-child{margin-bottom:0;}
@@ -90,7 +98,7 @@
     .brand h1{font-size:2.1rem;}
     .brand p.lede{font-size:1.02rem;}
     .host{max-width:none;}
-    .preview{max-width:none;}
+    .preview{max-width:none;} .sub-highlight{max-width:none;}
     .card{padding:24px 18px 18px;}
     .row2{grid-template-columns:1fr;}
   }
@@ -252,6 +260,12 @@
     <div class="preview" id="peek-inside">
       <h3>A Peek Inside — The Store Today</h3>
       <p><span class="nums">281 <span>records</span></span> in the store — <b>35 Verified Owner</b>, <b>21 Verified Contact</b>, <b>225 Candidate</b>. <b>144 verified emails</b> on file.</p><p>Every record verified Nov 15–Dec 8, 2026. <b>Zero stale records.</b> Two units, one standard: Venue Lead Lists and Aggregated Demand Reports.</p><p>Lists open when the gate is met: 1,000+ verified fresh records and the staffing engine&rsquo;s first paying venue.</p>
+    </div>
+    <div class="sub-highlight">
+      <h3>Subscriptions</h3>
+      <p class="sub-name">Data Subscriptions &mdash; Opening At The Gate</p>
+      <p>Monthly plans for the businesses that sell to venues: verified record lists and aggregated demand reports, every record re-verified on a 90-day cycle. Subscriptions open when the launch gate is met &mdash; the waitlist holds your place in line.</p>
+      <a class="sub-cta" href="#joinCard" onclick="document.getElementById('showJoin').click();return false;">Join The Waitlist &rarr;</a>
     </div>
   </div>
 
