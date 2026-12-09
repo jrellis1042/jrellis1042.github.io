@@ -40,6 +40,14 @@
   .host .who small{display:block; color:var(--gold); font-size:.8rem; margin-top:6px; letter-spacing:.4px; text-transform:uppercase;}
   .preview{margin-top:22px; max-width:460px; background:rgba(255,255,255,.04);
     border:1px solid rgba(255,255,255,.14); border-radius:18px; padding:16px 18px;}
+.sub-highlight{margin-top:14px;background:linear-gradient(135deg,rgba(255,184,28,.16),rgba(255,184,28,.04));border:1px solid var(--gold);border-radius:18px;padding:16px 18px;max-width:460px;box-shadow:0 0 28px rgba(255,184,28,.14);}
+.sub-highlight h3{margin:0 0 6px;font-size:.82rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);}
+.sub-highlight .sub-name{font-size:1.02rem;font-weight:800;color:var(--ink);margin:0 0 2px;}
+.sub-highlight p{margin:0 0 8px;font-size:.92rem;line-height:1.45;color:var(--ink2);}
+.sub-highlight .sub-row{padding-top:10px;margin-top:10px;border-top:1px solid rgba(255,184,28,.25);}
+.sub-highlight .sub-row.first{padding-top:0;margin-top:0;border-top:0;}
+.sub-highlight a.sub-cta{display:inline-block;font-weight:800;color:var(--gold);text-decoration:none;letter-spacing:.02em;}
+.sub-highlight a.sub-cta:hover,.sub-highlight a.sub-cta:focus-visible{text-decoration:underline;}
   .preview h3{margin:0 0 8px; font-size:.8rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--gold);}
   .preview p{margin:0 0 8px; font-size:.92rem; line-height:1.55; color:var(--ink2);}
   .preview p:last-child{margin-bottom:0;}
@@ -87,7 +95,7 @@
     .brand h1{font-size:2.1rem;}
     .brand p.lede{font-size:1.02rem;}
     .host{max-width:none;}
-    .preview{max-width:none;}
+    .preview{max-width:none;} .sub-highlight{max-width:none;}
     .card{padding:24px 18px 18px;}
     .row2{grid-template-columns:1fr;}
   }
@@ -570,6 +578,29 @@ color:var(--ink);
     <div class="preview" id="peek-inside">
       <h3>A Peek Inside — The Night So Far</h3>
       <p><b>Campaigns Paused — Inquiries Open.</b> Campaigns are paused while we build the roster out properly. Inquiries are open now — when the doors reopen, the rooms that asked first get filled first.</p><p><b>0 clients, 0 campaigns delivered, 0 testimonials.</b> The next Juiced Up night is being set — date to be announced.</p><p>Four ways to juice a night: <b>Event Promotion</b>, <b>Social Campaigns</b>, <b>Flyer &amp; Poster Creative</b>, and <b>Night-Of Promotion</b>.</p><p>Your promoter and venue account &mdash; your nights, your briefs, your rooms &mdash; all behind this door. <a href="https://nocturnalstaffing.com/juiced-up/login.html">Log In / Join &rarr;</a></p>
+    </div>
+    <div class="sub-highlight">
+      <h3>Partnership</h3>
+      <p class="sub-name">Standing Partnership</p>
+      <p>For venues that want promotion handled across the whole calendar: we plan the month with you, staff the push, and keep every night moving in the same direction. Campaigns are paused while the roster is built out &mdash; inquiries are open, and the rooms that ask first get filled first.</p>
+      <a class="sub-cta" href="#joinCard" onclick="document.getElementById('showJoin').click();return false;">Start An Inquiry &rarr;</a>
+      <h3 style="margin-top:14px">Bundles</h3>
+      <div class="sub-row">
+        <p class="sub-name">Standing Partnership</p>
+        <p>A Standing Promotions Team On Call For Your Room.</p>
+      </div>
+      <div class="sub-row">
+        <p class="sub-name">Retainer</p>
+        <p>A Set Block Of Promotion Every Month, First Claim On Dates.</p>
+      </div>
+      <div class="sub-row">
+        <p class="sub-name">Event Nights</p>
+        <p>Promoters And Hosts For A Single Night Or A Headline Event.</p>
+      </div>
+      <div class="sub-row">
+        <p class="sub-name">Creative Only</p>
+        <p>Flyers, Posts, And Content For Your Nights, Designed For You.</p>
+      </div>
     </div>
   </div>
 
