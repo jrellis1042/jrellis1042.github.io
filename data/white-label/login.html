@@ -629,7 +629,14 @@ var NocturnalAuth = (function(){
     var lo = document.getElementById('laneLogout');
     if (lo) lo.style.display = 'none';
   }
-  function enter(){ window.location.href = 'index.html'; }
+  function enter(){
+    var dest = '/data/white-label/';
+    try {
+      var nx = new URLSearchParams(window.location.search).get('next');
+      if (nx && nx.indexOf('/data/white-label/') === 0 && nx.indexOf('..') === -1) dest = nx;
+    } catch (e) {}
+    window.location.href = dest;
+  }
   function hashParams(){
     var h = (location.hash || '').replace(/^#/, '');
     var o = {};
@@ -657,7 +664,7 @@ var NocturnalAuth = (function(){
   } else {
     NocturnalAuth.getValidSession().then(function(sess){
       if (!sess) return;
-      if (laneOK(sess)) { window.location.replace('index.html'); return; }
+      if (laneOK(sess)) { enter(); return; }
       showLaneNote(sess);
     }).catch(function(){});
   }
