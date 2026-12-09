@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Nocturnal Staffing Agency — Final Step: Activate Your Membership</title>
+<meta name="description" content="Your registration is complete. Final step: activate your Nocturnal membership — Reserve Membership for venues, Talent Membership for talent.">
+<style>
+body{font-family:Manrope,system-ui,sans-serif;max-width:640px;margin:0 auto;padding:0 1rem 2.5rem;text-align:center;background:#08080d;color:#f4f2ee}
+h1{font-family:Anton,sans-serif;letter-spacing:.04em;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.05;margin:.4em 0 .3em}
+h2{font-family:Anton,sans-serif;letter-spacing:.04em;line-height:1.1}
+a.btn,button.btn{display:inline-block;margin-top:1rem;padding:.85rem 1.5rem;border:0;border-radius:18px;background:linear-gradient(135deg,#ff2e88,#ff6a3d);color:#fff;text-decoration:none;font-weight:700;font-family:inherit;font-size:1rem;cursor:pointer;width:100%;box-sizing:border-box}
+button.btn-ghost,a.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#f4f2ee}
+.mini-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:18px;text-align:left}
+.mini-nav a{color:inherit;text-decoration:none}
+.mini-nav .lockup{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.14em}
+.mini-nav .lockup span{color:#ff2e88}
+.mini-nav .home{font-size:.85rem;font-weight:700;color:#ff2e88}
+.muted{color:#9a8992;font-size:.85rem}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-weight:800;font-size:.72rem;color:#ffb81c;margin:0}
+.progress{display:flex;gap:8px;margin:18px 0 6px;text-align:left}
+.progress .step{flex:1;border-top:4px solid rgba(255,255,255,.15);padding-top:8px;font-size:.78rem;font-weight:700;color:#9a8992}
+.progress .step.done{border-top-color:#2dd4bf;color:#2dd4bf}
+.progress .step.now{border-top-color:#ff2e88;color:#f4f2ee}
+.card{background:#101018;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px 22px;margin-top:18px;text-align:left}
+.card .mname{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.1em;margin:0}
+.price{font-family:Anton,sans-serif;font-size:2.6rem;line-height:1;margin:.25em 0 .1em}
+.price small{font-size:1rem;font-family:Manrope,sans-serif;font-weight:700;color:#cbb8c2}
+.tagline{color:#cbb8c2;margin:.2em 0 1em;line-height:1.55}
+ul.benefits{list-style:none;margin:0 0 .5em;padding:0}
+ul.benefits li{padding:.5em 0 .5em 1.7em;position:relative;line-height:1.5;color:#f4f2ee;border-bottom:1px solid rgba(255,255,255,.07)}
+ul.benefits li:last-child{border-bottom:0}
+ul.benefits li::before{content:"✓";position:absolute;left:.2em;color:#2dd4bf;font-weight:800}
+.note{background:rgba(255,184,28,.08);border:1px solid rgba(255,184,28,.35);border-radius:12px;padding:12px 14px;line-height:1.55;color:#f4f2ee;font-size:.95rem}
+.fineprint{color:#9a8992;font-size:.82rem;line-height:1.55;margin-top:14px;text-align:center}
+.form-panel iframe{width:100%;height:780px;border:0;border-radius:12px;background:#fff;display:block}
+@media(max-width:640px){.form-panel iframe{height:940px}}
+.hidden{display:none}
+.lead{line-height:1.65;color:#cbb8c2}
+</style>
+<script>
+/* ==========================================================================
+   MEMBERSHIP_CHECKOUT — Stripe wiring slot (registration Final Step page,
+   built 2026-12-09, on the claim.html RESERVE_CHECKOUT pattern).
+   DO NOT invent or paste a checkout link here. This slot activates ONLY
+   when BOTH hold:
+     1. the LIVE Stripe products + prices exist for the two memberships
+        ("Nocturnal Reserve Membership (venue)" $99/mo and
+        "Talent Membership" $9.99/mo — see the activation runbook:
+        hidden_files/stripe-live-activation-runbook-2026-12-09.md), and
+     2. the stripe-webhook path is live, so a completed checkout flips the
+        membership state in the CRM.
+   When wired, MEMBERSHIP_CHECKOUT becomes a function(kind) that opens the
+   hosted Stripe Checkout session for that kind's membership product, and
+   the Checkout session MUST carry this metadata:
+     venue:  nocturnal_product = "venue_reserve_membership"
+             venue_org_name    = <venue name EXACTLY as registered —
+                                the CRM org name; sync keys on it>
+             nocturnal_deal_id = <the pipeline-5 venue registration deal ID>
+     talent: nocturnal_product = "talent_membership"
+             nocturnal_deal_id = <the pipeline-5 talent registration deal ID>
+   Until then MEMBERSHIP_CHECKOUT stays null: clicking Activate records the
+   membership intent through the "Nocturnal Membership — Activation Intent"
+   Google Form (landed as a CRM note on the registration deal by
+   forms-bridge.py, state PENDING STRIPE) and shows the pending message.
+   No payment is simulated, ever. The membership is OPTIONAL in function:
+   "Continue Without A Membership" completes registration with the same
+   confirmation, and skipping changes nothing about the registration.
+   ========================================================================== */
+var MEMBERSHIP_CHECKOUT = null;
+
+var _params = new URLSearchParams(location.search);
+var KIND = _params.get('form') === 'venue' ? 'venue' : 'talent';
+var VARIANTS = {
+  venue: {
+    title: 'Venue Registration',
+    mname: 'Nocturnal Reserve Membership',
+    price: '$99',
+    per: '/month',
+    tagline: 'The Membership Built For Venues That Staff With Us Regularly.',
+    benefits: [
+      'Member Placement Pricing — $600 Per Placement Bundle, Every Time (Standard Is $950)',
+      'Priority Placement Handling — Member Requests Move First',
+      '30-Day Replacement On Every Placement',
+      '12-Month Introduction Coverage On Every Placement'
+    ],
+    note: 'Your First Night Is Free Either Way. Membership Pays For Itself In Member Pricing On The Placements After It.'
+  },
+  talent: {
+    title: 'Talent Registration',
+    mname: 'Talent Membership',
+    price: '$9.99',
+    per: '/month',
+    tagline: 'Member Status On The Rotation.',
+    benefits: [
+      'Member Status On The Rotation',
+      'Priority Consideration For Shifts'
+    ],
+    note: 'Your Registration Puts You On The Rotation Either Way. Membership Marks You As A Member Of It.'
+  }
+};
+var INTENT_FORM_EMBED = 'https://docs.google.com/forms/d/e/1FAIpQLSe76fFQCe74QnUmrVeO56gnurLdMDWbo8NwA0eJpQmCZobzLA/viewform?embedded=true';
+var INTENT_FORM_FULL = 'https://docs.google.com/forms/d/e/1FAIpQLSe76fFQCe74QnUmrVeO56gnurLdMDWbo8NwA0eJpQmCZobzLA/viewform';
+</script>
+<script>
+/* Nocturnal pageview log — Supabase, no cookies, no personal data. */
+(function(){
+  try{
+    fetch('https://mkyrzikeqpqncgemlsds.supabase.co/rest/v1/pageviews', {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1reXJ6aWtlcXBxbmNnZW1sc2RzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNjU0MjcsImV4cCI6MjEwNzk0MTQyN30.N1v7Ndd8hjDDkYCzu5kvQU3St3_mkzNpxwlZVy_SD4g',
+        'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1reXJ6aWtlcXBxbmNnZW1sc2RzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNjU0MjcsImV4cCI6MjEwNzk0MTQyN30.N1v7Ndd8hjDDkYCzu5kvQU3St3_mkzNpxwlZVy_SD4g',
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ path: window.location.pathname + '?form=' + KIND, referrer: document.referrer || null })
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var V = VARIANTS[KIND];
+  document.title = 'Nocturnal Staffing Agency — Final Step: Activate Your Membership';
+  document.getElementById('step-done-label').textContent = V.title + ' — Submitted';
+  document.getElementById('mname').textContent = V.mname;
+  document.getElementById('price').innerHTML = V.price + ' <small>' + V.per + '</small>';
+  document.getElementById('tagline').textContent = V.tagline;
+  document.getElementById('note').textContent = V.note;
+  var ul = document.getElementById('benefits');
+  V.benefits.forEach(function(b){
+    var li = document.createElement('li'); li.textContent = b; ul.appendChild(li);
+  });
+  document.getElementById('intent-frame').src = INTENT_FORM_EMBED;
+  document.getElementById('intent-full').href = INTENT_FORM_FULL;
+
+  function show(id){
+    ['offer-card','pending-panel','success-panel'].forEach(function(x){
+      document.getElementById(x).classList.toggle('hidden', x !== id);
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  document.getElementById('activate-btn').addEventListener('click', function(){
+    if (typeof MEMBERSHIP_CHECKOUT === 'function') { MEMBERSHIP_CHECKOUT(KIND); return; }
+    show('pending-panel');
+  });
+  document.getElementById('skip-btn').addEventListener('click', function(){ show('success-panel'); });
+  document.getElementById('skip-btn-2').addEventListener('click', function(){ show('success-panel'); });
+});
+</script>
+</head>
+<body>
+<header class="mini-nav"><a class="lockup" href="https://nocturnalstaffing.com">NOCTURNAL <span>STAFFING</span> AGENCY</a><a class="home" href="https://nocturnalstaffing.com">&larr; Home</a></header>
+
+<div class="progress" aria-hidden="true">
+  <div class="step done" id="step-done-label">Registration — Submitted</div>
+  <div class="step now">Final Step — Membership Activation</div>
+</div>
+<p class="eyebrow">Final Step</p>
+<h1>Activate Your Membership</h1>
+
+<div class="card" id="offer-card">
+  <p class="mname" id="mname">Talent Membership</p>
+  <p class="price" id="price">$9.99 <small>/month</small></p>
+  <p class="tagline" id="tagline">Member Status On The Rotation.</p>
+  <ul class="benefits" id="benefits"></ul>
+  <p class="note" id="note"></p>
+  <button class="btn" id="activate-btn" type="button">Activate My Membership</button>
+  <button class="btn btn-ghost" id="skip-btn" type="button">Continue Without A Membership</button>
+  <p class="fineprint">Membership Is Optional — Your Registration Is Complete Either Way, And Skipping Changes Nothing About It.</p>
+</div>
+
+<div class="card hidden" id="pending-panel">
+  <h2>You're On The List</h2>
+  <p class="lead">Your registration is complete. Membership activation opens the moment your payment link is ready — we'll email it to you.</p>
+  <p class="lead">To Hold Your Membership At Today's Pricing, Record Your Activation Request Below. It Takes 20 Seconds — No Payment Is Taken Now.</p>
+  <div class="form-panel">
+    <iframe id="intent-frame" src="" title="Nocturnal Membership — Activation Intent" loading="lazy">Loading&hellip;</iframe>
+  </div>
+  <p class="fineprint">Having Trouble? <a id="intent-full" href="#" target="_blank" rel="noopener" style="color:#ff2e88;font-weight:700">Open The Form In A New Tab &rarr;</a></p>
+  <button class="btn btn-ghost" id="skip-btn-2" type="button">Continue Without A Membership</button>
+</div>
+
+<div class="card hidden" id="success-panel">
+  <h2>Registration Complete</h2>
+  <p class="lead">Your registration is complete. We review every registration by hand — watch your email for your next steps from Nocturnal Staffing Agency.</p>
+  <p><a class="btn" href="https://nocturnalstaffing.com">Back To Nocturnal Staffing</a></p>
+</div>
+
+<p class="muted" style="margin-top:22px">nocturnalstaffing.com</p>
+</body>
+</html>
