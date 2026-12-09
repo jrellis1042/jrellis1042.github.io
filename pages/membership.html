@@ -46,8 +46,9 @@ ul.benefits li::before{content:"✓";position:absolute;left:.2em;color:#2dd4bf;f
    built 2026-12-09, on the claim.html RESERVE_CHECKOUT pattern).
    DO NOT invent or paste a checkout link here. This slot activates ONLY
    when BOTH hold:
-     1. the LIVE Stripe products + prices exist for the two memberships
-        ("Nocturnal Reserve Membership (venue)" $99/mo and
+     1. the LIVE Stripe products + prices exist for the memberships
+        ("Nocturnal Reserve Membership (venue)" $99/mo,
+        "Nocturnal Venue Care Package (venue)" $29/mo, and
         "Talent Membership" $9.99/mo — see the activation runbook:
         hidden_files/stripe-live-activation-runbook-2026-12-09.md), and
      2. the stripe-webhook path is live, so a completed checkout flips the
@@ -61,6 +62,13 @@ ul.benefits li::before{content:"✓";position:absolute;left:.2em;color:#2dd4bf;f
              nocturnal_deal_id = <the pipeline-5 venue registration deal ID>
      talent: nocturnal_product = "talent_membership"
              nocturnal_deal_id = <the pipeline-5 talent registration deal ID>
+     venue-care: nocturnal_product = "venue_care_package"
+             venue_org_name    = <venue name EXACTLY as registered —
+                                the CRM org name; sync keys on it>
+             nocturnal_deal_id = <the pipeline-5 venue registration deal ID>
+   The Venue Care Package card shows on the venue variant only, as the
+   lighter membership under Reserve; its Activate button defers through
+   the same null-checkout pending flow as Reserve's.
    Until then MEMBERSHIP_CHECKOUT stays null: clicking Activate records the
    membership intent through the "Nocturnal Membership — Activation Intent"
    Google Form (landed as a CRM note on the registration deal by
@@ -101,6 +109,19 @@ var VARIANTS = {
     note: 'Your Registration Puts You On The Rotation Either Way. Membership Marks You As A Member Of It.'
   }
 };
+var CARE = {
+  mname: 'Venue Care Package',
+  price: '$29',
+  per: '/month',
+  tagline: 'The Light Standing Membership — Your Presence Kept Fresh, With A Direct Line To The Desk.',
+  benefits: [
+    'Venue Profile Upkeep — Copy And Details Refreshed Monthly, So Your Profile Never Goes Stale',
+    'Shift-Request Priority Handling — Your Friday Requests Get Looked At First In The Queue',
+    '30 Included Support Minutes A Month — Calls Or Messages To The Desk: Booking Questions, Shift Changes, Profile Tweaks',
+    'Monthly Exposure Scorecard Review — A Short Note On How Your Listing Is Performing, And What Would Lift It'
+  ],
+  note: 'The Lighter Membership, Under Reserve. Reserve Is The Full Membership — Member Placement Pricing Lives With Reserve.'
+};
 var INTENT_FORM_EMBED = 'https://docs.google.com/forms/d/e/1FAIpQLSe76fFQCe74QnUmrVeO56gnurLdMDWbo8NwA0eJpQmCZobzLA/viewform?embedded=true';
 var INTENT_FORM_FULL = 'https://docs.google.com/forms/d/e/1FAIpQLSe76fFQCe74QnUmrVeO56gnurLdMDWbo8NwA0eJpQmCZobzLA/viewform';
 </script>
@@ -138,8 +159,24 @@ document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('intent-frame').src = INTENT_FORM_EMBED;
   document.getElementById('intent-full').href = INTENT_FORM_FULL;
 
+  if (KIND === 'venue') {
+    document.getElementById('care-mname').textContent = CARE.mname;
+    document.getElementById('care-price').innerHTML = CARE.price + ' <small>' + CARE.per + '</small>';
+    document.getElementById('care-tagline').textContent = CARE.tagline;
+    document.getElementById('care-note').textContent = CARE.note;
+    var cul = document.getElementById('care-benefits');
+    CARE.benefits.forEach(function(b){
+      var li = document.createElement('li'); li.textContent = b; cul.appendChild(li);
+    });
+    document.getElementById('care-card').classList.remove('hidden');
+    document.getElementById('care-activate-btn').addEventListener('click', function(){
+      if (typeof MEMBERSHIP_CHECKOUT === 'function') { MEMBERSHIP_CHECKOUT('venue-care'); return; }
+      show('pending-panel');
+    });
+  }
+
   function show(id){
-    ['offer-card','pending-panel','success-panel'].forEach(function(x){
+    ['offer-card','care-card','pending-panel','success-panel'].forEach(function(x){
       document.getElementById(x).classList.toggle('hidden', x !== id);
     });
     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -171,6 +208,16 @@ document.addEventListener('DOMContentLoaded', function(){
   <p class="note" id="note"></p>
   <button class="btn" id="activate-btn" type="button">Activate My Membership</button>
   <button class="btn btn-ghost" id="skip-btn" type="button">Continue Without A Membership</button>
+  <p class="fineprint">Membership Is Optional — Your Registration Is Complete Either Way, And Skipping Changes Nothing About It.</p>
+</div>
+
+<div class="card hidden" id="care-card">
+  <p class="mname" id="care-mname">Venue Care Package</p>
+  <p class="price" id="care-price">$29 <small>/month</small></p>
+  <p class="tagline" id="care-tagline"></p>
+  <ul class="benefits" id="care-benefits"></ul>
+  <p class="note" id="care-note"></p>
+  <button class="btn" id="care-activate-btn" type="button">Activate Venue Care</button>
   <p class="fineprint">Membership Is Optional — Your Registration Is Complete Either Way, And Skipping Changes Nothing About It.</p>
 </div>
 
