@@ -122,7 +122,7 @@ var NocturnalAuth = (function(){
 })();
 (function(){
   var LANES = ['buyer'];
-  function goLogin(){ try { window.location.replace('login.html'); } catch (e) { window.location.href = 'login.html'; } }
+  function goLogin(){ var t = 'login.html?next=' + encodeURIComponent(window.location.pathname); try { window.location.replace(t); } catch (e) { window.location.href = t; } }
   function laneOK(sess){ var lanes = NocturnalAuth.lanesOf(sess.user); return LANES.some(function(l){ return lanes.indexOf(l) !== -1; }); }
   function wireSignOut(){
     var el = document.getElementById('nocturnal-signout');
