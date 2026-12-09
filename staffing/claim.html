@@ -183,6 +183,20 @@ footer a:hover{color:white}
 .reserve-band h3{margin:0 0 8px;font-size:1.4rem;color:white}
 .reserve-band .pay-state{display:inline-block;margin-top:10px;background:var(--gold);color:#1a1200;font-size:.75rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
 
+
+/* Phone fit (2026-12-09) — under 560px the switcher bar compacts its own internals
+   (bar margins/padding, Menu tab, item padding, label + count type) so Menu + all
+   five businesses + every count fit the phone width exactly. Same content, same
+   order, same behavior — nothing hidden, nothing removed. */
+@media (max-width:560px){
+  .hs-topbar{gap:5px;padding:5px;margin:8px 8px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .hs-menu-tab{gap:4px;font-size:11px;padding:5px 7px;border-radius:10px}
+  .hs-menu-tab .hs-chev{font-size:8px}
+  .hs-switcher{padding:3px}
+  .hs-item{padding:5px 0;gap:2px}
+  .hs-item span{font-size:clamp(8.5px,2.4vw,12px)}
+  .hs-item .hs-count{font-size:clamp(7.5px,2vw,10px);letter-spacing:-.02em}
+}
 </style>
 </head>
 <body>
