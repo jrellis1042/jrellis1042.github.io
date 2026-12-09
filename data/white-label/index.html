@@ -482,7 +482,7 @@
 
         <div class="stats" role="list" aria-label="Store totals, verified November 15 to December 9, 2026">
           <div class="stat" role="listitem"><div class="k">Venue records in the store</div><div class="v">1175</div><div class="s">Real counts, verified Nov 15–Dec 9, 2026</div></div>
-          <div class="stat" role="listitem"><div class="k">Verified emails</div><div class="v">249</div><div class="s">36 Verified Owner · 126 Verified Contact</div></div>
+          <div class="stat" role="listitem"><div class="k">Verified emails</div><div class="v">278</div><div class="s">98 Verified Owner · 175 Verified Contact</div></div>
           <div class="stat" role="listitem"><div class="k">Launch gate</div><div class="v">1175 <span style="font-size:15px;color:var(--muted)">/ 1,000</span></div><div class="bar" style="margin-top:9px"><i style="width:100%"></i></div><div class="s" style="margin-top:6px">100% of the 1,000-record gate</div></div>
           <div class="stat" role="listitem"><div class="k">Coverage</div><div class="v">284 <span style="font-size:15px;color:var(--muted)">metros</span></div><div class="s">Across 64 states — FL · CA · VA · TX · NM</div></div>
         </div>
@@ -560,7 +560,7 @@
       <div class="slide slide-data">
         <span class="kicker">Nocturnal Data · House slide</span>
         <h4><em>1175 verified venue records</em> — counts you can sell on.</h4>
-        <p>36 Verified Owner · 126 Verified Contact · 1013 Candidate. 249 verified business emails. Verified Nov 15–Dec 9, 2026. Counts and tiers up front; record details unlock after payment.</p>
+        <p>98 Verified Owner · 175 Verified Contact · 902 Candidate. 278 verified business emails. Verified Nov 15–Dec 9, 2026. Counts and tiers up front; record details unlock after payment.</p>
       </div>
       <div class="slide slide-staffing">
         <span class="kicker">Nocturnal Staffing · House slide</span>
@@ -586,12 +586,13 @@
   <div class="grid2">
     <section class="card">
       <h2>What the partner can sell</h2>
-      <p>Four ready-made data products, all delivered under the partner's name. Every product unlocks record details only after purchase — counts and tiers are what a client sees first.</p>
+      <p>Four ready-made data products, all delivered under the partner's name — plus one premium shelf on the roadmap. Every product unlocks record details only after purchase — counts and tiers are what a client sees first.</p>
       <div class="products">
         <div class="product"><h4>Territory Pack <span>Per metro</span></h4><p>The full record list for one metro — every record in that metro, unlocked in full on purchase.</p></div>
         <div class="product"><h4>Tier List <span>By verification tier</span></h4><p>A single slice across the store — only Verified Owner records, or only Verified Contacts — for clients who buy on proof.</p></div>
         <div class="product"><h4>Fresh Openings Feed <span>Ongoing</span></h4><p>New and newly-verified records as they enter the store, so the partner's clients always work a current list.</p></div>
         <div class="product"><h4>Custom Cut <span>Built to brief</span></h4><p>A filtered export built to a client's brief — metro, state, and verification tier combined.</p></div>
+        <div class="product"><h4>International — Canada &amp; Mexico <span>Coming</span></h4><p>The premium shelf: 114 venue records across 20 metros in two countries — 47 in Canada, 67 in Mexico — sourced in the venues' own languages (Spanish, French, and Haitian Creole), logged in English with names exactly as published. Post-gate: this shelf opens only after the launch gates. Counts only today — nothing on this shelf is orderable yet.</p></div>
       </div>
     </section>
 
@@ -723,35 +724,35 @@
   /* ---------- Store data — real counts, verified Nov 15–Dec 9, 2026. Counts and tiers only. ---------- */
   var TOTAL = 1175;
   var METROS = [
-    { id:"daytona", name:"Daytona (metro)", state:"FL", stateName:"Florida", count:53, vo:8, vc:3, c:42 },
-    { id:"jacksonville", name:"Jacksonville (metro)", state:"FL", stateName:"Florida", count:53, vo:10, vc:2, c:41 },
+    { id:"daytona", name:"Daytona (metro)", state:"FL", stateName:"Florida", count:53, vo:16, vc:11, c:26 },
+    { id:"jacksonville", name:"Jacksonville (metro)", state:"FL", stateName:"Florida", count:53, vo:20, vc:7, c:26 },
     { id:"sandiego", name:"San Diego", state:"CA", stateName:"California", count:40, vo:1, vc:11, c:28 },
-    { id:"stpetersburg", name:"St. Petersburg", state:"FL", stateName:"Florida", count:28, vo:2, vc:1, c:25 },
-    { id:"sarasota", name:"Sarasota", state:"FL", stateName:"Florida", count:25, vo:1, vc:2, c:22 },
-    { id:"gainesville", name:"Gainesville", state:"FL", stateName:"Florida", count:24, vo:0, vc:6, c:18 },
-    { id:"lakeland", name:"Lakeland", state:"FL", stateName:"Florida", count:21, vo:2, vc:2, c:17 },
-    { id:"clearwater", name:"Clearwater", state:"FL", stateName:"Florida", count:17, vo:3, vc:0, c:14 },
-    { id:"longbeach", name:"Long Beach", state:"CA", stateName:"California", count:16, vo:0, vc:4, c:12 },
-    { id:"winterhaven", name:"Winter Haven", state:"FL", stateName:"Florida", count:14, vo:0, vc:0, c:14 },
-    { id:"fernandina", name:"Fernandina Beach", state:"FL", stateName:"Florida", count:13, vo:3, vc:1, c:9 },
+    { id:"stpetersburg", name:"St. Petersburg", state:"FL", stateName:"Florida", count:28, vo:9, vc:7, c:12 },
+    { id:"sarasota", name:"Sarasota", state:"FL", stateName:"Florida", count:25, vo:4, vc:8, c:13 },
+    { id:"gainesville", name:"Gainesville", state:"FL", stateName:"Florida", count:24, vo:2, vc:7, c:15 },
+    { id:"lakeland", name:"Lakeland", state:"FL", stateName:"Florida", count:21, vo:4, vc:4, c:13 },
+    { id:"clearwater", name:"Clearwater", state:"FL", stateName:"Florida", count:17, vo:5, vc:3, c:9 },
+    { id:"longbeach", name:"Long Beach", state:"CA", stateName:"California", count:16, vo:2, vc:4, c:10 },
+    { id:"winterhaven", name:"Winter Haven", state:"FL", stateName:"Florida", count:14, vo:3, vc:1, c:10 },
+    { id:"fernandina", name:"Fernandina Beach", state:"FL", stateName:"Florida", count:13, vo:6, vc:5, c:2 },
     { id:"portland", name:"Portland", state:"ME", stateName:"ME", count:13, vo:0, vc:1, c:12 },
     { id:"losangeles", name:"Los Angeles", state:"CA", stateName:"California", count:12, vo:0, vc:4, c:8 },
     { id:"sanfrancisco", name:"San Francisco", state:"CA", stateName:"California", count:11, vo:0, vc:4, c:7 },
-    { id:"bartow", name:"Bartow", state:"FL", stateName:"Florida", count:10, vo:0, vc:0, c:10 },
+    { id:"bartow", name:"Bartow", state:"FL", stateName:"Florida", count:10, vo:2, vc:2, c:6 },
     { id:"chicago", name:"Chicago", state:"IL", stateName:"IL", count:8, vo:0, vc:3, c:5 },
     { id:"downey", name:"Downey", state:"CA", stateName:"California", count:8, vo:0, vc:0, c:8 },
     { id:"guadalajara", name:"Guadalajara", state:"Jalisco", stateName:"Jalisco", count:8, vo:0, vc:0, c:8 },
     { id:"kansascity", name:"Kansas City", state:"MO", stateName:"MO", count:8, vo:0, vc:2, c:6 },
     { id:"monterrey", name:"Monterrey", state:"Nuevo León", stateName:"Nuevo León", count:8, vo:0, vc:0, c:8 },
     { id:"playadelcarmen", name:"Playa del Carmen", state:"Quintana Roo", stateName:"Quintana Roo", count:8, vo:0, vc:0, c:8 },
-    { id:"staugustine", name:"St. Augustine", state:"FL", stateName:"Florida", count:8, vo:2, vc:1, c:5 },
+    { id:"staugustine", name:"St. Augustine", state:"FL", stateName:"Florida", count:8, vo:4, vc:1, c:3 },
     { id:"anaheim", name:"Anaheim", state:"CA", stateName:"California", count:7, vo:0, vc:0, c:7 },
     { id:"atlanta", name:"Atlanta", state:"GA", stateName:"GA", count:7, vo:0, vc:1, c:6 },
     { id:"cabosanlucas", name:"Cabo San Lucas", state:"Baja California Sur", stateName:"Baja California Sur", count:7, vo:0, vc:0, c:7 },
-    { id:"huntington", name:"Huntington Beach", state:"CA", stateName:"California", count:7, vo:0, vc:2, c:5 },
+    { id:"huntington", name:"Huntington Beach", state:"CA", stateName:"California", count:7, vo:0, vc:3, c:4 },
     { id:"lasvegas", name:"Las Vegas", state:"NV", stateName:"NV", count:7, vo:0, vc:0, c:7 },
     { id:"nashville", name:"Nashville", state:"TN", stateName:"TN", count:7, vo:0, vc:0, c:7 },
-    { id:"neworleans", name:"New Orleans", state:"LA", stateName:"LA", count:7, vo:0, vc:0, c:7 },
+    { id:"neworleans", name:"New Orleans", state:"LA", stateName:"LA", count:7, vo:2, vc:3, c:2 },
     { id:"pomona", name:"Pomona", state:"CA", stateName:"California", count:7, vo:0, vc:1, c:6 },
     { id:"riverside", name:"Riverside", state:"CA", stateName:"California", count:7, vo:0, vc:0, c:7 },
     { id:"stlouis", name:"St. Louis", state:"MO", stateName:"MO", count:7, vo:0, vc:2, c:5 },
@@ -763,7 +764,7 @@
     { id:"boise", name:"Boise", state:"ID", stateName:"ID", count:6, vo:0, vc:1, c:5 },
     { id:"burlington", name:"Burlington", state:"VT", stateName:"VT", count:6, vo:0, vc:1, c:5 },
     { id:"cancn", name:"Cancún", state:"Quintana Roo", stateName:"Quintana Roo", count:6, vo:0, vc:1, c:5 },
-    { id:"capecoral", name:"Cape Coral", state:"FL", stateName:"Florida", count:6, vo:1, vc:1, c:4 },
+    { id:"capecoral", name:"Cape Coral", state:"FL", stateName:"Florida", count:6, vo:2, vc:1, c:3 },
     { id:"charleston", name:"Charleston", state:"SC", stateName:"SC", count:6, vo:0, vc:3, c:3 },
     { id:"chulavista", name:"Chula Vista", state:"CA", stateName:"California", count:6, vo:0, vc:0, c:6 },
     { id:"fullerton", name:"Fullerton", state:"CA", stateName:"California", count:6, vo:0, vc:0, c:6 },
@@ -773,14 +774,14 @@
     { id:"louisville", name:"Louisville", state:"KY", stateName:"KY", count:6, vo:0, vc:0, c:6 },
     { id:"mexicocity", name:"Mexico City", state:"Ciudad de México", stateName:"Ciudad de México", count:6, vo:0, vc:0, c:6 },
     { id:"oakland", name:"Oakland", state:"CA", stateName:"California", count:6, vo:0, vc:0, c:6 },
-    { id:"orlando", name:"Orlando", state:"FL", stateName:"Florida", count:6, vo:0, vc:0, c:6 },
+    { id:"orlando", name:"Orlando", state:"FL", stateName:"Florida", count:6, vo:1, vc:0, c:5 },
     { id:"palmsprings", name:"Palm Springs", state:"CA", stateName:"California", count:6, vo:0, vc:3, c:3 },
     { id:"rochester", name:"Rochester", state:"NY", stateName:"NY", count:6, vo:0, vc:1, c:5 },
     { id:"sacramento", name:"Sacramento", state:"CA", stateName:"California", count:6, vo:0, vc:0, c:6 },
     { id:"tampa", name:"Tampa", state:"FL", stateName:"Florida", count:6, vo:1, vc:0, c:5 },
     { id:"albany", name:"Albany", state:"NY", stateName:"NY", count:5, vo:0, vc:1, c:4 },
     { id:"anchorage", name:"Anchorage", state:"AK", stateName:"AK", count:5, vo:0, vc:0, c:5 },
-    { id:"batonrouge", name:"Baton Rouge", state:"LA", stateName:"LA", count:5, vo:0, vc:0, c:5 },
+    { id:"batonrouge", name:"Baton Rouge", state:"LA", stateName:"LA", count:5, vo:0, vc:2, c:3 },
     { id:"bellflower", name:"Bellflower", state:"CA", stateName:"California", count:5, vo:0, vc:0, c:5 },
     { id:"boston", name:"Boston", state:"MA", stateName:"MA", count:5, vo:0, vc:3, c:2 },
     { id:"calgary", name:"Calgary", state:"AB", stateName:"AB", count:5, vo:0, vc:0, c:5 },
@@ -792,7 +793,7 @@
     { id:"lahabra", name:"La Habra", state:"CA", stateName:"California", count:5, vo:0, vc:0, c:5 },
     { id:"manchester", name:"Manchester", state:"NH", stateName:"NH", count:5, vo:0, vc:0, c:5 },
     { id:"memphis", name:"Memphis", state:"TN", stateName:"TN", count:5, vo:0, vc:0, c:5 },
-    { id:"montral", name:"Montréal", state:"QC", stateName:"QC", count:5, vo:0, vc:0, c:5 },
+    { id:"montral", name:"Montréal", state:"QC", stateName:"QC", count:5, vo:1, vc:2, c:2 },
     { id:"mrida", name:"Mérida", state:"Yucatán", stateName:"Yucatán", count:5, vo:0, vc:1, c:4 },
     { id:"newyork", name:"New York", state:"NY", stateName:"NY", count:5, vo:0, vc:0, c:5 },
     { id:"puertovallarta", name:"Puerto Vallarta", state:"Jalisco", stateName:"Jalisco", count:5, vo:0, vc:0, c:5 },
@@ -803,7 +804,7 @@
     { id:"vancouver", name:"Vancouver", state:"BC", stateName:"BC", count:5, vo:0, vc:1, c:4 },
     { id:"victoria", name:"Victoria", state:"BC", stateName:"BC", count:5, vo:0, vc:0, c:5 },
     { id:"westminster", name:"Westminster", state:"CA", stateName:"California", count:5, vo:0, vc:0, c:5 },
-    { id:"albuquerque", name:"Albuquerque", state:"NM", stateName:"New Mexico", count:4, vo:0, vc:1, c:3 },
+    { id:"albuquerque", name:"Albuquerque", state:"NM", stateName:"New Mexico", count:4, vo:1, vc:1, c:2 },
     { id:"asheville", name:"Asheville", state:"NC", stateName:"NC", count:4, vo:0, vc:0, c:4 },
     { id:"billings", name:"Billings", state:"MT", stateName:"MT", count:4, vo:0, vc:0, c:4 },
     { id:"birmingham", name:"Birmingham", state:"AL", stateName:"AL", count:4, vo:0, vc:0, c:4 },
@@ -821,7 +822,7 @@
     { id:"juneau", name:"Juneau", state:"AK", stateName:"AK", count:4, vo:0, vc:0, c:4 },
     { id:"kailuakona", name:"Kailua-Kona", state:"HI", stateName:"HI", count:4, vo:0, vc:0, c:4 },
     { id:"lajolla", name:"La Jolla", state:"CA", stateName:"California", count:4, vo:0, vc:2, c:2 },
-    { id:"lafayette", name:"Lafayette", state:"LA", stateName:"LA", count:4, vo:0, vc:0, c:4 },
+    { id:"lafayette", name:"Lafayette", state:"LA", stateName:"LA", count:4, vo:1, vc:0, c:3 },
     { id:"lexington", name:"Lexington", state:"KY", stateName:"KY", count:4, vo:0, vc:0, c:4 },
     { id:"milwaukee", name:"Milwaukee", state:"WI", stateName:"WI", count:4, vo:0, vc:2, c:2 },
     { id:"missoula", name:"Missoula", state:"MT", stateName:"MT", count:4, vo:0, vc:0, c:4 },
@@ -832,9 +833,9 @@
     { id:"portsmouth", name:"Portsmouth", state:"NH", stateName:"NH", count:4, vo:0, vc:0, c:4 },
     { id:"providence", name:"Providence", state:"RI", stateName:"RI", count:4, vo:0, vc:0, c:4 },
     { id:"qubec", name:"Québec", state:"QC", stateName:"QC", count:4, vo:0, vc:0, c:4 },
-    { id:"shreveport", name:"Shreveport", state:"LA", stateName:"LA", count:4, vo:0, vc:1, c:3 },
-    { id:"siestakey", name:"Siesta Key", state:"FL", stateName:"Florida", count:4, vo:0, vc:0, c:4 },
-    { id:"westpalmbeach", name:"West Palm Beach", state:"FL", stateName:"Florida", count:4, vo:0, vc:0, c:4 },
+    { id:"shreveport", name:"Shreveport", state:"LA", stateName:"LA", count:4, vo:1, vc:1, c:2 },
+    { id:"siestakey", name:"Siesta Key", state:"FL", stateName:"Florida", count:4, vo:1, vc:0, c:3 },
+    { id:"westpalmbeach", name:"West Palm Beach", state:"FL", stateName:"Florida", count:4, vo:1, vc:1, c:2 },
     { id:"winnipeg", name:"Winnipeg", state:"MB", stateName:"MB", count:4, vo:0, vc:2, c:2 },
     { id:"bakersfield", name:"Bakersfield", state:"CA", stateName:"California", count:3, vo:0, vc:0, c:3 },
     { id:"bangor", name:"Bangor", state:"ME", stateName:"ME", count:3, vo:0, vc:0, c:3 },
@@ -850,7 +851,7 @@
     { id:"coeurdalene", name:"Coeur d'Alene", state:"ID", stateName:"ID", count:3, vo:0, vc:0, c:3 },
     { id:"costamesa", name:"Costa Mesa", state:"CA", stateName:"California", count:3, vo:0, vc:2, c:1 },
     { id:"cypress", name:"Cypress", state:"CA", stateName:"California", count:3, vo:0, vc:0, c:3 },
-    { id:"davenport", name:"Davenport", state:"IA", stateName:"IA", count:3, vo:0, vc:0, c:3 },
+    { id:"davenport", name:"Davenport", state:"IA", stateName:"IA", count:3, vo:2, vc:0, c:1 },
     { id:"encinitas", name:"Encinitas", state:"CA", stateName:"California", count:3, vo:0, vc:1, c:2 },
     { id:"escondido", name:"Escondido", state:"CA", stateName:"California", count:3, vo:0, vc:0, c:3 },
     { id:"fairbanks", name:"Fairbanks", state:"AK", stateName:"AK", count:3, vo:0, vc:0, c:3 },
@@ -862,7 +863,7 @@
     { id:"lakeelsinore", name:"Lake Elsinore", state:"CA", stateName:"California", count:3, vo:0, vc:2, c:1 },
     { id:"laramie", name:"Laramie", state:"WY", stateName:"WY", count:3, vo:0, vc:0, c:3 },
     { id:"littlerock", name:"Little Rock", state:"AR", stateName:"AR", count:3, vo:0, vc:0, c:3 },
-    { id:"miami", name:"Miami", state:"FL", stateName:"Florida", count:3, vo:0, vc:0, c:3 },
+    { id:"miami", name:"Miami", state:"FL", stateName:"Florida", count:3, vo:2, vc:0, c:1 },
     { id:"minneapolis", name:"Minneapolis", state:"MN", stateName:"MN", count:3, vo:0, vc:0, c:3 },
     { id:"modesto", name:"Modesto", state:"CA", stateName:"California", count:3, vo:0, vc:0, c:3 },
     { id:"morgantown", name:"Morgantown", state:"WV", stateName:"WV", count:3, vo:0, vc:1, c:2 },
@@ -908,7 +909,7 @@
     { id:"losalamitos", name:"Los Alamitos", state:"CA", stateName:"California", count:2, vo:0, vc:0, c:2 },
     { id:"madison", name:"Madison", state:"WI", stateName:"WI", count:2, vo:0, vc:1, c:1 },
     { id:"menifee", name:"Menifee", state:"CA", stateName:"California", count:2, vo:0, vc:0, c:2 },
-    { id:"miamibeach", name:"Miami Beach", state:"FL", stateName:"Florida", count:2, vo:0, vc:1, c:1 },
+    { id:"miamibeach", name:"Miami Beach", state:"FL", stateName:"Florida", count:2, vo:0, vc:2, c:0 },
     { id:"newportbeach", name:"Newport Beach", state:"CA", stateName:"California", count:2, vo:0, vc:1, c:1 },
     { id:"ogden", name:"Ogden", state:"UT", stateName:"UT", count:2, vo:0, vc:0, c:2 },
     { id:"oklahomacity", name:"Oklahoma City", state:"OK", stateName:"OK", count:2, vo:0, vc:0, c:2 },
@@ -932,7 +933,7 @@
     { id:"appleton", name:"Appleton", state:"WI", stateName:"WI", count:1, vo:0, vc:0, c:1 },
     { id:"artesia", name:"Artesia", state:"CA", stateName:"California", count:1, vo:0, vc:1, c:0 },
     { id:"atlanticbeach", name:"Atlantic Beach", state:"FL", stateName:"Florida", count:1, vo:0, vc:1, c:0 },
-    { id:"auburndale", name:"Auburndale", state:"FL", stateName:"Florida", count:1, vo:0, vc:0, c:1 },
+    { id:"auburndale", name:"Auburndale", state:"FL", stateName:"Florida", count:1, vo:1, vc:0, c:0 },
     { id:"banning", name:"Banning", state:"CA", stateName:"California", count:1, vo:0, vc:0, c:1 },
     { id:"bonita", name:"Bonita", state:"CA", stateName:"California", count:1, vo:0, vc:0, c:1 },
     { id:"bonsall", name:"Bonsall", state:"CA", stateName:"California", count:1, vo:0, vc:0, c:1 },
@@ -973,11 +974,11 @@
     { id:"newsmyrna", name:"New Smyrna Beach", state:"FL", stateName:"Florida", count:1, vo:0, vc:1, c:0 },
     { id:"northlittlerock", name:"North Little Rock", state:"AR", stateName:"AR", count:1, vo:0, vc:0, c:1 },
     { id:"norwalk", name:"Norwalk", state:"CA", stateName:"California", count:1, vo:0, vc:0, c:1 },
-    { id:"orangecity", name:"Orange City", state:"FL", stateName:"Florida", count:1, vo:0, vc:0, c:1 },
+    { id:"orangecity", name:"Orange City", state:"FL", stateName:"Florida", count:1, vo:1, vc:0, c:0 },
     { id:"patchogue", name:"Patchogue", state:"NY", stateName:"NY", count:1, vo:0, vc:1, c:0 },
     { id:"peoria", name:"Peoria", state:"IL", stateName:"IL", count:1, vo:0, vc:0, c:1 },
     { id:"perris", name:"Perris", state:"CA", stateName:"California", count:1, vo:0, vc:0, c:1 },
-    { id:"ponceinlet", name:"Ponce Inlet", state:"FL", stateName:"Florida", count:1, vo:0, vc:0, c:1 },
+    { id:"ponceinlet", name:"Ponce Inlet", state:"FL", stateName:"Florida", count:1, vo:0, vc:1, c:0 },
     { id:"portorange", name:"Port Orange", state:"FL", stateName:"Florida", count:1, vo:0, vc:0, c:1 },
     { id:"provo", name:"Provo", state:"UT", stateName:"UT", count:1, vo:0, vc:0, c:1 },
     { id:"rapidcity", name:"Rapid City", state:"SD", stateName:"SD", count:1, vo:0, vc:0, c:1 },
@@ -1000,7 +1001,7 @@
     { id:"woodridge", name:"Wood-Ridge", state:"NJ", stateName:"NJ", count:1, vo:0, vc:0, c:1 },
     { id:"worcester", name:"Worcester", state:"MA", stateName:"MA", count:1, vo:0, vc:0, c:1 },
   ];
-  var TIERS  = [["Verified Owner",36],["Verified Contact",126],["Candidate",1013]];
+  var TIERS  = [["Verified Owner",98],["Verified Contact",175],["Candidate",902]];
   var STATES = [["Florida",316],["California",296],["Virginia",7],["Texas",9],["New Mexico",4]];
 
   var currentMetro = "jacksonville";
