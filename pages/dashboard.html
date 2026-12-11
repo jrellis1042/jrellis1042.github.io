@@ -137,6 +137,11 @@
   .gatecard input{ width:100%; margin-top:5px; background:#000; border:1px solid var(--line); border-radius:8px; color:var(--text); padding:10px 12px; font-size:15px; }
   .gatecard input:focus{ outline:none; border-color:var(--gator); }
   .gatecard button.ggo{ width:100%; background:var(--gator); color:#04140a; border:none; border-radius:9px; padding:12px; font-size:15px; font-weight:800; letter-spacing:.06em; cursor:pointer; margin-top:2px; }
+.gdiv{ display:flex; align-items:center; gap:10px; margin:20px 0 12px; color:var(--muted); font-size:11.5px; letter-spacing:.14em; font-weight:700; }
+.gdiv:before,.gdiv:after{ content:""; flex:1; border-top:1px solid var(--line); }
+.gatecard select{ width:100%; margin-top:5px; background:#000; border:1px solid var(--line); border-radius:8px; color:var(--text); padding:10px 12px; font-size:15px; }
+.gatecard label.plmode{ display:flex; align-items:center; gap:8px; font-size:13.5px; }
+.gatecard label.plmode input{ width:auto; margin-top:0; }
   .gatecard button.ggo:disabled{ opacity:.5; cursor:default; }
   .gatecard .gmsg{ margin-top:12px; font-size:13.5px; min-height:18px; }
   .gatecard .gmsg.err{ color:#ff9d97; } .gatecard .gmsg.ok{ color:var(--gator2); }
@@ -160,6 +165,28 @@
       <div id="g-msg" class="gmsg" role="status"></div>
       <p class="muted">Sign in here, on the website. Your password is checked by Supabase — it never passes through this page's code. First time signing in? Use “Forgot password?” below — a link to set your password will arrive by email.</p>
       <p><a href="#" id="g-forgot">Forgot password / set my password</a></p>
+      <div class="gdiv"><span>RECRUITERS &amp; STUDENTS</span></div>
+      <div id="gatePortal">
+        <p class="muted">Recruiters and Academy students sign in with their portal password. First time here? Check &ldquo;Set my password&rdquo;, pick your lane, and choose the password you will use from here on &mdash; it is set by you, on the spot, against your house record.</p>
+        <label>Email address <input id="pl-email" type="email" autocomplete="email"></label>
+        <label>Password <input id="pl-pw" type="password" autocomplete="current-password"></label>
+        <label>I am a
+          <select id="pl-role">
+            <option value="recruiter">Recruiter</option>
+            <option value="student">Student &mdash; Academy</option>
+          </select>
+        </label>
+        <label class="plmode"><input id="pl-mode" type="checkbox"> First time &mdash; set my password</label>
+        <button id="pl-go" class="ggo" type="button">Continue</button>
+        <div id="pl-msg" class="gmsg" role="status"></div>
+        <p><a href="#" id="pl-forgot">Forgot my portal password</a></p>
+        <div id="plReset" class="hidden">
+          <p class="muted">Our team emails you a reset code after you confirm the request from your own inbox. Enter it here with your new password.</p>
+          <label>Reset code <input id="pl-code" type="text" autocomplete="one-time-code"></label>
+          <label>New password <input id="pl-newpw" type="password" autocomplete="new-password"></label>
+          <button id="pl-doreset" class="ggo" type="button">Set new password</button>
+        </div>
+      </div>
     </div>
     <div id="gateReset" class="hidden">
       <h3>Set your password</h3>
@@ -543,19 +570,20 @@
       <h2 class="sec">Home — Recruiter</h2>
       <p class="sub">Your whole book, rolled up in one glance — your code, your people, your earnings, your activation.</p>
       <div class="grid">
-        <div class="card"><h4>MY CODE</h4><div class="big gold">CRYSTAL-01</div><p>Sample recruiter book — your referrals carry your code from registration to placement</p></div>
-        <div class="card"><h4>MY ACTIVATION</h4><div class="big" style="font-size:22px">Pending</div><p>Set your portal password to activate your dashboard fully</p></div>
+        <div class="card"><h4>MY CODE</h4><div class="big gold" id="recCode">&mdash;</div><p>Your referrals carry your code from registration to placement</p></div>
+        <div class="card"><h4>MY ACTIVATION</h4><div class="big" style="font-size:22px" id="recActivation">Pending</div><p>Set your portal password to activate your dashboard fully</p></div>
         <div class="card"><h4>MY REFERRALS</h4><p>Your people and their stages — Registered → Verified → On the Rotation → Placed — live under My Referrals</p></div>
-        <div class="card"><h4>MY EARNINGS</h4><div class="big">$0</div><p>Earned to date — earnings post the moment a placement fee lands</p></div>
+        <div class="card"><h4>MY EARNINGS</h4><div class="big" id="recEarned">$0</div><p>Earned to date — earnings post the moment a placement fee lands</p></div>
+        <div class="card"><h4>WORKING PORTAL</h4><p>Submit referrals and record your reviews in the Recruiter Portal — this dashboard is your home; the portal is your desk.</p><p><a href="/pages/recruiter-portal-v2.html" style="color:var(--gator2)">Open the Recruiter Portal &rarr;</a></p></div>
       </div>
       <div class="note">This home rolls up only your sphere: your code, your referrals, your earnings, your activation. Nothing about the house, other recruiters, or any other business lives here.</div>
     </div>
     <div class="section" data-sec="mycode">
       <h2 class="sec">My Code &amp; Link — Recruiter</h2>
-      <p class="sub">Sample recruiter login. A recruiter sees their own book — and nobody else's.</p>
+      <p class="sub">A recruiter sees their own book — and nobody else's.</p>
       <div class="grid">
-        <div class="card"><h4>MY RECRUITER CODE</h4><div class="big gold">CRYSTAL-01</div><p>Sample: Recruiter #1's code. Your referrals carry your code from registration to placement.</p></div>
-        <div class="card"><h4>MY ACTIVATION</h4><div class="big" style="font-size:22px">Pending</div><p>Set your portal password to activate your dashboard fully.</p></div>
+        <div class="card"><h4>MY RECRUITER CODE</h4><div class="big gold" id="recCode2">&mdash;</div><p>Your code, assigned at your appointment. Your referrals carry your code from registration to placement.</p></div>
+        <div class="card"><h4>MY ACTIVATION</h4><div class="big" style="font-size:22px" id="recActivation2">Pending</div><p>Set your portal password to activate your dashboard fully.</p></div>
       </div>
       <div class="note">This login never sees: other recruiters' codes, referrals, or earnings · house pricing beyond your own signed terms · CRM internals · talent contact details beyond the people you personally referred.</div>
     </div>
@@ -565,14 +593,16 @@
       <div class="grid">
         <div class="card"><h4>HOW YOUR BOOK READS</h4><p>Every referral you send appears here with its stage. Names shown are only the people you personally referred — no one else's referrals exist in this view.</p></div>
         <div class="card"><h4>VENUE REFERRALS</h4><p>Venues you refer show here too — and the referral credit is yours alone, once, when that venue becomes payment-active.</p></div>
+        <div class="card"><h4>YOUR BOOK</h4><ul id="recReferrals"><li>Your referrals land here the moment they are recorded.</li></ul></div>
+        <div class="card"><h4>YOUR REVIEWS</h4><ul id="recReviews"><li>Reviews you record on your referrals land here.</li></ul></div>
       </div>
     </div>
     <div class="section" data-sec="myearnings">
       <h2 class="sec">My Earnings — Recruiter</h2>
       <p class="sub">Your share, under the terms you signed — paid only after Nocturnal receives the fee.</p>
       <div class="grid">
-        <div class="card"><h4>EARNED TO DATE</h4><div class="big">$0</div><p>No placement fees have been received yet — earnings post here the moment one lands.</p></div>
-        <div class="card"><h4>MY TERMS</h4><p>Your signed recruiter terms live here, visible to you and the owners — never to other recruiters.</p></div>
+        <div class="card"><h4>EARNED TO DATE</h4><div class="big" id="recEarned2">$0</div><p>No placement fees have been received yet — earnings post here the moment one lands.</p></div>
+        <div class="card"><h4>MY TERMS</h4><p id="recTerms">Your signed recruiter terms live here, visible to you and the owners — never to other recruiters.</p></div>
       </div>
     </div>
   </div>
@@ -716,9 +746,9 @@
       <h2 class="sec">Home — Student</h2>
       <p class="sub">Your Academy life, rolled up in one glance — courses, progress, credential.</p>
       <div class="grid">
-        <div class="card"><h4>MY COURSES</h4><p>Bartending · Class D · Responsible Service · Bundle — your enrollments live under My Courses</p></div>
-        <div class="card"><h4>MY PROGRESS</h4><p>Coursework progress, module by module — under My Progress</p></div>
-        <div class="card"><h4>MY CREDENTIAL STATUS</h4><p>Your credential status as it verifies — the same record that later stands behind you on the Rotation</p></div>
+        <div class="card"><h4>MY COURSES</h4><p id="stuCourseP">Bartending · Class D · Responsible Service · Bundle — your enrollments live under My Courses</p></div>
+        <div class="card"><h4>MY PROGRESS</h4><p id="stuProgressP">Coursework progress, module by module — under My Progress</p></div>
+        <div class="card"><h4>MY CREDENTIAL STATUS</h4><p id="stuCredP">Your credential status as it verifies — the same record that later stands behind you on the Rotation</p></div>
       </div>
       <div class="note">This home rolls up only your studies. Other students, employer pipelines, and pricing never appear here.</div>
     </div>
@@ -726,16 +756,16 @@
       <h2 class="sec">My Courses — Student</h2>
       <p class="sub">Nocturnal Training Institute — the Academy under the Staffing Agency.</p>
       <div class="grid">
-        <div class="card"><h4>PROGRAMS</h4><p>Bartending · Class D · Responsible Service · Bundle — enroll from here.</p></div>
-        <div class="card"><h4>MY ENROLLMENTS</h4><p>The courses you're in, your schedule, and what's next — yours only.</p></div>
+        <div class="card"><h4>PROGRAMS</h4><p>Bartending · Class D · Responsible Service · Bundle — the Academy catalog lives on the Institute page.</p><p><a href="/staffing/academy.html" style="color:var(--gator2)">Open the Academy — programs &amp; enrollment &rarr;</a></p></div>
+        <div class="card"><h4>MY ENROLLMENTS</h4><p id="stuEnrollments">The courses you're in, your schedule, and what's next — yours only.</p></div>
       </div>
       <div class="note">This login never sees: other students · placement pricing · the employer-side pipeline.</div>
     </div>
     <div class="section" data-sec="myprogress">
       <h2 class="sec">My Progress — Student</h2>
       <div class="grid">
-        <div class="card"><h4>MY PROGRESS</h4><p>Your coursework progress, module by module.</p></div>
-        <div class="card"><h4>MY CREDENTIAL STATUS</h4><p>Your credential status as it verifies — the same record that later stands behind you on the Rotation.</p></div>
+        <div class="card"><h4>MY PROGRESS</h4><p id="stuProgress2">Your coursework progress, module by module.</p></div>
+        <div class="card"><h4>MY CREDENTIAL STATUS</h4><p id="stuCred2">Your credential status as it verifies — the same record that later stands behind you on the Rotation.</p></div>
       </div>
     </div>
   </div>
@@ -905,7 +935,7 @@
     owner: OWNER_TICKER,
     secondowner: OWNER_TICKER,
     recruiter: [
-      { biz:'MY CODE', text:'CRYSTAL-01 \u00B7 Activation pending \u2014 set your portal password to activate fully' },
+      { biz:'MY CODE', text:'Your code \u00B7 Activation completes when you set your portal password' },
       { biz:'MY REFERRALS', text:'Your book only \u2014 every referral you send shows here as Registered \u2192 Verified \u2192 On the Rotation \u2192 Placed' },
       { biz:'STAFFING', text:'The Rotation stands at 19 talent \u00B7 Your referrals feed the Rotation' },
     ],
@@ -1030,7 +1060,7 @@
     var email = String((user && user.email) || '').toLowerCase();
     if (OWNER_EMAILS.indexOf(email) !== -1) return OWNER_NAMES[email][0];
     var lanes = lanesOf(user);
-    var order = ['talent', 'venue', 'buyer', 'member'];
+    var order = ['talent', 'venue', 'buyer', 'member', 'recruiter', 'student'];
     for (var i = 0; i < order.length; i++) if (lanes.indexOf(order[i]) !== -1) return order[i];
     return null;
   }
@@ -1046,6 +1076,7 @@
     b.id = 'signoutBtn'; b.className = 'signoutbtn'; b.type = 'button'; b.textContent = 'Sign out';
     b.addEventListener('click', async function(){
       try { await sb.auth.signOut(); } catch(e) {}
+      try { await portalCall({ action: 'signout' }); } catch(e) {}
       window.location.reload();
     });
     chip.appendChild(b);
@@ -1114,6 +1145,122 @@
       if (fc) fc.textContent = 'Counts live from the house systems: ' + pub.talent + ' talent \u00B7 ' + (pub.venue || 0) + ' venues \u00B7 1,606 Data records \u00B7 0 buyers \u00B7 0 clients \u00B7 5 businesses';
     }).catch(function(){});
   }
+
+  /* ===== PORTAL LANES — Recruiter & Student (Dec 10, 2026 lanes build) =====
+     Recruiters and Academy students authenticate through the house portal
+     backend (/portal-auth — the same backend and the same passwords as the
+     Recruiter Portal), not through Supabase: their identity records live in
+     the CRM (an appointed recruiter record; an ACADEMY enrollment record)
+     and eligibility is checked server-side there. A portal session is
+     role-bound and returns ONLY that person's own record. Owner DOM is
+     pruned before a portal lane renders, exactly as for Supabase lanes. */
+  function portalCall(body){
+    return fetch('/portal-auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) })
+      .then(function(r){ return r.json().catch(function(){ return null; }); });
+  }
+  function setText(id, text){ var e = $(id); if (e) e.textContent = text; }
+  function fillList(id, items, emptyText){
+    var ul = $(id); if (!ul) return;
+    ul.innerHTML = '';
+    if (!items || !items.length){
+      var li = document.createElement('li'); li.textContent = emptyText; ul.appendChild(li); return;
+    }
+    items.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  }
+  function populateRecruiter(me){
+    var code = me.referralCode || null;
+    setText('recCode', code || 'Not assigned yet');
+    setText('recCode2', code || 'Not assigned yet');
+    var act = code ? 'Active' : 'Password set \u2014 code pending';
+    setText('recActivation', act); setText('recActivation2', act);
+    var earned = (me.pilotPay && typeof me.pilotPay.earnedToDate === 'number') ? me.pilotPay.earnedToDate : 0;
+    setText('recEarned', '$' + earned); setText('recEarned2', '$' + earned);
+    if (me.pilotPay){
+      setText('recTerms', 'Talent placement share: ' + me.pilotPay.talentSharePercent + '% of the fee received \u00B7 Venue share: $' + me.pilotPay.venueShareOneTime + ' per venue that becomes payment-active. ' + (me.pilotPay.note || ''));
+    }
+    fillList('recReferrals', (me.referrals || []).map(function(r){
+      return (r.kind === 'venue' ? 'Venue: ' : 'Talent: ') + r.name + (r.role ? ' \u2014 ' + r.role : '') + (r.city ? ' \u2014 ' + r.city : '');
+    }), 'None yet \u2014 your referrals land here the moment they are recorded.');
+    fillList('recReviews', (me.reviews || []).map(function(r){ return r.talent + ' \u2014 ' + r.outcome; }), 'None yet.');
+    if (window.TICKERS){
+      window.TICKERS.recruiter = [
+        { biz:'MY CODE', text:(code || 'Not assigned yet') + ' \u00B7 Your book, your people, your earnings' },
+        { biz:'MY REFERRALS', text:((me.referrals || []).length) + ' on your book \u2014 every referral shows here as it moves' },
+        { biz:'STAFFING', text:'The Rotation stands at 19 talent \u00B7 Your referrals feed the Rotation' }
+      ];
+    }
+    $('whoami').textContent = 'Recruiter' + (code ? ' \u2014 ' + code : '');
+  }
+  function populateStudent(me){
+    var course = me.course || null;
+    setText('stuCourseP', course ? ('Enrolled: ' + course + ' \u00B7 ' + (me.stage || '')) : 'Bartending \u00B7 Class D \u00B7 Responsible Service \u00B7 Bundle \u2014 your enrollments live under My Courses');
+    setText('stuProgressP', me.progress || 'Coursework progress, module by module \u2014 under My Progress');
+    setText('stuCredP', me.credentialStatus || 'Your credential status as it verifies');
+    setText('stuEnrollments', course ? (course + ' \u2014 ' + ((me.courses && me.courses[0] && me.courses[0].status) || 'Enrolled') + (me.enrolledOn ? ' \u00B7 Enrolled ' + String(me.enrolledOn).slice(0, 10) : '')) : 'No enrollment on your record yet \u2014 the Academy catalog and enrollment form are on the Institute page.');
+    setText('stuProgress2', me.progress || 'Your coursework progress, module by module.');
+    setText('stuCred2', me.credentialStatus || 'Your credential status as it verifies.');
+    if (window.TICKERS){
+      window.TICKERS.student = [
+        { biz:'MY COURSES', text: course ? ('Enrolled: ' + course) : 'Bartending \u00B7 Class D \u00B7 Responsible Service \u00B7 Bundle \u2014 enroll from My Courses' },
+        { biz:'MY CREDENTIAL', text:'Your credential status shows under My Progress as it verifies' }
+      ];
+    }
+    $('whoami').textContent = 'Student \u2014 Academy';
+  }
+  function enterPortalLane(me){
+    pruneOwnerDom();
+    $('gate').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    setRole(me.role);
+    if (me.role === 'recruiter') populateRecruiter(me);
+    if (me.role === 'student') populateStudent(me);
+    if (window.setTicker) window.setTicker(me.role);
+    addSignOut();
+    wireLive();
+  }
+  function probePortal(fallbackUser){
+    portalCall({ action: 'me' }).then(function(me){
+      if (me && me.ok && (me.role === 'recruiter' || me.role === 'student')){ enterPortalLane(me); return; }
+      if (fallbackUser) enterApp(fallbackUser);
+    }).catch(function(){ if (fallbackUser) enterApp(fallbackUser); });
+  }
+  function wirePortalGate(){
+    var go = $('pl-go'); if (!go) return;
+    go.addEventListener('click', function(){
+      gshow($('pl-msg'), '');
+      var email = $('pl-email').value.trim(), pw = $('pl-pw').value, role = $('pl-role').value;
+      if (!email || !pw){ gshow($('pl-msg'), 'Email and password are required.', 'err'); return; }
+      var first = $('pl-mode').checked;
+      if (first && pw.length < 10){ gshow($('pl-msg'), 'For a first-time password, choose at least 10 characters.', 'err'); return; }
+      var body = first ? { action: 'create-password', email: email, role: role, password: pw } : { action: 'signin', email: email, password: pw };
+      portalCall(body).then(function(res){
+        if (!res){ gshow($('pl-msg'), 'Sign-in is not available right now.', 'err'); return; }
+        if (!res.ok){ gshow($('pl-msg'), res.error || 'Sign-in is not available for that email.', 'err'); return; }
+        return portalCall({ action: 'me' }).then(function(me){
+          if (me && me.ok && (me.role === 'recruiter' || me.role === 'student')) enterPortalLane(me);
+          else gshow($('pl-msg'), 'Signed in \u2014 your dashboard lane is not wired yet. Your working portal is linked from the house pages.', 'err');
+        });
+      }).catch(function(){ gshow($('pl-msg'), 'Sign-in is not available right now.', 'err'); });
+    });
+    $('pl-forgot').addEventListener('click', function(e){
+      e.preventDefault();
+      var email = $('pl-email').value.trim();
+      if (!email){ gshow($('pl-msg'), 'Type your email address above first, then use this link.', 'err'); return; }
+      portalCall({ action: 'forgot-password', email: email }).then(function(res){
+        gshow($('pl-msg'), (res && res.message) || 'If an account matches that email, a reset request has been logged. Watch your inbox for a reset code from our team.', 'ok');
+        $('plReset').classList.remove('hidden');
+      }).catch(function(){ gshow($('pl-msg'), 'Could not send the request. Try again.', 'err'); });
+    });
+    $('pl-doreset').addEventListener('click', function(){
+      var email = $('pl-email').value.trim(), code = $('pl-code').value.trim(), np = $('pl-newpw').value;
+      if (!email || !code || !np){ gshow($('pl-msg'), 'Email, reset code, and a new password are all required.', 'err'); return; }
+      if (np.length < 10){ gshow($('pl-msg'), 'Your new password must be at least 10 characters.', 'err'); return; }
+      portalCall({ action: 'reset-password', email: email, code: code, password: np }).then(function(res){
+        if (res && res.ok){ gshow($('pl-msg'), 'Password updated \u2014 sign in now with your new password.', 'ok'); $('plReset').classList.add('hidden'); }
+        else gshow($('pl-msg'), (res && res.error) || 'That reset code did not work. Check the code and try again, or request a new one.', 'err');
+      }).catch(function(){ gshow($('pl-msg'), 'Could not complete the reset. Try again.', 'err'); });
+    });
+  }
   function enterApp(user){
     var role = roleFor(user);
     $('gate').classList.add('hidden');
@@ -1133,6 +1280,7 @@
     wireLive();
   }
   function init(){
+    wirePortalGate();
     if (!window.supabase){
       gshow($('g-msg'), 'The login service did not load — check your connection and reload the page.', 'err');
       $('g-go').disabled = true;
@@ -1191,13 +1339,14 @@
           }
         } catch(e) { /* fall through to the sign-in form */ }
       }
-      if (!sess) return;
+      if (!sess){ probePortal(null); return; }
       if (isRecovery){
         $('gateLogin').classList.add('hidden');
         $('gateReset').classList.remove('hidden');
         return;
       }
-      enterApp(sess.user);
+      if (roleFor(sess.user)) enterApp(sess.user);
+      else probePortal(sess.user);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
