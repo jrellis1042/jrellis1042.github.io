@@ -137,6 +137,7 @@
 </section>
 <section id="view" class="card hidden">
 <h2>Signed in as Owner</h2>
+<p style="margin:0 0 14px;color:var(--muted)">Your owners home is now the <a href="/pages/dashboard.html" style="color:var(--gold)"><b>Holdings Dashboard</b></a> — this page remains your tools bench (inbox, pipeline, bookings, approvals).</p>
 <div class="tabs" role="tablist">
   <button type="button" id="tabHq" class="active" role="tab" aria-selected="true">Nocturnal HQ</button>
   <button type="button" id="tabOverview" class="ghost" role="tab" aria-selected="false">Overview</button>
@@ -396,6 +397,13 @@ function isOwner(user){
 function openOwnerView(user, msgEl){
   if(!isOwner(user)){ show(msgEl || msg, OWNER_ONLY_MSG, 'err'); return false; }
   openView(); loadOwner(); return true;
+}
+function goDashboard(user){
+  /* Dec 10, 2026: the Holdings Dashboard is the owners' post-login home.
+     A fresh sign-in (or a completed password set) lands there; a restored
+     session opening this page directly stays on the tools bench. */
+  if(isOwner(user)){ window.location.replace('/pages/dashboard.html'); return true; }
+  return false;
 }
 function renderTicker(c){
   var claim = c.claimingOpen ? 'CLAIMING IS OPEN' : 'CLAIMING OPENS WHEN YOUR FIRST PAYMENT IS ACTIVE';
@@ -951,6 +959,7 @@ document.getElementById('go').addEventListener('click', async function(){
   try{
     var res = await sb.auth.signInWithPassword({ email: email, password: pw });
     if(res.error){ show(msg, res.error.message === 'Invalid login credentials' ? 'That password didn\u2019t match. Try again, or use \u201cForgot password?\u201d to set a new one.' : res.error.message, 'err'); return; }
+    if(goDashboard(res.data.user)){ return; }
     if(!openOwnerView(res.data.user)){ return; }
     show(msg, 'Signed in.', 'ok');
   }catch(e){ show(msg, 'Sign-in hit a problem. Try again.', 'err'); }
@@ -982,6 +991,7 @@ document.getElementById('setpw').addEventListener('click', async function(){
     try{ history.replaceState(null, '', window.location.pathname); }catch(e){}
     var u = res.data && res.data.user;
     if(!u){ var gu = await sb.auth.getUser(); u = gu.data && gu.data.user; }
+    if(goDashboard(u)){ return; }
     if(!openOwnerView(u, msg2)){ return; }
     show(msg2, 'Password set — you are signed in.', 'ok');
   }catch(e){ show(msg2, 'Could not set the password. Try the email link again.', 'err'); }

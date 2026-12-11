@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "business": "Staffing",
+      "headline": "AJ Roberts Appointed Recruiter #7 \u2014 Code AJ-01",
+      "kind": "update",
+      "source": "website",
+      "ts": "2026-12-10T13:47:00-05:00"
+    },
+    {
+      "business": "Staffing",
+      "headline": "College Of Central Florida Partnership Confirmed \u2014 Academy",
+      "kind": "update",
+      "source": "website",
+      "ts": "2026-12-10T14:26:00-05:00"
+    },
+    {
+      "business": "Juiced Up",
+      "headline": "Duo Pair Post Published \u2014 Register With A Partner",
+      "kind": "update",
+      "source": "website",
+      "ts": "2026-12-10T21:21:00-05:00"
+    },
+    {
+      "business": "Data",
+      "headline": "Data Store Reaches 1,552 Records",
+      "kind": "stat",
+      "source": "store",
+      "ts": "2026-12-10T21:41:00-05:00"
+    },
+    {
+      "business": "Data",
+      "headline": "Data Store Reaches 1,606 Records",
+      "kind": "stat",
+      "source": "store",
+      "ts": "2026-12-10T21:52:00-05:00"
+    },
+    {
+      "ts": "2026-12-10T22:12:34-05:00",
+      "business": "Data",
+      "kind": "stat",
+      "headline": "Data Count Live At 1,606 Records",
+      "source": "counts"
+    }
+  ]
+}
