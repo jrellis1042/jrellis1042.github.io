@@ -400,7 +400,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
   </div>
   <div>Nocturnal Holdings — One House, Five Businesses · © 2026 Nocturnal Holdings</div>
   <div>Talk To A Human: <a href="tel:+18632854509">(863) 285-4509</a> · <a href="tel:+18632880341">(863) 288-0341</a></div>
-  <a class="owners-login-tab" href="/pages/owner-portal.html">Owners Login</a>
+  <a class="owners-login-tab" href="/pages/dashboard.html">Owners Login</a>
 </footer>
 
 <script>
@@ -535,7 +535,13 @@ var NocturnalAuth = (function(){
     e.textContent = msg || '';
     e.style.display = msg ? 'block' : 'none';
   }
+  var OWNER_EMAILS = ['jrellis1042@gmail.com', 'tyemiller19@outlook.com'];
+  function isOwner(sess){
+    var em = sess && sess.user && String(sess.user.email || '').toLowerCase();
+    return !!em && OWNER_EMAILS.indexOf(em) !== -1;
+  }
   function laneOK(sess){
+    if (isOwner(sess)) return true;
     var lanes = NocturnalAuth.lanesOf(sess.user);
     return B.lanes.some(function(l){ return lanes.indexOf(l) !== -1; });
   }
@@ -556,6 +562,8 @@ var NocturnalAuth = (function(){
     if (lo) lo.style.display = 'none';
   }
   function enter(){
+    var s0 = NocturnalAuth.loadSession();
+    if (isOwner(s0)) { window.location.href = '/pages/dashboard.html'; return; }
     var dest = '/';
     try {
       var nx = new URLSearchParams(window.location.search).get('next');
