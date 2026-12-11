@@ -44,6 +44,7 @@
 </div>
 </section>
 <section id="dash" class="card hidden">
+<p style="border:1px solid #2e7d4f;background:#0d2018;border-radius:10px;padding:12px 14px"><strong>Your dashboard home is ready.</strong> The Holdings Dashboard is your post-login home now &mdash; your code, your referrals, and your earnings rolled up in one place. <a href="/pages/dashboard.html" style="color:#7dd87d">Open your dashboard &rarr;</a></p>
 <h2>Your recruiter record</h2>
 <p>Referral code: <strong id="code"></strong></p>
 <h2>Referrals you reported</h2>
@@ -120,7 +121,14 @@ document.getElementById('go').addEventListener('click',async()=>{
   const action=document.getElementById('mode').checked?'create-password':'signin';
   const res=await call({action,email,role:'recruiter',password:pw});
   if(!res.ok){show(res.error||'Sign-in is not available for that email.',true);return;}
-  show('Signed in.'); me();
+  // Fresh sign-in (or first password set): the Holdings Dashboard is the
+  // post-login home now \u2014 the same pattern as the owner portal
+  // (Dec 10, 2026). The portal session cookie carries over to the
+  // dashboard, which reads it and lands on the recruiter home roll-up.
+  // A restored session visiting this page directly keeps the portal's
+  // working tools, with the dashboard one click away (banner above).
+  show('Signed in \u2014 taking you to your dashboard.');
+  location.href='/pages/dashboard.html';
 });
 document.getElementById('out').addEventListener('click',async()=>{await call({action:'signout'});location.reload();});
 document.getElementById('forgotLink').addEventListener('click',function(e){e.preventDefault();document.getElementById('forgotPanel').classList.toggle('hidden');});
