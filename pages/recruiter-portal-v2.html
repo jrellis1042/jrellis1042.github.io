@@ -109,7 +109,7 @@ async function me(quiet){
   // Private terms render ONLY from the signed-in session response, never
   // from this page's static markup.
   const p=m.privatePricing;
-  document.getElementById('pricing').innerHTML = '<p>Reserve membership, per month: '+p.membershipPerMonth+'</p><p>Placement, member / non-member / premium: '+p.placementMember+' / '+p.placementNonMember+' / '+p.placementPremium+'</p><p>Replacement guarantee: '+p.replacementGuaranteeDays+' days. Introduction coverage: '+p.introductionCoverageMonths+' months.</p><p class="muted">'+p.note+'</p>';
+  document.getElementById('pricing').innerHTML = '<p>First booking: free (search and placement fees waived).</p><p>Search fee: '+p.searchFee+' flat.</p><p>Placement bundle (search + placement), member / standard: '+p.placementBundleMember+' / '+p.placementBundleStandard+'</p><p>Placement standalone, member / standard: '+p.placementStandaloneMember+' / '+p.placementStandaloneStandard+'</p><p>Reserve membership, per month: '+p.reserveMembershipPerMonth+'</p><p>Your share: '+p.recruiterSharePercent+'% of the placement fee ('+p.recruiterShareMember+' member / '+p.recruiterShareStandard+' standard) + '+p.recruiterReserveVenueBonus+' per paying Reserve venue.</p><p>Replacement guarantee: '+p.replacementGuaranteeDays+' days. Introduction coverage: '+p.introductionCoverageMonths+' months.</p><p class="muted">'+p.note+'</p>';
   const pay=m.pilotPay;
   document.getElementById('pay').innerHTML = '<p>Talent placement share: '+pay.talentSharePercent+'% of the fee received. Venue share: '+pay.venueShareOneTime+' per venue that becomes payment-active. Earned to date: '+pay.earnedToDate+'.</p><p class="muted">'+pay.note+'</p>';
   document.getElementById('out').classList.remove('hidden');
