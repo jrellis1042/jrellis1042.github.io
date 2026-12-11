@@ -41,6 +41,27 @@
       "kind": "stat",
       "headline": "Data Count Live At 1,606 Records",
       "source": "counts"
+    },
+    {
+      "ts": "2026-12-10T22:51:14-05:00",
+      "business": "Juiced Up",
+      "kind": "update",
+      "headline": "New Juiced Up Billboard Is Live",
+      "source": "website"
+    },
+    {
+      "ts": "2026-12-10T23:21:29-05:00",
+      "business": "Staffing",
+      "kind": "update",
+      "headline": "Recruiter portal is now the post-login home, with an Academy student sign-in link",
+      "source": "website"
+    },
+    {
+      "ts": "2026-12-10T23:23:30-05:00",
+      "business": "Staffing",
+      "kind": "update",
+      "headline": "Recruiter And Student Logins Live On The Dashboard",
+      "source": "website"
     }
   ]
 }
