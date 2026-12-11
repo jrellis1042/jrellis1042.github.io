@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<!-- NV2: desktop+mobile builds, folded 2026-12-11 -->
+<script>(function(){var d=document.documentElement;function nv(){d.dataset.nv=window.innerWidth<=760?"mobile":"desktop"}nv();var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(nv,120)},{passive:true})})();</script>
+
 <title>Viral Club — Log In</title>
 <style>
   :root{
@@ -98,15 +101,7 @@
     border:1px solid rgba(255,45,149,.45); border-radius:999px; padding:6px 12px;}
   .chips span.gold{background:rgba(255,182,39,.14); border-color:rgba(255,182,39,.5);}
   /* ---- mobile: same content, stacked ---- */
-  @media (max-width: 760px){
-    .wrap{grid-template-columns:1fr; gap:28px; padding:30px 18px 10px; min-height:0;}
-    .brand img.logo{width:250px;}
-    .brand h1{font-size:2.1rem;}
-    .brand p.lede{font-size:1.02rem;}
-    .host{max-width:none;}
-    .card{padding:24px 18px 18px;}
-    .row2{grid-template-columns:1fr;}
-  }
+  
   .hero-quote{font-size:1.08rem;font-weight:800;color:var(--gold);margin:16px 0 0;text-shadow:0 0 14px rgba(255,182,39,.55)}
   .hero-quote span{color:var(--cyan);text-shadow:0 0 12px rgba(0,229,255,.7)}
   .pg-glow{font-family:"Yellowtail","Segoe Script",cursive;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.18em;line-height:1;color:#fff1f9;padding-right:.12em;text-shadow:0 0 6px rgba(255,106,0,.95),0 0 14px rgba(255,45,149,.95),0 0 28px rgba(255,45,149,.70),0 0 48px rgba(0,229,255,.55)}
@@ -140,7 +135,58 @@
 .braat-input button{background:var(--gold,#ffb627);border:none;border-radius:999px;padding:11px 16px;font-weight:900;cursor:pointer;font-family:inherit}
 .braat-fab{right:16px;bottom:16px;z-index:80}
 .braat-panel{right:16px;bottom:88px;z-index:81;height:min(600px,calc(100dvh - 170px))}
-@media(max-width:640px){.braat-fab{padding:9px 13px 9px 9px;font-size:.88rem;bottom:12px;right:12px}.braat-fab .avatar{width:32px;height:32px}}
+
+
+/* ============================================================
+   NV2 — TWO-VERSION FOLD (2026-12-11, Rashad's two-version order)
+   SHARED (everything above): asset variables / data-URIs, fonts,
+   keyframes + individual-motion layers, badge / switcher identity,
+   component styles, data scripts — defined ONCE.
+   DESKTOP BUILD: @media (min-width:761px) — complete desktop layout.
+   MOBILE BUILD: @media (max-width:760px) — complete standalone phone
+   layout (the old scattered 820/640/560 blocks are folded into it).
+   ONE content core: same DOM, same sections, same counts — counts and
+   feed still load from the same sources; numbers are never forked.
+   html[data-nv] is set before first paint by the head script and
+   mirrors the active build.
+   ============================================================ */
+
+/* ---------- NV2 DESKTOP BUILD ---------- */
+@media (min-width:761px){
+  .wrap{max-width:1060px;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;min-height:100vh;padding:44px 24px 24px}
+  .brand img.logo{width:280px}
+  .brand h1{font-size:2.9rem}
+  .brand p.lede{font-size:1.12rem}
+  .host{max-width:460px}
+  .preview,.sub-highlight{max-width:460px}
+  .card{padding:28px 26px 22px}
+  .row2{grid-template-columns:1fr 1fr}
+  footer{max-width:1060px;padding:0 24px 28px}
+  .braat-fab{right:16px;bottom:16px}
+  .braat-panel{right:16px;bottom:88px}
+}
+/* ---------- NV2 MOBILE BUILD ---------- */
+@media (max-width:760px){
+  .wrap{grid-template-columns:1fr;gap:28px;padding:30px 18px 10px;min-height:0}
+  .brand img.logo{width:250px}
+  .brand h1{font-size:2.1rem}
+  .brand p.lede{font-size:1.02rem}
+  .host{max-width:none}
+  .preview,.sub-highlight{max-width:none}
+  .card{padding:24px 18px 18px}
+  .row2{grid-template-columns:1fr}
+  footer{padding:0 18px 28px}
+  /* FAB clearance folded in from the Dec 8 build-flow fix, raised to 128px. */
+  html{scroll-padding-bottom:128px}
+  body{padding-bottom:128px}
+  .braat-fab{padding:9px 13px 9px 9px;font-size:.88rem;bottom:12px;right:12px}
+  .braat-fab .avatar{width:32px;height:32px}
+  .braat-panel{right:12px;bottom:76px}
+}
+/* NV2 data-nv hooks — mirror the active build (set pre-paint by the head script). */
+html[data-nv="desktop"] .wrap{grid-template-columns:1.05fr .95fr}
+html[data-nv="mobile"] .wrap{grid-template-columns:1fr}
+html[data-nv="mobile"] body{padding-bottom:128px}
 </style>
 
 <script type="application/ld+json">
@@ -213,7 +259,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
    (bar margins/padding, Menu tab, item padding, label + count type) so Menu + all
    five businesses + every count fit the phone width exactly. Same content, same
    order, same behavior — nothing hidden, nothing removed. */
-@media (max-width:560px){
+@media (max-width:760px) /* NV2: switcher phone treatment folded into the mobile build (was 560px) */{
   .hs-topbar{gap:5px;padding:5px;margin:8px 8px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hs-menu-tab{gap:4px;font-size:11px;padding:5px 7px;border-radius:10px}
   .hs-menu-tab .hs-chev{font-size:8px}
@@ -929,20 +975,7 @@ document.querySelectorAll('.braat-chip').forEach(function(c){
 </script>
 
 
-<style>
-/* ===== BUILD-FLOW FIX 2026-12-08 — FAB SCROLL CLEARANCE =====
-   The Dec 8 weekly verification found the fixed Ask-a-host pill covering
-   page-end content (Owners Login tab, footer links) at phone width on
-   every page: the pill sits fixed at bottom:12-16px and the page had no
-   bottom clearance, so the last content could never scroll clear of it.
-   Reserve 104px of scroll clearance at phone widths. No content, layout
-   or behaviour change; the pill itself is untouched. Gate: build-flow
-   gate (c) — files/website-build-flow-2026-12-08.md. */
-@media (max-width:760px){
-  html{scroll-padding-bottom:104px}
-  body{padding-bottom:104px}
-}
-</style>
+<!-- NV2 (2026-12-11): the Dec 8 FAB scroll-clearance rule (104px @ <=760px) is folded into the NV2 MOBILE BUILD in the main stylesheet, raised to 128px. -->
 
 <!-- badge-motion: badges pinned to the page, synced with phone movement -->
 <style>@media (prefers-reduced-motion:no-preference){img.badge-motion{will-change:transform}}</style>
