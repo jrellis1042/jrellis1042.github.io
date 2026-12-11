@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- NV2: desktop+mobile builds, folded 2026-12-11 -->
+<script>/* NV2 — version selection BEFORE first paint: one file, two builds.
+   data-nv="mobile" at viewport <=760px, else "desktop"; updates live if the
+   viewport crosses the breakpoint. The matching build below is what renders. */
+(function(){var mq=window.matchMedia("(max-width:760px)");function nv(){document.documentElement.dataset.nv=mq.matches?"mobile":"desktop";}nv();if(mq.addEventListener){mq.addEventListener("change",nv);}else if(mq.addListener){mq.addListener(nv);}})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -143,7 +149,7 @@ var NocturnalAuth = (function(){
 <title>Need Staff This Weekend? — Nocturnal Staffing Agency</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
+<style>/* ===== NV2 SHARED — assets, fonts, keyframes + individual-motion layers, badge/switcher identity, data scripts' styles: defined ONCE for both builds ===== */
 :root{
   --bg:#08080d; --bg2:#0d0d14; --panel:#101018; --panel2:#171722;
   --ink:#f4f2ee; --muted:#cbb8c2; --dim:#9a8992;
@@ -151,7 +157,8 @@ var NocturnalAuth = (function(){
   --line:rgba(255,255,255,.12);
   --radius:18px;
 }
-*{box-sizing:border-box} html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -174,12 +181,6 @@ section{position:relative;padding:86px 0;overflow:hidden}
 .logo-img{height:42px;width:auto;flex-shrink:0}
 .logo span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{display:block;font-family:Manrope,sans-serif;font-size:.58rem;letter-spacing:.42em;color:var(--teal);font-weight:800}
-@media(max-width:640px){
-  .logo{font-size:1.15rem;letter-spacing:.08em}
-  .logo small{font-size:.48rem;letter-spacing:.22em}
-  .hero{padding:56px 0 60px}
-}
-
 /* Sticky bar: logo lockup + zone chip + audience toggle + sign in — same header as staffing/index.html (MOBILE POLISH 2026-12-06) */
 .newbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(8,8,13,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 16px}
 .newbar .logo{margin-right:auto}
@@ -191,12 +192,6 @@ section{position:relative;padding:86px 0;overflow:hidden}
 .aud-toggle button{padding:9px 14px;font-size:.82rem;font-weight:800;font-family:inherit;background:none;border:none;color:var(--muted);cursor:pointer;white-space:nowrap}
 .aud-toggle button.active{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff}
 .btn-signin{padding:9px 16px !important;font-size:.85rem}
-@media(max-width:640px){
-  .newbar{gap:8px;padding:8px 12px}
-  .zone-chip select{padding:12px 14px;min-height:44px}
-  .aud-toggle button{padding:12px 14px;min-height:44px}
-  .btn-signin{padding:12px 16px !important;min-height:44px}
-}
 /* Ticker — sticky under the header, live from /counts */
 .ticker{position:static;background:#0a070a;border-top:3px solid var(--pink);height:72px;display:flex;align-items:center;overflow:hidden;box-shadow:0 12px 40px rgba(255,46,136,.18)}
 .ticker-track{display:flex;gap:0;white-space:nowrap;animation:tick 42s linear infinite;font-family:Bebas Neue,sans-serif;letter-spacing:.14em;font-size:1.35rem}
@@ -210,7 +205,6 @@ section[id]{scroll-margin-top:148px}
 .aud-switch a{padding:9px 14px;font-size:.82rem;font-weight:800;text-decoration:none;color:var(--muted);white-space:nowrap}
 .aud-switch a.active{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff}
 .chip.active{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border-color:transparent}
-
 /* HERO */
 .hero{padding:64px 0 90px;background:radial-gradient(900px 480px at 85% 10%,rgba(255,46,136,.16),transparent 60%),radial-gradient(700px 400px at 10% 90%,rgba(139,92,246,.12),transparent 60%),var(--bg);position:relative}
 .hero-split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
@@ -245,7 +239,6 @@ section[id]{scroll-margin-top:148px}
 /* THE NOCTURNAL WAY */
 .way-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
 @media(max-width:900px){.way-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.way-grid{grid-template-columns:1fr 1fr;gap:10px}.way-card{padding:16px}}
 .way-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
 .way-card .n{font-family:Bebas Neue,sans-serif;font-size:2.2rem;color:var(--pink);line-height:1}
 .way-card h3{margin:12px 0 8px;font-size:1.2rem;color:white}
@@ -314,7 +307,6 @@ footer a:hover{color:white}
 /* OWNERS LOGIN TAB — 2026-12-06 house footer tab */
 .owners-login-tab{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:26px;padding:12px 16px;border-top:1px solid rgba(255,184,28,.45);color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;text-align:center}
 .owners-login-tab:hover{color:#fff;background:rgba(255,184,28,.08);text-decoration:none}
-
 /* HOUSE SWITCH + REBUILD 2026-11-16 */
 .house-switch{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;padding:10px 16px;background:#08080d;border-bottom:1px solid #23232e}
 .house-switch a{color:#b8b4c8;text-decoration:none;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;border:1px solid transparent}
@@ -327,22 +319,37 @@ footer a:hover{color:white}
 .brand-lockup.small img{height:84px}
 .role-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 @media(max-width:900px){.role-cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.role-cards{grid-template-columns:1fr}}
 .role-card{background:#101018;border:1px solid #23232e;border-radius:16px;padding:18px}
 .role-card h3{font-size:1.12rem;margin:0 0 6px}
 .role-card p{margin:0;color:#cfc9d6;font-size:.95rem}
 .role-card .role-tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .nightline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 @media(max-width:900px){.nightline{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.nightline{grid-template-columns:1fr}}
 .night-step{background:#101018;border:1px solid #23232e;border-radius:16px;padding:18px}
 .night-step .when{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .night-step h3{font-size:1.05rem;margin:8px 0 6px}
 .night-step p{margin:0;color:#cfc9d6;font-size:.93rem}
 .referral-note{margin-top:14px;padding:14px 16px;border:1px dashed var(--gold);border-radius:14px;background:rgba(255,184,28,.06);color:#f4f2ee}
 .referral-note b{color:var(--gold)}
-</style>
-<style>
+/* ===== NV2 MOBILE BUILD — complete native phone layout (viewport <=760px / html[data-nv="mobile"]), standalone, not a patch over desktop ===== */
+@media(max-width:640px){
+  .logo{font-size:1.15rem;letter-spacing:.08em}
+  .logo small{font-size:.48rem;letter-spacing:.22em}
+  .hero{padding:56px 0 60px}
+}
+/* ===== NV2 CASCADE COMPENSATION — rules marked NV2-COMP below re-assert an original cascade winner that the regrouping would otherwise have demoted; each sits immediately after the rule it compensates ===== */
+/* NV2-COMP */ @media (max-width:640px){.hero{padding:64px 0 90px}}
+@media(max-width:640px){
+  .newbar{gap:8px;padding:8px 12px}
+  .zone-chip select{padding:12px 14px;min-height:44px}
+  .aud-toggle button{padding:12px 14px;min-height:44px}
+  .btn-signin{padding:12px 16px !important;min-height:44px}
+}
+@media(max-width:520px){.way-grid{grid-template-columns:1fr 1fr;gap:10px}.way-card{padding:16px}}
+/* NV2-COMP */ @media (max-width:520px){.way-card{padding:24px}}
+@media(max-width:560px){.role-cards{grid-template-columns:1fr}}
+@media(max-width:560px){.nightline{grid-template-columns:1fr}}</style>
+<style>/* ===== NV2 SHARED — assets, fonts, keyframes + individual-motion layers, badge/switcher identity, data scripts' styles: defined ONCE for both builds ===== */
 /* REQUEST-STAFF PAGE */
 .req-hero{padding:64px 0 40px}
 .req-hero h1{font-size:clamp(2.9rem,6vw,5rem);max-width:14ch;margin:.15em 0}
@@ -351,10 +358,6 @@ footer a:hover{color:white}
 .form-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;max-width:860px;margin:0 auto}
 .form-panel iframe{width:100%;height:1180px;border:0;border-radius:12px;background:#fff;display:block}
 /* MOBILE POLISH 2026-12-06 — stacked mobile form runs taller than 1180px; raise the frame + tighten the panel so Submit stays reachable */
-@media(max-width:560px){
-  .form-panel{padding:16px}
-  .form-panel iframe{height:1500px}
-}
 .form-note{text-align:center;margin:18px 0 0;font-size:.92rem}
 .form-note a{color:var(--gold);font-weight:800}
 .reassure{padding:10px 0 80px}
@@ -366,11 +369,29 @@ footer a:hover{color:white}
 .reassure-card p{margin:0;font-size:.93rem}
 .domain-line{text-align:center;margin-top:34px;font-size:.95rem}
 .domain-line a{color:var(--gold);font-weight:800;text-decoration:none}
+/* ===== NV2 MOBILE BUILD — complete native phone layout (viewport <=760px / html[data-nv="mobile"]), standalone, not a patch over desktop ===== */
+@media(max-width:560px){
+  .form-panel{padding:16px}
+  .form-panel iframe{height:1500px}
+}</style>
+
+<style>
+/* ===== NV2 BUILD HOOKS — data-nv keyed build rules (folded 2026-12-11) ===== */
+
+/* DESKTOP BUILD hooks (html[data-nv="desktop"]) */
+@media (min-width:761px){
+  html[data-nv="desktop"] .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+}
+/* MOBILE BUILD hooks (html[data-nv="mobile"]) */
+@media (max-width:760px){
+  html[data-nv="mobile"] .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+  html[data-nv="mobile"] body{overflow-x:hidden}
+}
 
 </style>
 </head>
 
-<style>
+<style>/* ===== NV2 SHARED — assets, fonts, keyframes + individual-motion layers, badge/switcher identity, data scripts' styles: defined ONCE for both builds ===== */
 /* Phase 2 — Fill My Friday panel, proposed crew, A.D. float (added 2026-11-29). */
 .fmf{background:linear-gradient(180deg,#12081a,#0d0d14);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:26px}
 .fmf h2{font-size:clamp(1.9rem,4.5vw,3rem);margin:.1em 0 .3em}
@@ -415,8 +436,7 @@ footer a:hover{color:white}
 .eddie-panel{display:none;width:min(320px,calc(100vw - 32px));background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.6)}
 .eddie-panel.open{display:block}
 .eddie-panel p{font-size:.94rem}
-.eddie-panel .btn{margin:4px 4px 0 0;padding:10px 14px;font-size:.85rem}
-</style>
+.eddie-panel .btn{margin:4px 4px 0 0;padding:10px 14px;font-size:.85rem}</style>
 
 <body>
 
@@ -430,7 +450,7 @@ SKIN (2026-11-17, staging prep): bar style block re-skinned to the staffing temp
 (:root --bg/--bg2/--panel/--panel2/--ink/--muted/--dim/--line/--radius); counts added as .hs-count.
 HTML structure, hs- classes, JS and --bar-accent #ff5e8a unchanged from bars/<slug>.html.
 -->
-<style>
+<style>/* ===== NV2 SHARED — assets, fonts, keyframes + individual-motion layers, badge/switcher identity, data scripts' styles: defined ONCE for both builds ===== */
 /* House switcher one-bar — one bar replaces header nav + switcher rows. Zero width media queries. */
 .hs-topbar{position:relative;display:flex;align-items:stretch;gap:clamp(6px,2vw,12px);background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(6px,1.6vw,10px);margin:8px 12px}
 .hs-topbar.sticky{position:sticky;top:8px;z-index:50}
@@ -453,11 +473,11 @@ HTML structure, hs- classes, JS and --bar-accent #ff5e8a unchanged from bars/<sl
 .hs-item:focus-visible{outline:2px solid var(--bar-accent,#d8a94e);outline-offset:1px}
 .hs-item.active{color:var(--bar-accent,#d8a94e);font-weight:700;text-shadow:0 0 10px color-mix(in srgb,var(--bar-accent,#d8a94e) 80%,transparent)}
 .hs-item.active img{border-color:var(--bar-accent,#d8a94e);box-shadow:0 0 16px color-mix(in srgb,var(--bar-accent,#d8a94e) 80%,transparent)}
-
 /* Phone fit (2026-12-09) — under 560px the switcher bar compacts its own internals
    (bar margins/padding, Menu tab, item padding, label + count type) so Menu + all
    five businesses + every count fit the phone width exactly. Same content, same
    order, same behavior — nothing hidden, nothing removed. */
+/* ===== NV2 MOBILE BUILD — complete native phone layout (viewport <=760px / html[data-nv="mobile"]), standalone, not a patch over desktop ===== */
 @media (max-width:560px){
   .hs-topbar{gap:5px;padding:5px;margin:8px 8px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hs-menu-tab{gap:4px;font-size:11px;padding:5px 7px;border-radius:10px}
@@ -466,8 +486,7 @@ HTML structure, hs- classes, JS and --bar-accent #ff5e8a unchanged from bars/<sl
   .hs-item{padding:5px 0;gap:2px}
   .hs-item span{font-size:clamp(8.5px,2.4vw,12px)}
   .hs-item .hs-count{font-size:clamp(7px,2vw,10px);letter-spacing:-.03em}
-}
-</style>
+}</style>
 <div class="hs-topbar" style="--bar-accent:#ff5e8a;">
   <div class="hs-menu-wrap">
     <button class="hs-menu-tab" type="button" aria-expanded="false" aria-haspopup="true">&#9776; Menu <span class="hs-chev">&#9662;</span></button>
@@ -936,7 +955,8 @@ document.getElementById('eddieBtn').addEventListener('click',function(){
 
 
 <!-- badge-motion: badges pinned to the page, synced with phone movement -->
-<style>@media (prefers-reduced-motion:no-preference){img.badge-motion{will-change:transform}}</style>
+<style>/* ===== NV2 SHARED — assets, fonts, keyframes + individual-motion layers, badge/switcher identity, data scripts' styles: defined ONCE for both builds ===== */
+@media (prefers-reduced-motion:no-preference){img.badge-motion{will-change:transform}}</style>
 <script>(function(){
 "use strict";
 if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

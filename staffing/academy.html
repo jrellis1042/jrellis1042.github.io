@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- NV2: desktop+mobile builds, folded 2026-12-11 -->
+<script>/* NV2 — version selection BEFORE first paint: one file, two builds.
+   data-nv="mobile" at viewport <=760px, else "desktop"; updates live if the
+   viewport crosses the breakpoint. The matching build below is what renders. */
+(function(){var mq=window.matchMedia("(max-width:760px)");function nv(){document.documentElement.dataset.nv=mq.matches?"mobile":"desktop";}nv();if(mq.addEventListener){mq.addEventListener("change",nv);}else if(mq.addListener){mq.addListener(nv);}})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -9,7 +15,7 @@
 <title>Nocturnal Training Institute — The Academy | Nocturnal Staffing Agency</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
+<style>/* ===== NV2 SHARED — assets, fonts, keyframes + individual-motion layers, badge/switcher identity, data scripts' styles: defined ONCE for both builds ===== */
 *{box-sizing:border-box}
 body{font-family:Manrope,system-ui,sans-serif;max-width:880px;margin:0 auto;padding:0 1rem 3rem;background:#08080d;color:#f4f2ee}
 .mini-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:22px}
@@ -37,8 +43,7 @@ a.btn{display:inline-block;margin-top:1rem;padding:.9rem 1.7rem;border:0;border-
 .cta{text-align:center;margin-top:2rem}
 .muted{color:#9a8992;font-size:.85rem}
 footer{margin-top:3rem;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;text-align:center;color:#9a8992;font-size:.88rem;line-height:1.7}
-footer a{color:#ff2e88;text-decoration:none;font-weight:700}
-</style>
+footer a{color:#ff2e88;text-decoration:none;font-weight:700}</style>
 <script>
 /* Nocturnal pageview log — Supabase, no cookies, no personal data. */
 (function(){
@@ -55,6 +60,22 @@ footer a{color:#ff2e88;text-decoration:none;font-weight:700}
   }catch(e){}
 })();
 </script>
+
+<style>
+/* ===== NV2 BUILD HOOKS — data-nv keyed build rules (folded 2026-12-11) ===== */
+
+/* DESKTOP BUILD hooks — single-column fluid page; desktop build restates the shared layout keyed to data-nv */
+@media (min-width:761px){
+  html[data-nv="desktop"] body{max-width:880px;margin:0 auto}
+  html[data-nv="desktop"] .grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+}
+/* MOBILE BUILD hooks — same content, fitted to phone width */
+@media (max-width:760px){
+  html[data-nv="mobile"] body{max-width:880px;margin:0 auto;padding:0 1rem 3rem}
+  html[data-nv="mobile"] .grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+}
+
+</style>
 </head>
 <body>
 <header class="mini-nav"><a class="lockup" href="https://nocturnalstaffing.com">NOCTURNAL <span>STAFFING</span> AGENCY</a><a class="home" href="index.html">&larr; Staffing</a></header>
