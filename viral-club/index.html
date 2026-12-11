@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<!-- NV2: desktop+mobile builds, folded 2026-12-11 -->
+<script>(function(){var d=document.documentElement;function nv(){d.dataset.nv=window.innerWidth<=760?"mobile":"desktop"}nv();var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(nv,120)},{passive:true})})();</script>
+
 <!-- VC GATE (2026-11-19): real Supabase Auth. No valid session for this business's lanes sends the visitor to login.html. -->
 <script>
 /* NOCTURNAL AUTH v1 (2026-11-19) — real Supabase Auth, email + password, over GoTrue REST.
@@ -197,7 +200,7 @@ h1 .pg-glow,h2 .pg-glow,h3 .pg-glow{font-style:italic}
 .signature-divider::after{background:linear-gradient(90deg,#ffb627,#ff2d95 45%,#e11237 78%,transparent)}
 .signature-sub{font-family:"Anton",sans-serif;font-size:clamp(1.05rem,2.6vw,1.55rem);letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#ffe9c7;margin:0;text-shadow:0 0 16px rgba(255,182,39,.75),0 0 34px rgba(255,106,0,.45)}
 .signature-sub b{font-weight:400;color:var(--gold)}
-@media (max-width:820px){.signature{padding:46px 14px 38px}.signature-sub{letter-spacing:.3em;text-indent:.3em}}
+
 @keyframes pgPulse{0%,100%{text-shadow:0 0 6px rgba(255,106,0,.9),0 0 14px rgba(255,45,149,.9),0 0 28px rgba(255,45,149,.6),0 0 44px rgba(0,229,255,.45)}50%{text-shadow:0 0 8px rgba(255,182,39,1),0 0 20px rgba(255,45,149,1),0 0 38px rgba(255,45,149,.85),0 0 62px rgba(0,229,255,.7)}}
 @media (prefers-reduced-motion: reduce){.pg-glow{animation:none}.story .ring{animation:none}}
 .search{flex:1;max-width:430px;position:relative}
@@ -321,7 +324,7 @@ h1 .pg-glow,h2 .pg-glow,h3 .pg-glow{font-style:italic}
 .perk-table th:nth-child(2),.perk-table td:nth-child(2){text-align:center}
 .perk-table th:nth-child(3),.perk-table td:nth-child(3){text-align:center;color:var(--teal)}
 .perk-table td b{color:#fff}
-@media (max-width:820px){.perk-table{font-size:.82rem}.perk-table th,.perk-table td{padding:8px 6px}}
+
 .post-body{padding:10px 16px 0;font-size:.96rem;color:var(--ink2)}
 .post-body b{color:var(--ink)}
 .post-img{margin-top:12px;width:100%;height:340px;object-fit:cover}
@@ -356,7 +359,7 @@ h1 .pg-glow,h2 .pg-glow,h3 .pg-glow{font-style:italic}
 .juice-band .jb-txt p{color:#e6d9c8;font-size:.99rem;margin:14px 0 0;max-width:56ch}
 .juice-band .jb-txt p b{color:#fff}
 .juice-band .jb-ask{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-@media (max-width:820px){.juice-band{grid-template-columns:1fr}.juice-band .jb-txt{padding:6px 24px 28px}.juice-band .jb-img img{width:190px}}
+
 
 /* ---------- sections ---------- */
 section{padding:56px 0 8px}
@@ -539,7 +542,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
 .anthem-fixed .af-info span{font-size:.74rem;color:var(--muted)}
 .af-btn{background:var(--chip);border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:.8rem;flex:none}
 .af-btn.primary{background:linear-gradient(90deg,#ff6a00,#ff2d95);border-color:transparent}
-@media (max-width:820px){.chat-layout{grid-template-columns:1fr}.chat-online{display:block;border-left:0;border-top:1px solid var(--line)}.chat-rooms-grid{grid-template-columns:1fr}.studio-grid{grid-template-columns:1fr}.bg-grid{grid-template-columns:repeat(2,1fr)}.anthem-fixed{bottom:112px}}
+
 @media (prefers-reduced-motion: reduce){.eq.playing i{animation:none}.live-pill i{animation:none}}
 
 /* ---------- OWNERS PORTAL + SITE MONITOR ---------- */
@@ -615,53 +618,15 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
 .monitor-table td:first-child{font-weight:700;color:var(--ink)}
 .monitor-table tr:last-child td{border-bottom:0}
 .owner-foot-note{font-size:.8rem;color:var(--muted);margin:18px 0 0}
-@media (max-width:820px){
-  .monitor-kpis{grid-template-columns:repeat(2,1fr)}
-  .monitor-grid{grid-template-columns:1fr}
-  .rooms-monitor{grid-template-columns:1fr}
-  .health-grid{grid-template-columns:repeat(2,1fr)}
-  .top-page{grid-template-columns:22px 1fr 64px}
-  .top-page .tp-track{grid-column:2/-1;order:4}
-  .owner-head,.owner-panel{padding-left:18px;padding-right:18px}
-  .owner-sample-banner{margin-left:18px;margin-right:18px}
-  .owner-tabs{padding-left:18px;padding-right:18px}
-  .room-row .rr-act{display:inline-flex;flex-wrap:wrap}
-  .monitor-table{display:block;overflow-x:auto;white-space:nowrap}
-}
+
 
 /* ---------- responsive ---------- */
-@media (max-width:1180px){
-  .shell{grid-template-columns:230px minmax(0,1fr)}
-  .rail-right{grid-column:1/-1;position:static}
-  .crew{grid-template-columns:repeat(3,1fr)}
-  .flow{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:820px){
-  .shell{grid-template-columns:minmax(0,1fr)}.rail{position:static}
-  .rail-left{position:static;display:flex;order:-1}
-  .topbar-in{flex-wrap:wrap}
-  .topnav{order:3;flex-basis:100%;margin-left:0;justify-content:space-between}
-  .topnav a span{display:inline;font-size:.72rem}
-  .topnav a{padding:8px 10px}
-  .topnav{overflow-x:auto;scrollbar-width:none}
-  .topnav a{flex-shrink:0}
-  .join-free{margin-left:auto}
-  .stories{flex-wrap:wrap;overflow-x:visible}
-  .search{display:flex;order:2;flex-basis:100%;margin-top:10px}
-  .hero-in{padding:24px;min-height:0}
-  .countdown .cd-label{flex:1 1 100%;justify-content:flex-start}
-  .split,.register,.grid2{grid-template-columns:1fr}
-  .grid3,.rooms,.nights,.plans{grid-template-columns:1fr}
-  .flow{grid-template-columns:1fr}
-  .crew{grid-template-columns:repeat(2,1fr)}
-  form.reg{grid-template-columns:1fr}
-  .post-img{height:250px}
-  section{padding:42px 0 4px}
-}
+
+
 
 /* ---------- MOBILE = DESKTOP (house rule): one layout, every rail and panel visible at every width ---------- */
-@media (max-width:1180px){.rail-right{display:block!important}}
-@media (max-width:820px){.rail-left{display:flex!important}.rail-right{display:block!important}.search{display:flex!important}.chat-online{display:block!important}.topnav a span{display:inline!important}.rail{position:static!important}}
+
+
 
 /* ---------- DISCOVER: six rails, one scroll, city-first (identical on mobile + desktop) ---------- */
 .disc-city{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
@@ -707,7 +672,7 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
 .anthem-embed audio{width:100%}
 .anthem-embed iframe{width:100%;border:0;border-radius:12px}
 .anthem-custom-fine{font-size:.78rem!important}
-@media (max-width:820px){.top8-grid{grid-template-columns:repeat(2,1fr)}.anthem-custom-grid{grid-template-columns:1fr}.shout-form{flex-direction:column}}
+
 
 /* ---------- DISCOVER SEARCH: front-door search bar (identical on mobile + desktop) ---------- */
 .disc-search{display:flex;gap:10px;align-items:center;margin:18px 0 10px;padding:6px 6px 6px 14px;border:1px solid rgba(255,45,149,.55);border-radius:999px;background:#0d0a1a;box-shadow:0 0 24px rgba(255,45,149,.25)}
@@ -747,9 +712,142 @@ footer{border-top:1px solid rgba(255,45,149,.35);box-shadow:0 -12px 32px rgba(25
 .braat-input button{background:var(--gold,#ffb627);border:none;border-radius:999px;padding:11px 16px;font-weight:900;cursor:pointer;font-family:inherit}
 .braat-fab{right:20px;bottom:16px}
 .braat-panel{right:20px;bottom:88px;height:min(560px,calc(100dvh - 170px))}
-@media(max-width:640px){.braat-fab{padding:9px 13px 9px 9px;font-size:.88rem;bottom:12px;right:12px}.braat-fab .avatar{width:32px;height:32px}.braat-panel{right:12px;bottom:76px}}
-@media (max-width:820px){body:has(.anthem-fixed.show) .braat-panel{bottom:180px}}
-@media(min-width:1181px){.braat-fab,.braat-panel{right:calc(362px + max(0px,(100vw - 1480px)/2))}}
+
+
+
+
+/* ============================================================
+   NV2 — TWO-VERSION FOLD (2026-12-11, Rashad's two-version order)
+   SHARED (everything above): asset variables / data-URIs, fonts,
+   keyframes + individual-motion layers, badge / switcher identity,
+   component styles, data scripts — defined ONCE.
+   DESKTOP BUILD: @media (min-width:761px) — complete desktop layout.
+   MOBILE BUILD: @media (max-width:760px) — complete standalone phone
+   layout (the old scattered 820/640/560 blocks are folded into it).
+   ONE content core: same DOM, same sections, same counts — counts and
+   feed still load from the same sources; numbers are never forked.
+   html[data-nv] is set before first paint by the head script and
+   mirrors the active build.
+   ============================================================ */
+
+/* ---------- NV2 DESKTOP BUILD ---------- */
+@media (min-width:761px){
+  .shell{display:grid;grid-template-columns:250px minmax(0,1fr) 320px;gap:22px;align-items:start;padding:22px 0 10px}
+  .rail{position:sticky;top:118px;display:flex;flex-direction:column;gap:16px;min-width:0}
+  .topbar-in{display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+  .wordmark-tag{height:24px}
+  .sig-tag{height:40px}
+  .foot-tag{height:15px}
+  .signature{padding:58px 20px 46px}
+  .hero-in{padding:38px;max-width:640px;min-height:500px}
+  section{padding:56px 0 8px}
+  .grid3,.rooms,.nights{grid-template-columns:repeat(3,1fr)}
+  .grid2{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr)}
+  .crew{grid-template-columns:repeat(5,1fr)}
+  .flow{grid-template-columns:repeat(4,1fr)}
+  .chat-layout{grid-template-columns:1fr 220px}
+  .chat-rooms-grid{grid-template-columns:repeat(3,1fr)}
+  .studio-grid{grid-template-columns:.95fr 1.05fr}
+  .bg-grid{grid-template-columns:repeat(3,1fr)}
+  .monitor-kpis{grid-template-columns:repeat(4,1fr)}
+  .monitor-grid{grid-template-columns:1fr 1fr}
+  .health-grid{grid-template-columns:repeat(4,1fr)}
+  .juice-band{grid-template-columns:.85fr 1.15fr}
+  .split{grid-template-columns:1.05fr .95fr}
+  .register{grid-template-columns:.9fr 1.1fr}
+  form.reg{grid-template-columns:1fr 1fr}
+  .top8-grid{grid-template-columns:repeat(4,1fr)}
+  .anthem-custom-grid{grid-template-columns:1fr 1fr}
+  .disc-rail{grid-auto-columns:minmax(230px,284px)}
+}
+@media (min-width:761px) and (max-width:1180px){
+  .shell{grid-template-columns:230px minmax(0,1fr)}
+  .rail-right{grid-column:1/-1;position:static;display:block!important}
+  .crew{grid-template-columns:repeat(3,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1181px){
+  .braat-fab,.braat-panel{right:calc(362px + max(0px,(100vw - 1480px)/2))}
+}
+/* ---------- NV2 MOBILE BUILD ---------- */
+@media (max-width:760px){
+  .signature{padding:46px 14px 38px}
+  .signature-sub{letter-spacing:.3em;text-indent:.3em}
+  .perk-table{font-size:.82rem}
+  .perk-table th,.perk-table td{padding:8px 6px}
+  .juice-band{grid-template-columns:1fr}
+  .juice-band .jb-txt{padding:6px 24px 28px}
+  .juice-band .jb-img img{width:190px}
+  .chat-layout{grid-template-columns:1fr}
+  .chat-online{display:block;border-left:0;border-top:1px solid var(--line)}
+  .chat-rooms-grid{grid-template-columns:1fr}
+  .studio-grid{grid-template-columns:1fr}
+  .bg-grid{grid-template-columns:repeat(2,1fr)}
+  .anthem-fixed{bottom:112px}
+  .monitor-kpis{grid-template-columns:repeat(2,1fr)}
+  .monitor-grid{grid-template-columns:1fr}
+  .rooms-monitor{grid-template-columns:1fr}
+  .health-grid{grid-template-columns:repeat(2,1fr)}
+  .top-page{grid-template-columns:22px 1fr 64px}
+  .top-page .tp-track{grid-column:2/-1;order:4}
+  .owner-head,.owner-panel{padding-left:18px;padding-right:18px}
+  .owner-sample-banner{margin-left:18px;margin-right:18px}
+  .owner-tabs{padding-left:18px;padding-right:18px}
+  .room-row .rr-act{display:inline-flex;flex-wrap:wrap}
+  .monitor-table{display:block;overflow-x:auto;white-space:nowrap}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static}
+  .rail-left{position:static;display:flex;order:-1}
+  .topbar-in{flex-wrap:wrap}
+  .topnav{order:3;flex-basis:100%;margin-left:0;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+  .topnav a span{display:inline;font-size:.72rem}
+  .topnav a{padding:8px 10px;flex-shrink:0}
+  .join-free{margin-left:auto}
+  .stories{flex-wrap:wrap;overflow-x:visible}
+  .search{display:flex;order:2;flex-basis:100%;margin-top:10px}
+  .hero-in{padding:24px;min-height:0}
+  .countdown .cd-label{flex:1 1 100%;justify-content:flex-start}
+  .split,.register,.grid2{grid-template-columns:1fr}
+  .grid3,.rooms,.nights,.plans{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .crew{grid-template-columns:repeat(2,1fr)}
+  form.reg{grid-template-columns:1fr}
+  .post-img{height:250px}
+  section{padding:42px 0 4px}
+  .rail-left{display:flex!important}
+  .rail-right{display:block!important}
+  .search{display:flex!important}
+  .chat-online{display:block!important}
+  .topnav a span{display:inline!important}
+  .rail{position:static!important}
+  .top8-grid{grid-template-columns:repeat(2,1fr)}
+  .anthem-custom-grid{grid-template-columns:1fr}
+  .shout-form{flex-direction:column}
+  .braat-fab{padding:9px 13px 9px 9px;font-size:.88rem;bottom:12px;right:12px}
+  .braat-fab .avatar{width:32px;height:32px}
+  .braat-panel{right:12px;bottom:76px}
+  body:has(.anthem-fixed.show) .braat-panel{bottom:180px}
+  /* — mobile completions: every major region specified in this build — */
+  .wrap{padding:0 14px}
+  .wordmark{font-size:1.12rem;gap:8px}
+  .wordmark-logo{height:30px}
+  .wordmark-tag{height:22px;padding-left:8px}
+  .sig-tag{height:34px}
+  .foot-tag{height:15px}
+  .hero-in h1{font-size:clamp(1.9rem,8.6vw,2.6rem)}
+  .owner-tabs{flex-wrap:nowrap;overflow-x:auto}
+  .disc-rail{grid-auto-columns:minmax(198px,238px)}
+  .disc-search{flex-wrap:wrap;border-radius:20px}
+  .countdown div{flex:1 1 64px}
+  /* FAB clearance folded in from the Dec 8 build-flow fix, raised to 128px. */
+  html{scroll-padding-bottom:128px}
+  body{padding-bottom:128px}
+}
+/* NV2 data-nv hooks — mirror the active build (set pre-paint by the head script). */
+html[data-nv="desktop"] .shell{grid-template-columns:250px minmax(0,1fr) 320px}
+html[data-nv="mobile"] .shell{grid-template-columns:minmax(0,1fr)}
+html[data-nv="mobile"] body{padding-bottom:128px}
 </style>
 
 <script type="application/ld+json">
@@ -822,7 +920,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
    (bar margins/padding, Menu tab, item padding, label + count type) so Menu + all
    five businesses + every count fit the phone width exactly. Same content, same
    order, same behavior — nothing hidden, nothing removed. */
-@media (max-width:560px){
+@media (max-width:760px) /* NV2: switcher phone treatment folded into the mobile build (was 560px) */{
   .hs-topbar{gap:5px;padding:5px;margin:8px 8px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hs-menu-tab{gap:4px;font-size:11px;padding:5px 7px;border-radius:10px}
   .hs-menu-tab .hs-chev{font-size:8px}
@@ -3141,20 +3239,7 @@ document.querySelectorAll('.braat-chip').forEach(function(c){
 </script>
 
 
-<style>
-/* ===== BUILD-FLOW FIX 2026-12-08 — FAB SCROLL CLEARANCE =====
-   The Dec 8 weekly verification found the fixed Ask-a-host pill covering
-   page-end content (Owners Login tab, footer links) at phone width on
-   every page: the pill sits fixed at bottom:12-16px and the page had no
-   bottom clearance, so the last content could never scroll clear of it.
-   Reserve 104px of scroll clearance at phone widths. No content, layout
-   or behaviour change; the pill itself is untouched. Gate: build-flow
-   gate (c) — files/website-build-flow-2026-12-08.md. */
-@media (max-width:760px){
-  html{scroll-padding-bottom:104px}
-  body{padding-bottom:104px}
-}
-</style>
+<!-- NV2 (2026-12-11): the Dec 8 FAB scroll-clearance rule (104px @ <=760px) is folded into the NV2 MOBILE BUILD in the main stylesheet, raised to 128px. -->
 
 <!-- badge-motion: badges pinned to the page, synced with phone movement -->
 <style>@media (prefers-reduced-motion:no-preference){img.badge-motion{will-change:transform}}</style>
