@@ -1019,7 +1019,14 @@ if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEve
 .door-lockup .lk-s{display:block;color:#d8a94e;font-size:9.5px;letter-spacing:.42em;font-weight:700}
 @media (min-width:761px){
   body::before{background:linear-gradient(180deg, rgba(6,9,19,.58), rgba(6,9,19,.74));}
-  .wall-band{display:block;max-width:min(1240px,94vw);margin:14px auto 2px;max-height:84vh;background-color:#05030c;}
+  /* WIDTH PARITY (2026-12-11, Rashad: "The width of this graffiti is
+     different from the rest and it shouldn't be"): no height cap — the wall
+     band is sized by WIDTH like every other door (min(1240px,94vw), the
+     shared desktop band width) and the portrait art paints whole inside it
+     via its aspect-ratio + contain. The old max-height:84vh shrank the
+     painted wall to a 504px centered column while the other doors paint
+     1134-1240px wide. */
+  .wall-band{display:block;max-width:min(1240px,94vw);margin:14px auto 2px;background-color:#05030c;}
 }
 </style>
 </body>
