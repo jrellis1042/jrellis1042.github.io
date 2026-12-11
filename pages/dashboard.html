@@ -288,6 +288,43 @@ html[data-nv="mobile"] .nv-only-desktop{display:none!important}
     .gatecard .gmark{ width:88px; height:88px; }
   }
 </style>
+<style data-droptab>
+/* ===== MOBILE DROP TAB — dashboard business navigation (Rashad, Dec 11, 2026 ~02:00 EST) =====
+   At phone width the marquee business tab row becomes ONE drop tab: a single
+   full-width dropdown showing the current section; tapping it drops the section
+   list (Holdings Home + the five businesses — the same sections, same order,
+   shown to exactly the roles that get the tab row today: owners only). Desktop
+   keeps the tab row exactly as is. The drop tab is wired into the SAME
+   activateBiz mechanism (choosing an item clicks the real tab button / home
+   button), so switching behavior is identical — only the control changes.
+   Every rule is inert until the drop-tab script adds html.dt-on, so a script
+   failure leaves today's layout fully intact. */
+  .droptab{ display:none; }
+  @media (max-width:760px){
+    html.dt-on nav.biztabs{ display:none; }
+    html.dt-on .droptab{ display:block; position:relative; z-index:60; margin:12px 12px 0; }
+    .droptab-btn{ width:100%; min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+      background:linear-gradient(180deg,#182114,#0b0f0a); color:var(--gold2);
+      border:1px solid var(--gold); border-bottom:3px solid var(--gold); border-radius:10px;
+      padding:13px 16px; font-size:15px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      cursor:pointer; box-shadow:0 -4px 18px rgba(92,194,78,.15), 0 8px 22px rgba(0,0,0,.45); }
+    .droptab-btn .cnt{ color:var(--gator2); font-weight:700; }
+    .droptab-chev{ color:var(--gold); font-size:17px; line-height:1; transition:transform .18s ease; }
+    .droptab.open .droptab-chev{ transform:rotate(180deg); }
+    .droptab-list{ display:none; position:absolute; top:calc(100% + 6px); left:0; right:0;
+      background:linear-gradient(180deg,#10160d,#070907); border:1px solid var(--gold); border-radius:10px;
+      box-shadow:0 18px 40px rgba(0,0,0,.65), inset 0 0 0 1px rgba(92,194,78,.15); overflow:hidden; }
+    .droptab.open .droptab-list{ display:block; }
+    .droptab-list button{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;
+      min-height:50px; background:transparent; border:none; border-bottom:1px solid rgba(232,199,102,.18);
+      color:var(--muted); padding:13px 16px; font-size:14.5px; letter-spacing:.08em; text-transform:uppercase;
+      cursor:pointer; text-align:left; }
+    .droptab-list button:last-child{ border-bottom:none; }
+    .droptab-list button .cnt{ color:var(--gold); font-weight:700; }
+    .droptab-list button.active{ background:linear-gradient(90deg, rgba(92,194,78,.20), rgba(92,194,78,.05));
+      color:var(--gator2); font-weight:700; box-shadow:inset 3px 0 0 var(--gold); }
+  }
+</style>
 </head>
 <body>
 <div id="gate" class="gatewrap">
@@ -372,6 +409,14 @@ html[data-nv="mobile"] .nv-only-desktop{display:none!important}
   <button data-biz="juicedup">Juiced Up</button>
   <button data-biz="viralclub">Viral Club</button>
 </nav>
+
+<div class="droptab hidden" id="droptab">
+  <button type="button" class="droptab-btn" id="droptab-btn" aria-haspopup="true" aria-expanded="false">
+    <span class="droptab-label" id="droptab-label">&#8962; Dashboard Home</span>
+    <span class="droptab-chev" aria-hidden="true">&#9662;</span>
+  </button>
+  <div class="droptab-list" id="droptab-list" role="menu"></div>
+</div>
 
 <div class="layout">
   <aside class="rail" id="rail"></aside>
@@ -1696,6 +1741,60 @@ html[data-nv="mobile"] .nv-only-desktop{display:none!important}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+</script>
+<script data-droptab>
+/* ===== MOBILE DROP TAB wiring (Rashad, Dec 11, 2026 ~02:00 EST) =====
+   The drop tab is a second control for the SAME navigation: its items are built
+   from the real #biztabs buttons + the header home button, and choosing one
+   clicks that real button, so activateBiz does the switching exactly as it does
+   for the desktop tab row. A MutationObserver keeps the drop tab's visibility
+   (mirroring the tab row's role-driven hidden state — owners only) and its
+   current-section label in sync with the active tab. */
+(function(){
+  var biztabs = document.getElementById('biztabs');
+  var homebtn = document.getElementById('homebtn');
+  var wrap = document.getElementById('droptab');
+  var btn = document.getElementById('droptab-btn');
+  var label = document.getElementById('droptab-label');
+  var list = document.getElementById('droptab-list');
+  if (!biztabs || !homebtn || !wrap || !btn || !label || !list) return;
+  var HOME_LABEL = '\u2302 Dashboard Home';
+  var items = {};
+  function makeItem(biz, src){
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'menuitem');
+    b.addEventListener('click', function(){
+      close();
+      if (src) src.click(); else homebtn.click();
+    });
+    list.appendChild(b);
+    items[biz] = { item: b, src: src };
+  }
+  makeItem('home', null);
+  biztabs.querySelectorAll('button').forEach(function(tb){ makeItem(tb.getAttribute('data-biz'), tb); });
+  function paint(){
+    Object.keys(items).forEach(function(biz){
+      items[biz].item.innerHTML = (biz === 'home') ? HOME_LABEL : items[biz].src.innerHTML;
+    });
+    var active = biztabs.querySelector('button.active');
+    var cur = active ? active.getAttribute('data-biz') : 'home';
+    label.innerHTML = (cur === 'home') ? HOME_LABEL : items[cur].src.innerHTML;
+    Object.keys(items).forEach(function(biz){ items[biz].item.classList.toggle('active', biz === cur); });
+    wrap.classList.toggle('hidden', biztabs.classList.contains('hidden'));
+  }
+  function close(){ wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = wrap.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){ if (!wrap.contains(e.target)) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  new MutationObserver(paint).observe(biztabs, { attributes: true, attributeFilter: ['class'], subtree: true, characterData: true });
+  new MutationObserver(paint).observe(homebtn, { attributes: true, attributeFilter: ['class'] });
+  document.documentElement.classList.add('dt-on');
+  paint();
 })();
 </script>
 </body>
