@@ -1155,7 +1155,7 @@
      role-bound and returns ONLY that person's own record. Owner DOM is
      pruned before a portal lane renders, exactly as for Supabase lanes. */
   function portalCall(body){
-    return fetch('/portal-auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) })
+    return fetch('https://api.nocturnalstaffing.com/portal-auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) })
       .then(function(r){ return r.json().catch(function(){ return null; }); });
   }
   function setText(id, text){ var e = $(id); if (e) e.textContent = text; }
