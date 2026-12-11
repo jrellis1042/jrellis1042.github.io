@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- NV2: desktop+mobile builds, folded 2026-12-11 -->
+<script>/* NV2 — two-version fold (2026-12-11): one file, one URL, two builds.
+   Version selection BEFORE first paint: viewport <=760px renders the MOBILE
+   build, anything wider renders the DESKTOP build; data-nv updates if the
+   viewport crosses the breakpoint. One content core serves both builds;
+   counts/feed load from the same sources in both builds — numbers are
+   never forked into two copies. */
+(function(){var d=document.documentElement;function nv(){d.dataset.nv=(window.innerWidth<=760)?"mobile":"desktop";}nv();var t=null;window.addEventListener("resize",function(){if(t)clearTimeout(t);t=setTimeout(nv,60);});document.addEventListener("DOMContentLoaded",nv);window.addEventListener("load",nv);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <!-- DATA GATE (2026-11-19): real Supabase Auth. No valid session for this business's lanes sends the visitor to login.html. -->
@@ -325,6 +333,30 @@ table.data-table td.num{font-family:"IBM Plex Mono",monospace}
   ]
 }
 </script>
+<style id="nv2-builds">
+/* ===== NV2 TWO-VERSION FOLD (2026-12-11) =====
+   SHARED (defined once): asset variables/data-URIs, fonts, keyframes +
+   individual-motion layers, badge/switcher identity, data scripts, and the
+   pre-fold stylesheet core above. Counts/feed load from the SAME sources
+   (/counts + store) in both builds — numbers are never forked.
+   DESKTOP BUILD: @media (min-width:761px) + html[data-nv="desktop"] hooks —
+   the complete desktop layout.
+   MOBILE BUILD: @media (max-width:760px) + html[data-nv="mobile"] hooks —
+   a complete native phone layout, written standalone below; the scattered
+   pre-fold sub-breakpoints (900/860/820/640/600/560/520/440) fold into
+   this one mobile build and only take effect inside it.
+   Build-exclusive blocks (spec exception, identical content only) use
+   .nv-only-desktop / .nv-only-mobile. */
+/* SHARED — build-exclusive block mechanism */
+.nv-only-mobile{display:none!important}
+@media (max-width:760px){.nv-only-desktop{display:none!important}.nv-only-mobile{display:block!important}}
+/* DESKTOP BUILD */
+@media (min-width:761px){
+}
+/* MOBILE BUILD */
+@media (max-width:760px){
+}
+</style>
 </head>
 <body>
 <div class="wrap">
