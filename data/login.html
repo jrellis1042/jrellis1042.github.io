@@ -9,7 +9,7 @@
    viewport crosses the breakpoint. One content core serves both builds;
    counts/feed load from the same sources in both builds — numbers are
    never forked into two copies. */
-(function(){var d=document.documentElement;function nv(){d.dataset.nv=(window.innerWidth<=760)?"mobile":"desktop";}nv();var t=null;window.addEventListener("resize",function(){if(t)clearTimeout(t);t=setTimeout(nv,60);});})();</script>
+(function(){var d=document.documentElement;function nv(){d.dataset.nv=(window.innerWidth<=760)?"mobile":"desktop";}nv();var t=null;window.addEventListener("resize",function(){if(t)clearTimeout(t);t=setTimeout(nv,60);});document.addEventListener("DOMContentLoaded",nv);window.addEventListener("load",nv);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <title>Nocturnal Data — Log In</title>
