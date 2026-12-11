@@ -62,6 +62,76 @@
       "kind": "update",
       "headline": "Recruiter And Student Logins Live On The Dashboard",
       "source": "website"
+    },
+    {
+      "ts": "2026-12-11T01:08:10-05:00",
+      "business": "Holdings",
+      "kind": "update",
+      "headline": "Owners Portal Consolidated Under Nocturnal Holdings",
+      "source": "website"
+    },
+    {
+      "ts": "2026-12-11T02:22:21-05:00",
+      "business": "Holdings",
+      "kind": "update",
+      "headline": "Portal Logins Are Live",
+      "source": "website"
+    },
+    {
+      "ts": "2026-12-11T02:51:09-05:00",
+      "business": "Viral Club",
+      "kind": "update",
+      "headline": "Viral Club Two-Version Fold Is Live \u2014 Desktop And Mobile Builds Synced",
+      "source": "website"
+    },
+    {
+      "ts": "2026-12-11T03:35:41-05:00",
+      "business": "Holdings",
+      "kind": "update",
+      "headline": "Billboard Hero Of Record Live On The Owner Dashboard",
+      "source": "website"
+    },
+    {
+      "ts": "2026-12-11T04:17:04-05:00",
+      "business": "Holdings",
+      "kind": "update",
+      "headline": "Holdings Login Door Synced And Verified Live",
+      "source": "website"
+    },
+    {
+      "ts": "2026-12-11T04:22:11-05:00",
+      "business": "Holdings",
+      "kind": "update",
+      "headline": "Holdings billboard hero live on the main page",
+      "source": "website"
+    },
+    {
+      "ts": "2026-12-11T08:08:42-05:00",
+      "business": "Data",
+      "kind": "update",
+      "headline": "Data Store Reaches 3,566 Venue Records \u2014 Counts Synced Live Across All Pages",
+      "source": "website"
+    },
+    {
+      "ts": "2026-12-11T08:12:56-05:00",
+      "business": "Data",
+      "kind": "stat",
+      "headline": "Data Count 3,566 Synced To All Six Business Spaces",
+      "source": "space"
+    },
+    {
+      "ts": "2026-12-11T08:53:54-05:00",
+      "business": "Data",
+      "kind": "stat",
+      "headline": "Data Verified Contacts Rise To 314 \u2014 482 Verified Emails, Counts Synced Live",
+      "source": "counts"
+    },
+    {
+      "ts": "2026-12-11T09:17:32-05:00",
+      "business": "Academy",
+      "kind": "update",
+      "headline": "The Academy Joins As The Sixth Business",
+      "source": "website"
     }
   ]
 }
