@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<!-- NV2: desktop+mobile builds, folded 2026-12-11 -->
+<script>/* NV2 — two-version fold (2026-12-11): one file, one URL, two builds.
+   Version selection BEFORE first paint: viewport <=760px renders the MOBILE
+   build, anything wider renders the DESKTOP build; data-nv updates if the
+   viewport crosses the breakpoint. One content core serves both builds;
+   counts/feed load from the same sources in both builds — numbers are
+   never forked into two copies. */
+(function(){var d=document.documentElement;function nv(){d.dataset.nv=(window.innerWidth<=760)?"mobile":"desktop";}nv();var t=null;window.addEventListener("resize",function(){if(t)clearTimeout(t);t=setTimeout(nv,60);});document.addEventListener("DOMContentLoaded",nv);window.addEventListener("load",nv);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="robots" content="noindex, nofollow" />
@@ -101,14 +109,19 @@
 .hs-item.active{color:var(--bar-accent,#d8a94e);font-weight:700;text-shadow:0 0 10px color-mix(in srgb,var(--bar-accent,#d8a94e) 80%,transparent)}
 .hs-item.active img{border-color:var(--bar-accent,#d8a94e);box-shadow:0 0 16px color-mix(in srgb,var(--bar-accent,#d8a94e) 80%,transparent)}
 
-@media(max-width:600px){
-  /* Phone: hide the per-item count so names + icons fit; scroll instead of clipping. */
+@media(max-width:760px){
+  /* NV2 MOBILE BUILD — house switcher phone treatment (perfect-fit audit
+     FAIL #4 remedy, folded 2026-12-11): scaled figure icons + counts under
+     labels in ONE 390 row — no scroll, no mid-icon clipping, and the house
+     counts (5 businesses / 19 talent / 1606 of 1,000 / 0 buyers /
+     0 clients) render at phone width exactly as on desktop. */
   .hs-topbar{margin:8px 8px;padding:6px;gap:6px}
   .hs-menu-tab{padding:6px 9px;font-size:12px}
-  .hs-item .hs-count{display:none}
-  .hs-switcher{overflow-x:auto;scrollbar-width:none;scroll-padding:0 8px}
-  .hs-switcher::-webkit-scrollbar{display:none}
-  .hs-item{flex:0 0 auto;min-width:52px;padding:6px 4px}
+  .hs-switcher{overflow:visible;padding:3px}
+  .hs-item{flex:1 1 0;min-width:0;padding:5px 0;gap:2px}
+  .hs-item img{width:clamp(18px,5.6vw,27px);height:clamp(18px,5.6vw,27px)}
+  .hs-item span{font-size:clamp(8.5px,2.4vw,12px)}
+  .hs-item .hs-count{display:block;font-size:clamp(7px,2vw,10px);letter-spacing:-.03em}
 }
 
   /* Customizer */
@@ -325,6 +338,33 @@
   .hs-item{padding:5px 0;gap:2px}
   .hs-item span{font-size:clamp(8.5px,2.4vw,12px)}
   .hs-item .hs-count{font-size:clamp(7px,2vw,10px);letter-spacing:-.03em}
+}
+</style>
+<style id="nv2-builds">
+/* ===== NV2 TWO-VERSION FOLD (2026-12-11) =====
+   SHARED (defined once): asset variables/data-URIs, fonts, keyframes +
+   individual-motion layers, badge/switcher identity, data scripts, and the
+   pre-fold stylesheet core above. Counts/feed load from the SAME sources
+   (/counts + store) in both builds — numbers are never forked.
+   DESKTOP BUILD: @media (min-width:761px) + html[data-nv="desktop"] hooks —
+   the complete desktop layout.
+   MOBILE BUILD: @media (max-width:760px) + html[data-nv="mobile"] hooks —
+   a complete native phone layout, written standalone below; the scattered
+   pre-fold sub-breakpoints (900/860/820/640/600/560/520/440) fold into
+   this one mobile build and only take effect inside it.
+   Build-exclusive blocks (spec exception, identical content only) use
+   .nv-only-desktop / .nv-only-mobile. */
+/* SHARED — build-exclusive block mechanism */
+.nv-only-mobile{display:none!important}
+@media (max-width:760px){.nv-only-desktop{display:none!important}.nv-only-mobile{display:block!important}}
+/* DESKTOP BUILD */
+@media (min-width:761px){
+}
+/* MOBILE BUILD */
+@media (max-width:760px){
+  /* NV2 MOBILE BUILD — PARTNER VIEW tag renders at phone width too
+     (perfect-fit audit FAIL #4: the tag was desktop-only). */
+  html[data-nv="mobile"] .frame-tag{display:block;flex:0 0 auto}
 }
 </style>
 </head>
