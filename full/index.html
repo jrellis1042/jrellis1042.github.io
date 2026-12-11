@@ -1,6 +1,8 @@
 <!doctype html>
+<!-- NV2: desktop+mobile builds, folded 2026-12-11 -->
 <html lang="en">
 <head>
+<script data-nv2-selector>(function(){var d=document.documentElement;function s(){d.dataset.nv=(window.innerWidth<=760)?"mobile":"desktop";}s();var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(s,60);},{passive:true});})();</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
@@ -219,6 +221,87 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 30p
   .contact .mail{display:inline-block;margin-top:20px;font-size:20px;font-weight:800;color:var(--teal);text-decoration:none;border-bottom:2px solid rgba(44,232,166,.4);padding-bottom:4px}
   .contact .mail:hover{color:#fff;border-color:var(--teal)}
 </style>
+<style data-nv2-builds>
+/* ============ NV2 SHARED (defined once) ============ */
+html[data-nv="desktop"] .nv-only-mobile{display:none!important}
+html[data-nv="mobile"] .nv-only-desktop{display:none!important}
+/* ============ NV2 DESKTOP BUILD (min-width:761px) ============ */
+@media (min-width:761px){
+  html[data-nv="desktop"] body{margin:0}
+  html[data-nv="desktop"] img,html[data-nv="desktop"] video,html[data-nv="desktop"] iframe{max-width:100%}
+}
+/* ============ NV2 MOBILE BUILD (max-width:760px) — complete standalone phone layout ============ */
+@media (max-width:760px){
+  html[data-nv="mobile"],html[data-nv="mobile"] body{overflow-x:hidden;overflow-x:clip;max-width:100vw}
+  html[data-nv="mobile"] *,html[data-nv="mobile"] *::before,html[data-nv="mobile"] *::after{box-sizing:border-box}
+  html[data-nv="mobile"] img,html[data-nv="mobile"] video,html[data-nv="mobile"] iframe,html[data-nv="mobile"] canvas{max-width:100%}
+  html[data-nv="mobile"] pre,html[data-nv="mobile"] code{white-space:pre-wrap;word-break:break-word}
+  html[data-nv="mobile"] input,html[data-nv="mobile"] select,html[data-nv="mobile"] textarea,html[data-nv="mobile"] button{max-width:100%}
+
+}
+</style>
+<style id="bb-billboard">
+/* ===== BB: BILLBOARD + HOLDEN INFUSION (Rashad, Dec 11 2026) =====
+   Stadium ticker, billboard board/stats/cards, Holden hero stage, sign-off band.
+   Numbers are the house counts (5 businesses / 19 talent / 1,606 records / 381 venues). */
+/* --- stadium ticker ribbon --- */
+.bb-ticker{position:relative;overflow:hidden;background:#04060B;border-top:2px solid #d8a94e;border-bottom:2px solid #d8a94e;margin:12px 0 0;box-shadow:0 14px 44px rgba(0,0,0,.55)}
+.bb-ticker-track{display:flex;width:max-content;animation:bbScroll 32s linear infinite}
+.bb-ticker-group{display:flex;align-items:center;flex:none}
+.bb-tick{display:flex;align-items:baseline;gap:10px;padding:12px 8px 12px 30px;font-family:"Outfit",sans-serif;font-weight:800;letter-spacing:.14em;font-size:13px;color:#E8EDF6;white-space:nowrap;text-transform:uppercase}
+.bb-tick b{font-size:20px;color:#F3C969;font-weight:900;letter-spacing:.02em;text-shadow:0 0 18px rgba(216,169,78,.45)}
+.bb-dia{color:#d8a94e;font-size:10px;padding-left:22px}
+@keyframes bbScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.bb-ticker-track{animation:none}}
+/* --- Holden hero stage: the billboard he stands in --- */
+.hero-marks{border:2px solid rgba(216,169,78,.65);border-radius:20px;background:linear-gradient(180deg,#0E2A22 0%,#0A101E 80%);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 6px rgba(216,169,78,.07),0 0 70px rgba(216,169,78,.14)}
+/* --- stadium board --- */
+.board{border:2px solid rgba(216,169,78,.55);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 60px rgba(216,169,78,.10)}
+.board-bar{background:linear-gradient(180deg,#14231B,#0A101E);border-bottom:2px solid #d8a94e}
+.board-title{color:#F3C969;text-transform:uppercase;letter-spacing:.18em;font-weight:700}
+.board-tabs button.active{background:#d8a94e;color:#0A101E;border-color:#d8a94e}
+/* --- billboard stat panels --- */
+.stats{background:transparent;border-top:none;border-bottom:none;padding:28px 0 4px}
+.stats-in{gap:14px}
+.stat{background:linear-gradient(180deg,#0E2A22,#071410);border:1px solid rgba(216,169,78,.5);border-radius:16px;padding:26px 10px 20px;box-shadow:inset 0 1px 0 rgba(243,201,105,.25),0 18px 44px rgba(0,0,0,.45)}
+.stat:first-child{border-left:1px solid rgba(216,169,78,.5)}
+.stat b{color:#F3C969;text-shadow:0 0 26px rgba(216,169,78,.35)}
+.stat span{color:#C9D4E6}
+/* --- business cards: billboard frames --- */
+.card{border:1px solid rgba(216,169,78,.30)}
+.card:hover{border-color:rgba(216,169,78,.75);box-shadow:0 22px 54px rgba(0,0,0,.5),0 0 34px rgba(216,169,78,.10)}
+.eyebrow{color:#E9BE6A}
+/* --- sign-off billboard band --- */
+.bb-signoff{background:#04060B;border-top:2px solid #d8a94e;border-bottom:2px solid #d8a94e;padding:46px 16px 40px;text-align:center;overflow:hidden}
+.bb-signoff-word{font-family:"Outfit",sans-serif;font-weight:900;letter-spacing:.01em;line-height:.95;color:transparent;-webkit-text-stroke:2px rgba(216,169,78,.8);display:block}
+.bb-signoff-word .bb-solid{color:#F3C969;-webkit-text-stroke:0;text-shadow:0 0 34px rgba(216,169,78,.30)}
+.bb-signoff p{margin-top:16px;color:#9AA6BB;font-weight:800;letter-spacing:.34em;font-size:12px;text-transform:uppercase}
+@media (min-width:761px){
+  .hero h1{font-size:clamp(56px,7.6vw,104px)}
+  .hero-marks{max-width:1060px}
+  .hero-mark{min-height:380px}
+  .stat b{font-size:clamp(44px,4.9vw,72px)}
+  .sec-head h2{font-size:clamp(38px,4.8vw,60px)}
+  .card .preview{height:212px}
+  .card-body h3{font-size:22px}
+  .bb-signoff-word{font-size:clamp(64px,9.6vw,148px)}
+  .stat:nth-child(3) b{font-size:clamp(30px,3.1vw,44px);white-space:nowrap}
+}
+@media (max-width:760px){
+  .bb-tick{font-size:11px;padding:10px 4px 10px 20px;gap:7px}
+  .bb-tick b{font-size:16px}
+  .bb-dia{padding-left:14px}
+  .hero-mark{min-height:250px}
+  .stats{padding:20px 0 2px}
+  .stats-in{gap:10px}
+  .stat{padding:18px 6px 14px}
+  .stat b{font-size:clamp(30px,9.6vw,44px)}
+  .bb-signoff{padding:34px 12px 30px}
+  .bb-signoff-word{font-size:clamp(38px,12.4vw,62px);-webkit-text-stroke-width:1.4px}
+  .bb-signoff p{letter-spacing:.24em;font-size:10.5px}
+  .stat:nth-child(3) b{font-size:clamp(20px,6.8vw,27px);white-space:nowrap}
+}
+</style>
 </head>
 <body>
 
@@ -323,6 +406,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
 
 
 <main id="top">
+<div class="bb-ticker" role="marquee" aria-label="Nocturnal Holdings house board"><div class="bb-ticker-track"><div class="bb-ticker-group"><span class="bb-tick"><b>Nocturnal Holdings</b> One House — Five Businesses</span><i class="bb-dia">◆</i><span class="bb-tick"><b>19</b> Talent On The Rotation</span><i class="bb-dia">◆</i><span class="bb-tick"><b>1,606</b> Venue Records</span><i class="bb-dia">◆</i><span class="bb-tick"><b>381</b> Venues Tracked</span><i class="bb-dia">◆</i><span class="bb-tick"><b>5</b> Businesses Under One Roof</span><i class="bb-dia">◆</i></div><div class="bb-ticker-group" aria-hidden="true"><span class="bb-tick"><b>Nocturnal Holdings</b> One House — Five Businesses</span><i class="bb-dia">◆</i><span class="bb-tick"><b>19</b> Talent On The Rotation</span><i class="bb-dia">◆</i><span class="bb-tick"><b>1,606</b> Venue Records</span><i class="bb-dia">◆</i><span class="bb-tick"><b>381</b> Venues Tracked</span><i class="bb-dia">◆</i><span class="bb-tick"><b>5</b> Businesses Under One Roof</span><i class="bb-dia">◆</i></div></div></div>
   <!-- HERO -->
   <div class="hero">
     <div class="wrap">
@@ -388,10 +472,10 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
   <!-- STATS -->
   <div class="stats">
     <div class="wrap stats-in">
-      <div class="stat"><b>4</b><span>Businesses</span></div>
+      <div class="stat"><b>5</b><span>Businesses</span></div>
       <div class="stat"><b>19</b><span>Talent Registered</span></div>
-      <div class="stat"><b>1606 / 1,000</b><span>Records to Launch Gate</span></div>
-      <div class="stat"><b>363</b><span>Venues Tracked</span></div>
+      <div class="stat"><b>1606 / 1,000</b><span>Records to Gate</span></div>
+      <div class="stat"><b>381</b><span>Venues Tracked</span></div>
     </div>
   </div>
 
@@ -612,6 +696,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
 </section>
 </main>
 
+<div class="bb-signoff" aria-hidden="true"><span class="bb-signoff-word">NOCTURNAL <span class="bb-solid">HOLDINGS</span></span><p>One House — Five Businesses</p></div>
 <footer>
   <div class="wrap">
     <div class="fh">Part of Nocturnal Holdings</div>
