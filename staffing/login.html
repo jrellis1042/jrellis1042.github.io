@@ -84,6 +84,10 @@ input.in:focus, select.in:focus{border-color:var(--pink); box-shadow:0 0 0 3px r
 .check input{width:18px; height:18px; margin-top:2px; accent-color:var(--pink); flex:none;}
 .check b{color:#fff;}
 .hidden{display:none !important;}
+/* ---- Academy Graduates board (shell, staged Dec 12, 2026) ---- */
+.grad-board{max-width:1060px; margin:0 auto 24px; position:relative; z-index:1;}
+.grad-board .fine{text-align:left;}
+.grad-list{min-height:8px;}
 /* ---- footer ---- */
 footer{max-width:1060px; margin:0 auto; padding:0 24px 28px; text-align:center; color:var(--muted); font-size:.84rem;}
 footer .links{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:center; margin-bottom:10px;}
@@ -486,6 +490,12 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
       <a class="backlink" href="#" id="showLoginFromNewPass">Back to log in</a>
     </form>
   </div>
+</div>
+
+<div class="card grad-board" id="gradBoard">
+  <h2>Academy Graduates</h2>
+  <p class="fine">Responsible Service graduates are posted here the Thursday after they certify &mdash; first name + last initial; a full name only with the graduate's own opt-in.</p>
+  <div class="grad-list" id="gradList"><!-- SHELL (staged Dec 12, 2026, academy-waitlist-class-pack \u00a74A): the first cohort's graduates land here in the fire pass, read from the Academy Desk count. Empty until the first cohort completes. --></div>
 </div>
 
 <footer>
