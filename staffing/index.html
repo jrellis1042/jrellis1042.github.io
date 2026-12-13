@@ -1220,5 +1220,37 @@ if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEve
 } else if ("DeviceOrientationEvent" in window) { enableOrient(); }
 })();</script>
 
+
+<!-- WSC-AD-2026-12-13 :: Wall St. Cypher advertising unit (ONE FLOW S34) -->
+<style>
+.wsc-ad{display:flex;align-items:center;gap:18px;flex-wrap:wrap;width:100%;box-sizing:border-box;
+margin:0;padding:20px 26px;background:linear-gradient(100deg,#071a10 0%,#0c2e1b 55%,#071a10 100%);
+border-top:2px solid #d4af37;border-bottom:2px solid #d4af37;color:#f2e9d0;text-decoration:none;
+font-family:inherit;position:relative;z-index:5}
+.wsc-ad:hover{background:linear-gradient(100deg,#0a2416 0%,#114026 55%,#0a2416 100%)}
+.wsc-ad-bars{display:flex;align-items:flex-end;gap:3px;height:38px;flex:none}
+.wsc-ad-bars i{display:block;width:7px;background:linear-gradient(180deg,#37d67a,#1d7a44);
+border-radius:2px 2px 0 0;animation:wscBar 1.6s ease-in-out infinite}
+.wsc-ad-bars i:nth-child(1){height:40%;animation-delay:0s}
+.wsc-ad-bars i:nth-child(2){height:70%;animation-delay:.18s;background:linear-gradient(180deg,#ffd94d,#d4af37)}
+.wsc-ad-bars i:nth-child(3){height:100%;animation-delay:.36s}
+.wsc-ad-bars i:nth-child(4){height:58%;animation-delay:.54s;background:linear-gradient(180deg,#ffd94d,#d4af37)}
+.wsc-ad-bars i:nth-child(5){height:82%;animation-delay:.72s}
+@keyframes wscBar{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+.wsc-ad-text{flex:1 1 320px;min-width:0}
+.wsc-ad-name{display:block;font-size:22px;font-weight:800;letter-spacing:.14em;color:#ffd94d;line-height:1.15}
+.wsc-ad-line{display:block;font-size:14.5px;line-height:1.45;color:#e8e2cc;margin-top:4px}
+.wsc-ad-cta{flex:none;font-size:14px;font-weight:800;letter-spacing:.08em;color:#071a10;
+background:linear-gradient(180deg,#ffd94d,#d4af37);padding:11px 18px;border-radius:999px;
+animation:wscCta 2.4s ease-in-out infinite;white-space:nowrap}
+@keyframes wscCta{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media (prefers-reduced-motion: reduce){.wsc-ad-bars i,.wsc-ad-cta{animation:none}}
+</style>
+<a class="wsc-ad" href="https://wallstcypher.com" target="_blank" rel="noopener" aria-label="Wall St. Cypher, the stock-trading game that teaches kids and adults how the market works. Play at wallstcypher.com">
+<span class="wsc-ad-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+<span class="wsc-ad-text"><span class="wsc-ad-name">WALL ST. CYPHER</span><span class="wsc-ad-line">The stock-trading game that teaches kids and adults how the market works — 200 levels, real stocks, practice money only.</span></span>
+<span class="wsc-ad-cta">PLAY THE CYPHER &#8594;</span>
+</a>
+<!-- /WSC-AD-2026-12-13 -->
 </body>
 </html>
