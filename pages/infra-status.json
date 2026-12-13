@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 09:55 EST",
+  "generated_at": "2026-12-13 10:49 EST",
   "note": "Owner view only. Each system shows its last-witness state with its timestamp \u2014 never a fabricated green.",
   "systems": [
     {
@@ -7,43 +7,43 @@
       "label": "Website \u2014 nocturnalstaffing.com",
       "status": "up",
       "detail": "front door witness (two-witness uptime check)",
-      "observed_at": "2026-12-13 09:50 EST"
+      "observed_at": "2026-12-13 10:49 EST"
     },
     {
       "key": "api",
       "label": "API route + tunnel \u2014 api.nocturnalstaffing.com",
       "status": "up",
       "detail": "/counts 200 + /portal-auth generic 401 (two-witness)",
-      "observed_at": "2026-12-13 09:50 EST"
+      "observed_at": "2026-12-13 10:49 EST"
     },
     {
       "key": "media",
       "label": "Media-stream server \u2014 Switchboard voice",
       "status": "up",
       "detail": "systemd active \u00b7 local WS handshake 101",
-      "observed_at": "2026-12-13 09:55 EST"
+      "observed_at": "2026-12-13 10:49 EST"
     },
     {
       "key": "supabase",
       "label": "Supabase \u2014 data layer",
       "status": "up",
       "detail": "project REST root answered",
-      "observed_at": "2026-12-13 09:55 EST"
+      "observed_at": "2026-12-13 10:49 EST"
     },
     {
       "key": "telnyx",
       "label": "Telnyx \u2014 voice lane balance",
       "status": "up",
       "detail": "balance $7.94 \u00b7 alarm at or below $3.00",
-      "observed_at": "2026-12-13T09:54:32-05:00 EST",
+      "observed_at": "2026-12-13T10:48:15-05:00 EST",
       "balance": 7.94
     },
     {
       "key": "backup",
       "label": "Supabase backup \u2014 nightly export",
-      "status": "unknown",
-      "detail": "no completed export on record yet",
-      "observed_at": "not recorded"
+      "status": "up",
+      "detail": "last export 2026-12-13 10:03 EST \u00b7 /home/hatch/workspace/goals/nocturnal-staffing-agency-launch-to-5-10k-a-month/hidden_files/supabase-backups/2026-12-13/supabase-rest-20261213-100344.tar.gz",
+      "observed_at": "2026-12-13 10:03 EST"
     }
   ]
 }
