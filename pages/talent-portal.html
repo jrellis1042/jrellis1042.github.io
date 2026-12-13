@@ -47,7 +47,42 @@ html[data-nv="mobile"] .nv-only-desktop{display:none!important}
   html[data-nv="mobile"] body{padding-bottom:128px}
 }
 </style>
-</head>
+<style>
+/* ===== HOLDINGS PATTERN ROLLOUT — A.D. BODY DASHBOARD (Dec 13, 2026) ===== */
+.ticker-track{animation-duration:64s!important;will-change:transform}
+#dash{width:min(1380px,calc(100vw - 2rem));margin-left:50%;transform:translateX(-50%)}
+.pattern-shell{display:grid;grid-template-columns:172px minmax(0,1fr);gap:16px;align-items:start}
+.pattern-rail{position:sticky;top:12px;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px}
+.pattern-rail .rail-title{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800;padding:2px 4px 6px}
+.pattern-rail button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:10px;padding:10px 11px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pattern-rail button:hover{border-color:var(--line)}
+.pattern-rail button.active{background:linear-gradient(135deg,#3a2b12,#241a08);border-color:var(--gold);color:#ffe9a8}
+.pattern-rail .rail-out{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
+.pattern-rail .rail-out button{text-align:center;background:#2a1215;border:1px solid #7a2b33;color:#ffb3ba}
+.pattern-main{min-width:0}
+.pattern-panel{display:none}
+.pattern-panel.active{display:block}
+.pattern-panel>h2:first-child{margin-top:4px}
+.ad-stage{position:relative;display:grid;grid-template-columns:minmax(170px,36%) minmax(0,1fr);min-height:440px;overflow:hidden;border:1px solid #8a6a1f;border-radius:18px;background:radial-gradient(120% 150% at 18% 0%,#3d1530 0%,#180d18 46%,#0b0b10 100%);box-shadow:0 24px 60px rgba(0,0,0,.45);margin:0 0 16px}
+.ad-stage:before,.ad-stage:after{content:"";position:absolute;z-index:4;width:54px;height:54px;border:3px solid rgba(255,209,102,.85);pointer-events:none}
+.ad-stage:before{left:calc(36% - 27px);top:14px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+.ad-stage:after{left:calc(36% - 27px);bottom:14px;border-right:0;border-top:0;border-radius:0 0 0 18px}
+.ad-art{position:relative;min-height:440px;overflow:hidden;background:#160a14}
+.ad-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;animation:ad-breathe 5.8s ease-in-out infinite;transform-origin:50% 72%}
+.ad-lid{position:absolute;top:19.5%;width:15.5%;height:9%;background:#0a0a0c;border-radius:0 0 999px 999px;transform:scaleY(.06);transform-origin:top center;z-index:3;opacity:.96}
+.ad-lid.l{left:27.5%}.ad-lid.r{left:46%}
+.ad-stage.blinking .ad-lid{transform:scaleY(1)}
+.ad-feathers{position:absolute;left:2%;bottom:4%;width:34%;height:30%;z-index:2;transform-origin:85% 90%;animation:ad-drift 7.5s ease-in-out infinite;opacity:.92}
+.ad-hold{position:relative;z-index:5;padding:22px 22px 18px;color:#fff;min-width:0}
+.ad-kicker{font-size:11px;letter-spacing:2.4px;color:#ffd166;font-weight:900}
+.ad-hold h3{margin:6px 0 4px;font-size:clamp(21px,3vw,34px);line-height:1.05;color:#fff}
+.ad-hold p{color:#d8d3e6;margin:4px 0 10px}
+.ad-visual svg{width:100%;height:auto;display:block}
+.ad-live-note{font-size:12px;color:#bdb4d0;border-top:1px solid rgba(255,255,255,.16);padding-top:8px}
+@keyframes ad-breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.028) translateY(-4px)}}
+@keyframes ad-drift{0%,100%{transform:rotate(-2.4deg) translateY(0)}50%{transform:rotate(2.8deg) translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.ticker-track,.ad-art img,.ad-feathers{animation:none!important}}
+</style></head>
 <body>
 <header class="mini-nav"><a class="lockup" href="https://nocturnalstaffing.com">NOCTURNAL <span>STAFFING</span> AGENCY</a><a class="home" href="https://nocturnalstaffing.com">&larr; Home</a></header>
 
@@ -62,7 +97,7 @@ html[data-nv="mobile"] .nv-only-desktop{display:none!important}
 <p class="muted">This switch does not send your availability to Nocturnal yet. The live availability system is coming &mdash; for now, matches and claims run through sign-in below, and your register link stays the same. When the availability system goes live, this switch puts you in the match pool.</p>
 </section>
 <h1>Talent Portal</h1>
-<div class="ticker" id="ticker" role="status">Registration counts loading…</div>
+<div class="ticker" id="ticker"><div class="ticker-track"><span>THE ROTATION IS GROWING&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;BARTENDERS • VIP HOSTS • BOTTLE SERVICE • BARBACKS • DOOR STAFF • VENUE SUPPORT&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;VERIFIED BEFORE, DURING AND AFTER EVERY PLACEMENT&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;PLACEMENTS LAUNCH FIRST ON FLORIDA'S I-4 CORRIDOR&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;</span><span>THE ROTATION IS GROWING&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;BARTENDERS • VIP HOSTS • BOTTLE SERVICE • BARBACKS • DOOR STAFF • VENUE SUPPORT&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;VERIFIED BEFORE, DURING AND AFTER EVERY PLACEMENT&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;PLACEMENTS LAUNCH FIRST ON FLORIDA'S I-4 CORRIDOR&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;</span></div></div>
 <p class="muted">Sign in with the email you registered with. You can sign in only once your registration has been approved.</p>
 <section id="login" class="card">
 <h2>Sign in</h2>
@@ -121,7 +156,7 @@ async function ticker(){
   try{const c=await fetchCounts();
     var seg='<b>'+c.combined+'</b> REGISTERED \u2014 '+(c.claimingOpen?'CLAIMING IS OPEN':'CLAIMING OPENS WHEN YOUR FIRST PAYMENT IS ACTIVE')+'&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;THE ROTATION IS GROWING&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;FOUNDING MEMBERSHIP FOR NEW VENUES&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;IN: NEW YORK CITY, ORLANDO, JACKSONVILLE, COLUMBUS&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;CLOSE TO: TAMPA, LOS ANGELES, BOSTON, WASHINGTON DC&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;STATES: FLORIDA • NEW YORK • OHIO • CALIFORNIA • MASSACHUSETTS • VIRGINIA&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;BARTENDERS • VIP HOSTS • BOTTLE SERVICE • BARBACKS • DOOR STAFF • VENUE SUPPORT&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;VERIFIED BEFORE, DURING AND AFTER EVERY PLACEMENT&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;HIRE DIRECT \u2014 NO MIDDLEMAN&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;YOU DIDN\u2019T KNOW YOU NEEDED US UNTIL FRIDAY AT 8:40 PM&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;REGISTRATION OPEN \u2014 NATIONWIDE&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;PLACEMENTS LAUNCH FIRST ON FLORIDA\u2019S I-4 CORRIDOR&nbsp;&nbsp;<i class="tsep">◆</i>&nbsp;&nbsp;';
     document.getElementById('ticker').innerHTML='<div class="ticker-track"><span>'+seg+'</span><span>'+seg+'</span></div>';
-  }catch{document.getElementById('ticker').textContent='Registration counts unavailable right now.';}
+  }catch{document.getElementById('ticker').classList.add('ticker-live');}
 }
 ticker(); setInterval(ticker,60000);
 async function call(body){
@@ -231,5 +266,44 @@ me(true);
 </script>
 
 <footer style="text-align:center;padding:18px 12px;font-size:.9rem;opacity:.85">Talk To A Human: <a href="tel:+18632854509">(863) 285-4509</a> · <a href="tel:+18632880341">(863) 288-0341</a></footer>
+
+<script>
+/* ===== HOLDINGS PATTERN ROLLOUT (Dec 13, 2026): side tabs + A.D. body dashboard + life system ===== */
+(function(){
+ var dash=document.getElementById('dash'); if(!dash||dash.dataset.patternized) return; dash.dataset.patternized='1';
+ var shell=document.createElement('div'); shell.className='pattern-shell';
+ var rail=document.createElement('nav'); rail.className='pattern-rail'; rail.setAttribute('aria-label','Dashboard sections');
+ rail.innerHTML='<div class="rail-title">SECTIONS</div>';
+ var main=document.createElement('div'); main.className='pattern-main';
+ main.innerHTML='<div class="ad-stage" id="adStage"><div class="ad-art"><span class="ad-lid l"></span><span class="ad-lid r"></span><svg class="ad-feathers" viewBox="0 0 120 110" aria-hidden="true"><path d="M8 104 C2 58 22 22 62 6 C58 48 40 82 8 104Z" fill="#ff8fab" opacity=".55"/><path d="M34 106 C34 62 52 30 92 14 C84 56 64 90 34 106Z" fill="#ffb3c6" opacity=".5"/><path d="M62 108 C68 68 88 40 116 28 C104 66 88 94 62 108Z" fill="#ff7096" opacity=".45"/></svg></div><div class="ad-hold"><div class="ad-kicker">A.D.\'S LIVE BOARD — TALENT</div><h3>Your Rotation life, in A.D.\'s hands.</h3><p>Your status, shifts, placements and credentials — held in one live board, updated from the record below.</p><div class="ad-visual">\n<svg viewBox="0 0 640 252" role="img" aria-label="Live Rotation standing drawn from this portal\'s own record">\n <g font-size="14" font-weight="800">\n <text x="20" y="34" fill="#bdb4d0">STAGE</text><text x="170" y="34" fill="#fff" id="pvStage">—</text>\n <text x="20" y="72" fill="#bdb4d0">VERIFICATION</text><text x="170" y="72" fill="#fff" id="pvVerif">—</text>\n <text x="20" y="110" fill="#bdb4d0">AGREEMENT</text><text x="170" y="110" fill="#fff" id="pvAgree">—</text>\n <text x="20" y="148" fill="#bdb4d0">ROLE / ZONE</text><text x="170" y="148" fill="#fff"><tspan id="pvRole">—</tspan> · <tspan id="pvZone">—</tspan></text></g>\n <path d="M20 172 H620" stroke="#5b5470" stroke-width="2"/>\n <g text-anchor="middle"><circle cx="110" cy="214" r="27" fill="#14101d" stroke="#ff8fab" stroke-width="2"/><circle cx="320" cy="214" r="27" fill="#14101d" stroke="#ffd166" stroke-width="2"/><circle cx="530" cy="214" r="27" fill="#14101d" stroke="#7CFC9A" stroke-width="2"/>\n <text x="110" y="221" fill="#fff" font-size="20" font-weight="900" id="pvShiftCount">0</text><text x="320" y="221" fill="#fff" font-size="20" font-weight="900" id="pvPlaceCount">0</text><text x="530" y="221" fill="#fff" font-size="20" font-weight="900" id="pvCredCount">0</text>\n <text x="110" y="250" fill="#bdb4d0" font-size="12">SHIFTS IN PREVIEW</text><text x="320" y="250" fill="#bdb4d0" font-size="12">MY PLACEMENTS</text><text x="530" y="250" fill="#bdb4d0" font-size="12">CREDENTIALS</text></g>\n</svg></div><div class="ad-live-note">Drawn live from this portal\'s own signed-in record — the same record shown in the panels A.D. is holding. No borrowed numbers.</div></div></div>';
+ var panelsWrap=document.createElement('div'); main.appendChild(panelsWrap);
+ shell.appendChild(rail); shell.appendChild(main);
+ var nodes=Array.prototype.slice.call(dash.childNodes);
+ dash.appendChild(shell);
+ var panels=[], current=null;
+ function newPanel(label){var p=document.createElement('section'); p.className='pattern-panel'; panelsWrap.appendChild(p); panels.push({panel:p,label:label}); return p;}
+ nodes.forEach(function(n){ if(n.nodeType===1&&n.tagName==='H2'){current=newPanel(n.textContent.trim()); current.appendChild(n);}
+  else if(n.nodeType===3&&!n.textContent.trim()){/* drop layout whitespace only */}
+  else { if(!current) current=newPanel('Home'); current.appendChild(n); } });
+ var out=dash.querySelector('#out');
+ panels.forEach(function(rec,i){var b=document.createElement('button'); b.type='button'; b.textContent=rec.label; if(i===0){b.classList.add('active'); rec.panel.classList.add('active');}
+  b.addEventListener('click',function(){rail.querySelectorAll('button[data-p]').forEach(function(x){x.classList.remove('active')}); panels.forEach(function(r){r.panel.classList.remove('active')}); b.classList.add('active'); rec.panel.classList.add('active');}); b.dataset.p=i; rail.appendChild(b);});
+ if(out){var wrap=document.createElement('div'); wrap.className='rail-out'; var ob=document.createElement('button'); ob.type='button'; ob.textContent='Sign out'; ob.addEventListener('click',function(){out.click();}); wrap.appendChild(ob); rail.appendChild(wrap); out.style.display='none';}
+ var stageEl=document.getElementById('adStage');
+ var ei=document.querySelector("#eddieBtn img"); var pi=document.getElementById("patternAdImg"); if(ei&&pi) pi.src=ei.src; var ph=document.querySelector(".ad-art"); if(ph&&ei){var im=document.createElement("img"); im.id="patternAdImg"; im.alt="A.D. — The Flamingo (aka The Mac), Nocturnal Staffing mascot"; im.src=ei.src; ph.insertBefore(im, ph.firstChild);}
+ (function blink(){ if(!stageEl) return; stageEl.classList.add('blinking'); setTimeout(function(){stageEl.classList.remove('blinking');},150); setTimeout(blink, 2400+Math.random()*3800); })();
+ function txt(id){var e=document.getElementById(id); return e?e.textContent.trim():'';}
+ function setT(id,v){var e=document.getElementById(id); if(!e) return; var t=(v===undefined||v===null||v==='')?'—':String(v); if(e.textContent!==t) e.textContent=t;}
+ function countList(id){var e=document.getElementById(id); if(!e) return 0; var lis=e.querySelectorAll('li'); var n=0; lis.forEach(function(li){if(!li.classList.contains('mut')) n++;}); return n;}
+ function countKids(id){var e=document.getElementById(id); if(!e) return 0; if(e.querySelector('.mut')) return 0; return e.childElementCount;}
+ 
+function upd(){setT('pvStage',txt('stage'));setT('pvVerif',txt('verif'));setT('pvAgree',txt('agree'));setT('pvRole',txt('role'));setT('pvZone',txt('zone'));
+ setT('pvShiftCount',countList('shifts'));setT('pvPlaceCount',countList('placements'));setT('pvCredCount',countKids('creds'));}
+
+ upd();
+ new MutationObserver(function(){upd();}).observe(dash,{childList:true,subtree:true,characterData:true});
+ dash.addEventListener('input',upd); dash.addEventListener('change',upd);
+})();
+</script>
 </body>
 </html>
