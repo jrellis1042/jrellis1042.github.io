@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 13:18 EST",
+  "generated_at": "2026-12-13 15:04 EST",
   "note": "Owner view only. Each system shows its last-witness state with its timestamp \u2014 never a fabricated green.",
   "systems": [
     {
@@ -7,36 +7,36 @@
       "label": "Website \u2014 nocturnalstaffing.com",
       "status": "up",
       "detail": "front door witness (two-witness uptime check)",
-      "observed_at": "2026-12-13 12:50 EST"
+      "observed_at": "2026-12-13 14:20 EST"
     },
     {
       "key": "api",
       "label": "API route + tunnel \u2014 api.nocturnalstaffing.com",
       "status": "up",
       "detail": "/counts 200 + /portal-auth generic 401 (two-witness)",
-      "observed_at": "2026-12-13 12:50 EST"
+      "observed_at": "2026-12-13 14:20 EST"
     },
     {
       "key": "media",
       "label": "Media-stream server \u2014 Switchboard voice",
-      "status": "up",
-      "detail": "systemd active \u00b7 local WS handshake 101",
-      "observed_at": "2026-12-13 13:18 EST"
+      "status": "down",
+      "detail": "systemd unit not active on this host",
+      "observed_at": "2026-12-13 15:04 EST"
     },
     {
       "key": "supabase",
       "label": "Supabase \u2014 data layer",
       "status": "up",
       "detail": "project REST root answered",
-      "observed_at": "2026-12-13 13:18 EST"
+      "observed_at": "2026-12-13 15:04 EST"
     },
     {
       "key": "telnyx",
       "label": "Telnyx \u2014 voice lane balance",
       "status": "up",
-      "detail": "balance $7.83 \u00b7 alarm at or below $3.00",
-      "observed_at": "2026-12-13T13:18:03-05:00 EST",
-      "balance": 7.83
+      "detail": "balance $7.82 \u00b7 alarm at or below $3.00",
+      "observed_at": "2026-12-13T15:04:02-05:00 EST",
+      "balance": 7.82
     },
     {
       "key": "backup",
