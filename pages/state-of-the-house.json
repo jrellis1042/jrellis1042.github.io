@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 23:00 ET",
+  "generated_at": "2026-12-13 23:01 ET",
   "sources": {
     "bus_factor": "bus-factor.md (succession of record)",
     "registrations": "CRM /counts endpoint",
@@ -8,10 +8,13 @@
     "telnyx_balance": "telnyx-balance-state.json",
     "open_leaks": "issue-register.md census"
   },
-  "errors": {
-    "counts": "URLError: <urlopen error [Errno 111] Connection refused>"
+  "errors": {},
+  "registrations": {
+    "talent": 19,
+    "venues": 0,
+    "payment_active": 0,
+    "claiming_open": false
   },
-  "registrations": null,
   "data": {
     "total": 5830,
     "verified_owner": 269,
