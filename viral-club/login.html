@@ -1281,6 +1281,33 @@ animation:wscCta 2.4s ease-in-out infinite;white-space:nowrap}
 <span class="wsc-ad-cta">PLAY THE CYPHER &#8594;</span>
 </a>
 <!-- /WSC-AD-2026-12-13 -->
+<script>
+/* WSC-CLICK-2026-12-14 :: Wall St. Cypher ad click telemetry. Reuses the house
+   Supabase pageviews log (same anon insert as the pageview beacon): one row per
+   ad click, path='wsc-click:<page path>', referrer='wsc-ad'. No cookies, no
+   personal data. Fire-and-forget with keepalive; never blocks, delays or
+   changes the click, the unit's look, layout or destination. */
+(function(){
+  try{
+    var ad=document.querySelector('a.wsc-ad');
+    if(!ad) return;
+    ad.addEventListener('click', function(){
+      try{
+        fetch('https://mkyrzikeqpqncgemlsds.supabase.co/rest/v1/pageviews', {
+          method: 'POST', keepalive: true,
+          headers: {
+            'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1reXJ6aWtlcXBxbmNnZW1sc2RzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNjU0MjcsImV4cCI6MjEwNzk0MTQyN30.N1v7Ndd8hjDDkYCzu5kvQU3St3_mkzNpxwlZVy_SD4g',
+            'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1reXJ6aWtlcXBxbmNnZW1sc2RzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNjU0MjcsImV4cCI6MjEwNzk0MTQyN30.N1v7Ndd8hjDDkYCzu5kvQU3St3_mkzNpxwlZVy_SD4g',
+            'Content-Type': 'application/json', 'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({ path: 'wsc-click:' + window.location.pathname, referrer: 'wsc-ad' })
+        }).catch(function(){});
+      }catch(e){}
+    });
+  }catch(e){}
+})();
+</script>
+
 <style>@media (max-width:560px){.hs-item span{font-size:8.4px!important}.hs-item span.hs-count{font-size:7.4px!important}}</style><script>
 
 /* ===== HOLDINGS PATTERN ROLLOUT (Dec 13, 2026): side tabs + Braat body dashboard + life system ===== */
