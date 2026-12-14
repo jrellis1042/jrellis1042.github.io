@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-13 23:00 ET",
+  "sources": {
+    "bus_factor": "bus-factor.md (succession of record)",
+    "registrations": "CRM /counts endpoint",
+    "data": "venue store via data_store.py stats",
+    "sweep_level": "continuous-sweep ledger state",
+    "telnyx_balance": "telnyx-balance-state.json",
+    "open_leaks": "issue-register.md census"
+  },
+  "errors": {
+    "counts": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  "registrations": null,
+  "data": {
+    "total": 5830,
+    "verified_owner": 269,
+    "verified_contact": 647,
+    "candidate": 4914,
+    "verified_emails": 840,
+    "verified_tier": 916
+  },
+  "sweep_level": 30000,
+  "telnyx_balance": 7.75,
+  "open_leaks": 6,
+  "bus_factor": {
+    "critical_factor_1": 6,
+    "critical_functions_total": 6,
+    "desks_with_second": 6,
+    "desks_total": 41,
+    "factor_1_functions": [
+      "CRM/sync",
+      "Counts publisher / store truth",
+      "Site health",
+      "Switchboard lead",
+      "Closing seat (negotiation leg)",
+      "The Library"
+    ]
+  }
+}

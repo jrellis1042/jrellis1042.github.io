@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State of the House — Nocturnal Holdings Owners Portal</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; background:#0b0b10; color:#f2ead8; margin:0; padding:24px; }
+  h1 { font-size:28px; letter-spacing:.04em; margin:0 0 4px; }
+  .sub { color:#b8a888; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .card { border:1px solid #8a6d2f; border-radius:10px; padding:16px; background:#14141c; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:#d4af37; margin:0 0 8px; }
+  .big { font-size:30px; font-weight:bold; }
+  .line { margin:4px 0; color:#e8dfc8; }
+  .unread { color:#e06c5c; font-weight:bold; }
+  footer { margin-top:22px; color:#8d8271; font-size:13px; }
+</style>
+</head>
+<body>
+<h1>STATE OF THE HOUSE</h1>
+<div class="sub">Nocturnal Holdings — owners portal · every domain's headline numbers, read live from each system of record · <span id="gen">loading…</span></div>
+<div class="grid">
+  <div class="card"><h2>Registrations</h2><div class="big" id="reg">—</div><div class="line" id="regsub"></div></div>
+  <div class="card"><h2>Data — Verified Count</h2><div class="big" id="verified">—</div><div class="line" id="datasub"></div></div>
+  <div class="card"><h2>Money Path</h2><div class="big" id="money">—</div><div class="line" id="moneysub"></div></div>
+  <div class="card"><h2>The Flow</h2><div class="big" id="leaks">—</div><div class="line" id="sweep"></div></div>
+</div>
+<footer>Built by the State of the House builder (ONE FLOW §30 amendment, Dec 13, 2026), refreshed on Vera's pass alongside the infra status strip. A figure that cannot be read from its system of record shows UNREAD — never a recalled number.</footer>
+<script>
+function show(id, val, unread) {
+  var el = document.getElementById(id);
+  el.textContent = val;
+  if (unread) el.className = 'big unread';
+}
+function load() {
+  fetch('state-of-the-house.json?ts=' + Date.now()).then(function(r){ return r.json(); }).then(function(h){
+    document.getElementById('gen').textContent = 'as of ' + h.generated_at;
+    if (h.registrations) {
+      show('reg', h.registrations.talent + ' talent · ' + h.registrations.venues + ' venues');
+      document.getElementById('regsub').textContent = 'On the Rotation (CRM counts of record)';
+      show('money', (h.registrations.payment_active || 0) + ' payment-active');
+      document.getElementById('moneysub').textContent =
+        'Claiming open: ' + h.registrations.claiming_open +
+        ' · Telnyx balance $' + (h.telnyx_balance == null ? 'UNREAD' : h.telnyx_balance);
+    } else { show('reg', 'UNREAD', true); show('money', 'UNREAD', true); }
+    if (h.data) {
+      show('verified', h.data.verified_tier + ' / 1,000');
+      document.getElementById('datasub').textContent =
+        h.data.verified_owner + ' Verified Owner · ' + h.data.verified_contact +
+        ' Verified Contact · ' + h.data.total + ' records · ' + h.data.verified_emails + ' verified emails';
+    } else { show('verified', 'UNREAD', true); }
+    if (h.open_leaks != null) {
+      show('leaks', h.open_leaks + ' open leaks');
+    } else { show('leaks', 'UNREAD', true); }
+    document.getElementById('sweep').textContent =
+      'Sweep magnification level: ' + (h.sweep_level == null ? 'UNREAD' : '×' + h.sweep_level) +
+      ' · register of record: the Resolution Loop (§33)';
+  }).catch(function(){ document.getElementById('gen').textContent = 'state file unreadable — showing nothing rather than stale numbers'; });
+}
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
