@@ -1816,9 +1816,16 @@ animation:wscCta 2.4s ease-in-out infinite;white-space:nowrap}
      to the card that matches the current state; show() scrolls it into view. */
   document.addEventListener('click', function(ev){
     var t = ev.target;
-    var a = (t && t.closest) ? t.closest('a[href="#loginCard"]') : null;
+    var a = (t && t.closest) ? t.closest('a[href="#loginCard"], a[href="#joinCard"], a[href="#resetCard"]') : null;
     if (!a) return;
     ev.preventDefault();
+    var href = a.getAttribute('href');
+    /* #joinCard / #resetCard carry the same dead-anchor pattern cured for
+       #loginCard (MERGE BUILD Item 2, 2026-12-15): both cards start
+       display:none, so a raw hash jump lands nowhere. Route the tap to
+       show(), which unhides the card and scrolls it into view. */
+    if (href === '#joinCard') { show(joinCard); return; }
+    if (href === '#resetCard') { show(resetCard); return; }
     var sess = null;
     try { sess = NocturnalAuth.loadSession(); } catch (e) {}
     if (sess && laneOK(sess)) { showSignedIn(); return; }
