@@ -12,6 +12,16 @@
 (function(){var d=document.documentElement;function nv(){d.dataset.nv=(window.innerWidth<=760)?"mobile":"desktop";}nv();var t=null;window.addEventListener("resize",function(){if(t)clearTimeout(t);t=setTimeout(nv,60);});document.addEventListener("DOMContentLoaded",nv);window.addEventListener("load",nv);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta property="og:title" content="Nocturnal Data — Log In" />
+<meta property="og:description" content="The venue record, verified: bars, lounges and clubs checked record by record and re-verified on a 14-day cycle." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://nocturnalstaffing.com/data/login.html" />
+<meta property="og:image" content="https://nocturnalstaffing.com/logo-full.jpg" />
+<meta property="og:site_name" content="Nocturnal Data" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Nocturnal Data — Log In" />
+<meta name="twitter:description" content="The venue record, verified: bars, lounges and clubs checked record by record and re-verified on a 14-day cycle." />
+<meta name="twitter:image" content="https://nocturnalstaffing.com/logo-full.jpg" />
 <title>Nocturnal Data — Log In</title>
 <style>
   :root{
@@ -431,6 +441,7 @@ body{ background:#08080d}
       </div>
       <button class="btn btn-login" type="submit">Log In</button>
       <p class="note" id="li-error" style="display:none"></p>
+<p class="note doorhelp" id="doorHelp" style="display:none">Stuck? <a href="#" id="doorHelpReset">Reset My Password</a> &middot; New Here? <a href="#" id="doorHelpJoin">Join The Waitlist</a></p>
       <a class="forgot" href="#" id="forgotLink">Forgot Password?</a>
       <p class="note" id="forgotNote">Forgot Password? sends a reset link to your email. New here? Use <b>Join The Waitlist</b> below — tell us who you are and what you sell, and we will reach out when the first lists are ready.</p>
       <p class="note" id="laneNote" style="display:none"></p>
@@ -681,8 +692,8 @@ var NocturnalAuth = (function(){
       }).catch(function(){ showMsg('li-error', 'That sign-in link could not be checked. Log in with your password.'); show(loginCard); });
     }
   } else {
-    NocturnalAuth.getValidSession().then(function(sess){
-      if (!sess) return;
+    try { window.__hadSess = !!NocturnalAuth.loadSession(); } catch (e) {} NocturnalAuth.getValidSession().then(function(sess){
+      if (!sess) { if (window.__hadSess) showMsg('li-error', 'Your session ended \u2014 sign in again to continue.'); return; }
       if (laneOK(sess)) { enter(); return; }
       showLaneNote(sess);
     }).catch(function(){});
@@ -1266,5 +1277,7 @@ animation:wscCta 2.4s ease-in-out infinite;white-space:nowrap}
 @media (max-width:760px){#bizboard{margin:14px 8px;padding:14px 10px}}
 </style>
 <script>(function(){var sec=document.getElementById('bizboard'); if(!sec) return; sec.querySelectorAll('.bb-btn').forEach(function(b){b.onclick=function(){var t=b.dataset.bb; sec.querySelectorAll('.tabpane').forEach(function(p){p.classList.toggle('on',p.dataset.pane===t)}); sec.querySelectorAll('.bb-btn').forEach(function(x){x.classList.toggle('on',x===b)});};});})();</script>
+<script>/* door-help (front-door build 2026-12-15): a sign-in error surfaces real recovery + join actions, never a dead end. */
+(function(){var e=document.getElementById('li-error'),h=document.getElementById('doorHelp');if(!e||!h)return;function sync(){var t=(e.textContent||'').trim();h.style.display=(e.style.display!=='none'&&t.length>0)?'block':'none';}if(window.MutationObserver){new MutationObserver(sync).observe(e,{childList:true,attributes:true,subtree:true,characterData:true});}sync();var r=document.getElementById('doorHelpReset');if(r)r.addEventListener('click',function(ev){ev.preventDefault();var f=document.getElementById('forgotLink');if(f)f.click();});var j=document.getElementById('doorHelpJoin');if(j)j.addEventListener('click',function(ev){ev.preventDefault();var s=document.getElementById('showJoin');if(s)s.click();});})();</script>
 </body>
 </html>
