@@ -8,6 +8,16 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta property="og:title" content="Nocturnal Leads — Log In" />
+<meta property="og:description" content="Verified venue owners — one buyer per metro. Exclusive leads for the night economy, never shared with the room." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://nocturnalstaffing.com/leads/login.html" />
+<meta property="og:image" content="https://nocturnalstaffing.com/logo-full.jpg" />
+<meta property="og:site_name" content="Nocturnal Leads" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Nocturnal Leads — Log In" />
+<meta name="twitter:description" content="Verified venue owners — one buyer per metro. Exclusive leads for the night economy, never shared with the room." />
+<meta name="twitter:image" content="https://nocturnalstaffing.com/logo-full.jpg" />
 <title>Nocturnal Leads — Log In</title>
 <style>
 /* ============ NV2 SHARED — defined once: asset variables/data-URIs, fonts, keyframes + individual-motion layers, badge/switcher identity, data scripts’ styles. ============ */
@@ -210,6 +220,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
       </div>
       <button class="btn btn-login" type="submit">Log In</button>
       <p class="note" id="li-error" style="display:none"></p>
+<p class="note doorhelp" id="doorHelp" style="display:none">Stuck? <a href="#" id="doorHelpReset">Reset My Password</a> &middot; New Here? <a href="#" id="doorHelpJoin">Join The Waitlist</a></p>
       <a class="forgot" href="#" id="forgotLink">Forgot Password?</a>
       <p class="note" id="forgotNote">Forgot Password? sends a reset link to your email. New here? Use <b>Join The Waitlist</b> below — waitlist position decides the order buyers are offered a metro when its gate clears.</p>
       <p class="note" id="laneNote" style="display:none"></p>
@@ -460,8 +471,8 @@ var NocturnalAuth = (function(){
       }).catch(function(){ showMsg('li-error', 'That sign-in link could not be checked. Log in with your password.'); show(loginCard); });
     }
   } else {
-    NocturnalAuth.getValidSession().then(function(sess){
-      if (!sess) return;
+    try { window.__hadSess = !!NocturnalAuth.loadSession(); } catch (e) {} NocturnalAuth.getValidSession().then(function(sess){
+      if (!sess) { if (window.__hadSess) showMsg('li-error', 'Your session ended \u2014 sign in again to continue.'); return; }
       if (laneOK(sess)) { enter(); return; }
       showLaneNote(sess);
     }).catch(function(){});
@@ -984,5 +995,7 @@ animation:wscCta 2.4s ease-in-out infinite;white-space:nowrap}
 @media (max-width:760px){#bizboard{margin:14px 8px;padding:14px 10px}}
 </style>
 <script>(function(){var sec=document.getElementById('bizboard'); if(!sec) return; sec.querySelectorAll('.bb-btn').forEach(function(b){b.onclick=function(){var t=b.dataset.bb; sec.querySelectorAll('.tabpane').forEach(function(p){p.classList.toggle('on',p.dataset.pane===t)}); sec.querySelectorAll('.bb-btn').forEach(function(x){x.classList.toggle('on',x===b)});};});})();</script>
+<script>/* door-help (front-door build 2026-12-15): a sign-in error surfaces real recovery + join actions, never a dead end. */
+(function(){var e=document.getElementById('li-error'),h=document.getElementById('doorHelp');if(!e||!h)return;function sync(){var t=(e.textContent||'').trim();h.style.display=(e.style.display!=='none'&&t.length>0)?'block':'none';}if(window.MutationObserver){new MutationObserver(sync).observe(e,{childList:true,attributes:true,subtree:true,characterData:true});}sync();var r=document.getElementById('doorHelpReset');if(r)r.addEventListener('click',function(ev){ev.preventDefault();var f=document.getElementById('forgotLink');if(f)f.click();});var j=document.getElementById('doorHelpJoin');if(j)j.addEventListener('click',function(ev){ev.preventDefault();var s=document.getElementById('showJoin');if(s)s.click();});})();</script>
 </body>
 </html>
