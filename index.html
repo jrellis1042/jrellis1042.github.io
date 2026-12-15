@@ -1730,7 +1730,7 @@ animation:wscCta 2.4s ease-in-out infinite;white-space:nowrap}
   function show(card){
     [loginCard, joinCard, resetCard, newPassCard, signedInCard].forEach(function(c){ if (c) c.classList.add('hidden'); });
     if (card) card.classList.remove('hidden');
-    window.scrollTo(0, 0);
+    if (card) card.scrollIntoView();
   }
   function showMsg(id, msg){
     var e = document.getElementById(id);
@@ -1811,12 +1811,26 @@ animation:wscCta 2.4s ease-in-out infinite;white-space:nowrap}
   if (!NocturnalAuth.storageOK()) {
     showMsg('li-error', 'Your browser is blocking sign-in storage, so staying signed in will not work here. Allow storage for this site and try again.');
   }
+  /* Sign-in anchors target #loginCard, which is display:none whenever a
+     session is stored — the tap then lands nowhere. Route every such tap
+     to the card that matches the current state; show() scrolls it into view. */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var a = (t && t.closest) ? t.closest('a[href="#loginCard"]') : null;
+    if (!a) return;
+    ev.preventDefault();
+    var sess = null;
+    try { sess = NocturnalAuth.loadSession(); } catch (e) {}
+    if (sess && laneOK(sess)) { showSignedIn(); return; }
+    if (sess) { showLaneNote(sess); return; }
+    show(loginCard);
+  });
   document.getElementById('loginForm').addEventListener('submit', function(ev){
     ev.preventDefault();
     var email = document.getElementById('li-email').value.trim();
     var pass = document.getElementById('li-pass').value;
     var btn = ev.target.querySelector('button[type="submit"]');
-    if (!email) { document.getElementById('li-email').focus(); return; }
+    if (!email) { showMsg('li-error', 'Enter your email.'); document.getElementById('li-email').focus(); return; }
     if (!pass) { showMsg('li-error', 'Enter your password.'); document.getElementById('li-pass').focus(); return; }
     showMsg('li-error', ''); hideLaneNote();
     if (btn) btn.disabled = true;
