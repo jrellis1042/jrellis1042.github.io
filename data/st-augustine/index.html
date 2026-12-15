@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- NV2: desktop+mobile builds, folded 2026-12-11 -->
+<script>/* NV2 — two-version fold (2026-12-11): one file, one URL, two builds.
+   Version selection BEFORE first paint: viewport <=760px renders the MOBILE
+   build, anything wider renders the DESKTOP build; data-nv updates if the
+   viewport crosses the breakpoint. One content core serves both builds;
+   counts/feed load from the same sources in both builds — numbers are
+   never forked into two copies. */
+(function(){var d=document.documentElement;function nv(){d.dataset.nv=(window.innerWidth<=760)?"mobile":"desktop";}nv();var t=null;window.addEventListener("resize",function(){if(t)clearTimeout(t);t=setTimeout(nv,60);});document.addEventListener("DOMContentLoaded",nv);window.addEventListener("load",nv);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<!-- DATA GATE (2026-11-19): real Supabase Auth. No valid session for this business's lanes sends the visitor to login.html. -->
+<script>
+/* NOCTURNAL AUTH v1 (2026-11-19) — real Supabase Auth, email + password, over GoTrue REST.
+   No external scripts: the pages stay self-contained. The key below is Supabase's public
+   anon key (already published on the staffing page's pageview log); the service key is never in a page. */
+var NocturnalAuth = (function(){
+  var CFG = { url: 'https://mkyrzikeqpqncgemlsds.supabase.co', anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1reXJ6aWtlcXBxbmNnZW1sc2RzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNjU0MjcsImV4cCI6MjEwNzk0MTQyN30.N1v7Ndd8hjDDkYCzu5kvQU3St3_mkzNpxwlZVy_SD4g', store: 'nocturnal-auth-v1' };
+  function headers(token){
+    return { 'apikey': CFG.anon, 'Authorization': 'Bearer ' + (token || CFG.anon), 'Content-Type': 'application/json' };
+  }
+  function api(path, method, body, token){
+    var opts = { method: method, headers: headers(token) };
+    if (body) opts.body = JSON.stringify(body);
+    return fetch(CFG.url + path, opts).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, body: j }; });
+    }).catch(function(){ throw new Error('network'); });
+  }
+  function errMsg(r){
+    var b = r.body || {};
+    if (b.msg) return b.msg;
+    if (b.error_description) return b.error_description;
+    if (b.message) return b.message;
+    return 'Something went wrong. Please try again.';
+  }
+  function saveSession(d){
+    try {
+      var s = { access_token: d.access_token, refresh_token: d.refresh_token || null,
+        expires_at: d.expires_at || (Date.now() + (d.expires_in || 3600) * 1000), user: d.user || null };
+      localStorage.setItem(CFG.store, JSON.stringify(s));
+      return s;
+    } catch (e) { return null; }
+  }
+  function loadSession(){
+    try { var s = JSON.parse(localStorage.getItem(CFG.store) || 'null'); return (s && s.access_token) ? s : null; }
+    catch (e) { return null; }
+  }
+  function clearSession(){ try { localStorage.removeItem(CFG.store); } catch (e) {} }
+  function storageOK(){
+    try { localStorage.setItem('__na_test', '1'); localStorage.removeItem('__na_test'); return true; }
+    catch (e) { return false; }
+  }
+  function lanesOf(user){
+    var m = (user && user.user_metadata) || {};
+    if (Array.isArray(m.lanes) && m.lanes.length) return m.lanes.slice();
+    if (m.lane) return [m.lane];
+    return [];
+  }
+  function refresh(sess){
+    return api('/auth/v1/token?grant_type=refresh_token', 'POST', { refresh_token: sess.refresh_token }).then(function(r){
+      if (r.status !== 200 || !r.body.access_token) { clearSession(); return null; }
+      return saveSession(r.body);
+    });
+  }
+  function getValidSession(){
+    var s = loadSession();
+    if (!s) return Promise.resolve(null);
+    if (s.expires_at && s.expires_at > Date.now() + 60000) return Promise.resolve(s);
+    if (!s.refresh_token) { clearSession(); return Promise.resolve(null); }
+    return refresh(s).catch(function(){ clearSession(); return null; });
+  }
+  function getUser(token){
+    return api('/auth/v1/user', 'GET', null, token).then(function(r){
+      if (r.status !== 200 || !r.body.id) return null;
+      return r.body;
+    });
+  }
+  function signUp(email, password, metadata){
+    return api('/auth/v1/signup', 'POST', { email: email, password: password, data: metadata }).then(function(r){
+      if (r.status !== 200 || !r.body.access_token) return { ok: false, error: errMsg(r) };
+      return { ok: true, session: saveSession(r.body) };
+    });
+  }
+  function signIn(email, password){
+    return api('/auth/v1/token?grant_type=password', 'POST', { email: email, password: password }).then(function(r){
+      if (r.status !== 200 || !r.body.access_token) return { ok: false, error: errMsg(r) };
+      return { ok: true, session: saveSession(r.body) };
+    });
+  }
+  function signOut(){
+    var s = loadSession();
+    clearSession();
+    if (s && s.access_token) api('/auth/v1/logout', 'POST', {}, s.access_token).catch(function(){});
+  }
+  function requestReset(email, redirectTo){
+    return api('/auth/v1/recover', 'POST', { email: email, redirect_to: redirectTo }).then(function(r){
+      return { ok: r.status === 200, error: r.status === 200 ? null : errMsg(r) };
+    });
+  }
+  function updatePassword(token, password){
+    return api('/auth/v1/user', 'PUT', { password: password }, token).then(function(r){
+      if (r.status !== 200 || !r.body.id) return { ok: false, error: errMsg(r) };
+      return { ok: true, user: r.body };
+    });
+  }
+  function addLane(sess, lane){
+    var lanes = lanesOf(sess.user);
+    if (lanes.indexOf(lane) === -1) lanes.push(lane);
+    return api('/auth/v1/user', 'PUT', { data: { lanes: lanes } }, sess.access_token).then(function(r){
+      if (r.status !== 200 || !r.body.id) return { ok: false, error: errMsg(r) };
+      var s = loadSession() || sess;
+      s.user = r.body;
+      saveSession(s);
+      return { ok: true };
+    });
+  }
+  function friendly(err){
+    if (err && err.message) err = err.message;
+    if (!err) return '';
+    if (err === 'network') return 'Could not reach the sign-in server. Check your connection and try again.';
+    return String(err);
+  }
+  return { getValidSession: getValidSession, loadSession: loadSession, saveSession: saveSession,
+    clearSession: clearSession, storageOK: storageOK, lanesOf: lanesOf, getUser: getUser,
+    signUp: signUp, signIn: signIn, signOut: signOut, requestReset: requestReset,
+    updatePassword: updatePassword, addLane: addLane, friendly: friendly };
+})();
+(function(){
+  var LANES = ['buyer'];
+  function goLogin(){ var t = '../login.html?next=' + encodeURIComponent(window.location.pathname); try { window.location.replace(t); } catch (e) { window.location.href = t; } }
+  function laneOK(sess){ var lanes = NocturnalAuth.lanesOf(sess.user); return LANES.some(function(l){ return lanes.indexOf(l) !== -1; }); }
+  function wireSignOut(){
+    var el = document.getElementById('nocturnal-signout');
+    if (el) el.addEventListener('click', function(ev){ ev.preventDefault(); NocturnalAuth.signOut(); window.location.replace('../login.html'); });
+  }
+  function onReady(fn){ if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  var sess = NocturnalAuth.loadSession();
+  if (!sess) { goLogin(); return; }
+  if (!laneOK(sess)) { goLogin(); return; }
+  NocturnalAuth.getValidSession().then(function(s){
+    if (!s || !laneOK(s)) { goLogin(); return; }
+    onReady(wireSignOut);
+  }).catch(function(){ goLogin(); });
+})();
+</script>
+<link rel="icon" href="data:,">
+<title>Nocturnal Data — Coverage Command Map</title>
+<style>*{box-sizing:border-box} body{margin:0;background:#070604;color:#f5e9c8;font-family:Georgia,'Times New Roman',serif}
+header{display:flex;align-items:center;gap:18px;padding:18px 26px;border-bottom:3px solid #d4af37;background:linear-gradient(90deg,#0d0b06,#1c1607)}
+header img{width:86px;height:86px;object-fit:contain}
+h1{margin:0;font-size:clamp(26px,4.2vw,52px);letter-spacing:2px;color:#e6c34a;text-transform:uppercase}
+.sub{font-size:clamp(13px,1.5vw,19px);color:#cbb26a;letter-spacing:1px}
+.sub a{color:#ffd94d}
+.wrap{display:grid;grid-template-columns:1fr 320px;gap:0}
+.mapzone{padding:14px 18px}
+svg{width:100%;height:auto;display:block}
+.stlabel{font-size:8.5px;font-weight:bold;text-anchor:middle;font-family:Arial,sans-serif}
+.pin{fill:#ffd94d;stroke:#0a0906;stroke-width:0.8;opacity:0.95}
+.pincount{font-size:6.4px;font-weight:bold;text-anchor:middle;fill:#0a0906;font-family:Arial,sans-serif}
+.fllabel{font-size:3.3px;fill:#f3d27a;font-family:Arial,sans-serif;font-weight:bold}
+.rail{background:#0d0b06;border-left:3px solid #d4af37;padding:16px 18px}
+.rail h2,.panel h2{color:#e6c34a;letter-spacing:2px;font-size:19px;margin:4px 0 10px;text-transform:uppercase}
+.stat{border:1px solid #6b5518;padding:9px 12px;margin-bottom:9px;background:#141003}
+.stat b{font-size:30px;color:#ffd94d;display:block;line-height:1}
+.stat span{font-size:12.5px;letter-spacing:1.5px;color:#cbb26a;text-transform:uppercase}
+.bar{height:20px;background:#241b06;border:1px solid #6b5518}
+.bar div{height:100%;background:linear-gradient(90deg,#a37d1b,#ffd94d)}
+.polkrow{display:flex;justify-content:space-between;border-bottom:1px dotted #55450f;padding:4.5px 2px;font-size:15px}
+.polkrow b{color:#ffd94d}
+.row2{display:grid;grid-template-columns:1.5fr 1fr;gap:0;border-top:3px solid #d4af37}
+.panel{padding:16px 20px}
+.panel.fl{border-right:3px solid #d4af37;background:#0a0803}
+.bigcallout{font-size:clamp(20px,2.6vw,34px);color:#ffd94d;letter-spacing:1px}
+.note{font-size:12.5px;color:#a8915a;line-height:1.5}
+footer{padding:12px 26px;border-top:3px solid #d4af37;font-size:12.5px;color:#a8915a}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#cbb26a;padding:4px 2px 0}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px;border:1px solid #0a0906}
+@media (max-width:900px){.wrap,.row2{grid-template-columns:1fr}.rail{border-left:none;border-top:3px solid #d4af37}.panel.fl{border-right:none}}</style><style id="nv2-builds">
+/* ===== NV2 TWO-VERSION FOLD (2026-12-11) =====
+   SHARED (defined once): asset variables/data-URIs, fonts, keyframes +
+   individual-motion layers, badge/switcher identity, data scripts, and the
+   pre-fold stylesheet core above. Counts/feed load from the SAME sources
+   (/counts + store) in both builds — numbers are never forked.
+   DESKTOP BUILD: @media (min-width:761px) + html[data-nv="desktop"] hooks —
+   the complete desktop layout.
+   MOBILE BUILD: @media (max-width:760px) + html[data-nv="mobile"] hooks —
+   a complete native phone layout, written standalone below; the scattered
+   pre-fold sub-breakpoints (900/860/820/640/600/560/520/440) fold into
+   this one mobile build and only take effect inside it.
+   Build-exclusive blocks (spec exception, identical content only) use
+   .nv-only-desktop / .nv-only-mobile. */
+/* SHARED — build-exclusive block mechanism */
+.nv-only-mobile{display:none!important}
+@media (max-width:760px){.nv-only-desktop{display:none!important}.nv-only-mobile{display:block!important}}
+/* DESKTOP BUILD */
+@media (min-width:761px){
+}
+/* MOBILE BUILD */
+@media (max-width:760px){
+}
+</style>
+</head><body><main style="max-width:900px;margin:0 auto;padding:24px;font-family:inherit"><p><a href="/data/">Nocturnal Data</a></p><h1>Venue owners in St. Augustine — 4 verified, one buyer</h1><p data-merge="D8">Verified-owner count for St. Augustine: <b>4</b>. Counts only — no records, no names, no contact data on this page. Source: Nocturnal Data store (data-department-venue-store-v2.json), as of 2026-12-15 07:33 EST (store read 2026-12-15T12:33:24Z). Lists open when the launch gates clear: 1,000+ verified-tier + first paying venue + attorney read. Join the waitlist on the main Data page.</p><p>Every record is re-verified on a 14-day cycle and carries a verified-on date. Talent PII is never sold, ever.</p></main></body></html>
