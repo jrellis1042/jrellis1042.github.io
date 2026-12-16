@@ -583,7 +583,7 @@ var NocturnalAuth = (function(){
   function show(card){
     [loginCard, joinCard, resetCard, newPassCard].forEach(function(c){ if (c) c.classList.add('hidden'); });
     if (card) card.classList.remove('hidden');
-    window.scrollTo(0, 0);
+    if (card) card.scrollIntoView();
   }
   function showMsg(id, msg){
     var e = document.getElementById(id);
@@ -733,6 +733,24 @@ var NocturnalAuth = (function(){
   document.getElementById('showJoin').addEventListener('click', function(){
     show(joinCard);
     document.getElementById('j-name').focus();
+  });
+  /* Card anchors target cards that can be display:none — a raw hash
+     jump lands nowhere (the dead-anchor pattern cured on the root
+     door, 2026-12-15). Route every such tap to the card that matches
+     the current state; show() scrolls it into view. */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var a = (t && t.closest) ? t.closest('a[href="#loginCard"], a[href="#joinCard"], a[href="#resetCard"]') : null;
+    if (!a) return;
+    ev.preventDefault();
+    var href = a.getAttribute('href');
+    if (href === '#joinCard') { show(joinCard); document.getElementById('j-name').focus(); return; }
+    if (href === '#resetCard') { show(resetCard); return; }
+    var sess = null;
+    try { sess = NocturnalAuth.loadSession(); } catch (e) {}
+    if (sess && laneOK(sess)) { enter(); return; }
+    if (sess) { showLaneNote(sess); return; }
+    show(loginCard);
   });
   document.getElementById('showLogin').addEventListener('click', function(ev){
     ev.preventDefault();
