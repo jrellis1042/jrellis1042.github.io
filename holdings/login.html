@@ -286,7 +286,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
   function closeMenu(){ if(!panel) return; panel.classList.remove('open'); if(menuBtn) menuBtn.setAttribute('aria-expanded','false'); }
   function setActive(i){
     items.forEach(function(a,j){ var on=j===i; a.classList.toggle('active',on); if(on){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');} });
-    bar.style.setProperty('--bar-accent', items[i].getAttribute('data-accent'));
+    if(items[i]) bar.style.setProperty('--bar-accent', items[i].getAttribute('data-accent'));
   }
   var start=0; items.forEach(function(a,i){ if(a.classList.contains('active')) start=i; });
   setActive(start);
