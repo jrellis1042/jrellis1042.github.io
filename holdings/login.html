@@ -352,7 +352,7 @@ Classes are hs- namespaced: the live pages already use .topbar (staffing/request
     <div class="preview">
       <h3>A Look Inside</h3>
       <p>Seven businesses under one roof &mdash; Staffing, Data, Leads, Juiced Up, Viral Klub, Academy and Wall St. Cypher. Each one feeds the next, and the middle person finally holds the power.</p>
-      <div class="chips"><span>19 Talent On The Rotation</span><span class="gold">8738 Records Toward The Launch Gate</span></div>
+      <div class="chips"><span>19 Talent On The Rotation</span><span class="gold">8769 Records Toward The Launch Gate</span></div>
     </div>
   </div>
 
@@ -1180,5 +1180,83 @@ animation:wscCta 2.4s ease-in-out infinite;white-space:nowrap}
 })();
 </script>
 
+<!-- NOCTURNAL-REPORT-BILLBOARD:START -->
+<style>
+.nrb{--nrb-accent:#ff5c8a;box-sizing:border-box;width:100%;margin:28px auto;
+ background:#0b0b10;border:1px solid #26262e;border-top:3px solid var(--nrb-accent);
+ border-radius:14px;color:#f4f1ea;font-family:Georgia,'Times New Roman',serif;
+ overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.nrb[data-size="billboard"]{max-width:880px}
+.nrb[data-size="compact"]{max-width:420px;margin:16px auto}
+.nrb *{box-sizing:border-box}
+.nrb-head{display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:12px 18px 10px;border-bottom:1px solid #26262e}
+.nrb-brand{font-weight:700;letter-spacing:.14em;font-size:15px;color:#fff}
+.nrb-brand b{color:var(--nrb-accent);font-weight:700}
+.nrb-meta{font-size:11px;letter-spacing:.18em;color:#b9b4a8;white-space:nowrap}
+.nrb-meta i{display:inline-block;width:8px;height:8px;border-radius:50%;
+ background:var(--nrb-accent);margin-right:7px;animation:nrbPulse 2.2s infinite}
+@keyframes nrbPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.nrb-stage{position:relative;overflow:hidden}
+.nrb[data-size="billboard"] .nrb-stage{height:248px}
+.nrb[data-size="compact"] .nrb-stage{height:172px}
+.nrb-slide{position:absolute;inset:0;display:flex;flex-direction:column;
+ padding:20px 22px;opacity:0;transform:translateY(26px);pointer-events:none;
+ transition:opacity .7s ease,transform .7s ease}
+.nrb-slide.nrb-on{opacity:1;transform:translateY(0);pointer-events:auto}
+.nrb-kicker{font-size:11px;letter-spacing:.22em;color:var(--nrb-accent);
+ font-weight:700;margin-bottom:10px}
+.nrb-slide h3{margin:0;font-size:clamp(26px,4.8vw,40px);line-height:1.12;
+ color:#fff;font-weight:700;flex:1 1 auto;display:flex;align-items:center}
+.nrb[data-size="compact"] .nrb-slide h3{font-size:clamp(17px,3.4vw,21px)}
+.nrb-slide p{margin:12px 0 0;font-size:clamp(13px,2.4vw,16px);line-height:1.45;
+ color:#d8d3c6}
+.nrb[data-size="compact"] .nrb-slide p{font-size:12px;margin-top:8px}
+.nrb-bar{height:3px;background:#26262e;margin-top:16px;position:relative;overflow:hidden}
+.nrb-bar span{position:absolute;left:0;top:0;bottom:0;width:40%;
+ background:var(--nrb-accent);animation:nrbBar 5.5s linear infinite}
+@keyframes nrbBar{0%{left:-40%}100%{left:100%}}
+.nrb-breaking{display:inline-block;background:#c81e1e;color:#fff;font-weight:700;
+ letter-spacing:.2em;font-size:11px;padding:5px 10px;border-radius:4px;
+ margin-bottom:10px;animation:nrbPulse 1.4s infinite}
+.nrb-slide.nrb-alert h3{color:#ffd9d9}
+.nrb-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:10px 18px 12px;border-top:1px solid #26262e}
+.nrb-dots{display:flex;gap:6px}
+.nrb-dots span{width:7px;height:7px;border-radius:50%;background:#3a3a44}
+.nrb-dots span.nrb-on{background:var(--nrb-accent)}
+.nrb-src{font-size:10px;letter-spacing:.16em;color:#8f8a7d;text-align:right}
+@media (max-width:760px){
+ .nrb{margin:18px auto;border-radius:10px}
+ .nrb[data-size="billboard"] .nrb-stage{height:248px}
+ .nrb-slide{padding:16px}
+ .nrb-brand{font-size:13px}
+ .nrb-meta{font-size:10px}
+}
+</style>
+<section class="nrb" data-size="billboard" data-business="Holdings" style="--nrb-accent:#d4af37" aria-label="The Nocturnal Report"><div class="nrb-head"><span class="nrb-brand">THE <b>NOCTURNAL</b> REPORT</span><span class="nrb-meta"><i></i>DAILY · ~6:00 PM ET</span></div><div class="nrb-stage"><article class="nrb-slide nrb-on nrb-alert"><div><span class="nrb-breaking">BREAKING NEWS</span></div><div class="nrb-kicker">THE NOCTURNAL REPORT</div><h3>21 Verified Talent On The Rotation — Live</h3><p>Source: House Breaking-News Feed (counts) · Dec 22, 2026 · 6:18 PM ET — Verified House Event.</p><div class="nrb-bar"><span></span></div></article><article class="nrb-slide"><div class="nrb-kicker">FROM THE HOUSE</div><h3>Seven Businesses, One House</h3><p>Staffing · Data · Leads · Juiced Up Promotions · Viral Klub · Academy · Wall St. Cypher — Under Nocturnal Holdings.</p><div class="nrb-bar"><span></span></div></article><article class="nrb-slide"><div class="nrb-kicker">THE FLOOR</div><h3>Data Store Reaches 8,769 Records</h3><p>The House&#x27;s Own Ground, Read As News — Swept, Verified, Updated Daily.</p><div class="nrb-bar"><span></span></div></article><article class="nrb-slide"><div class="nrb-kicker">THE SPORTS DESK</div><h3>The Panthers Cross 3,000 On The Road</h3><p>Solo Picks 2–2 (1 Open) · Crew Picks 6–0 (6 Open) — The League, Covered Like ESPN, Inside The Nocturnal Report.</p><div class="nrb-bar"><span></span></div></article><article class="nrb-slide"><div class="nrb-kicker">TONIGHT</div><h3>Tonight: Marquee Events, Swept Ground Only</h3><p>The Report Runs Tonight&#x27;s Marquee Events Only Where Nocturnal Data + Leads Have Swept.</p><div class="nrb-bar"><span></span></div></article></div><div class="nrb-foot"><span class="nrb-dots"><span class="nrb-on"></span><span></span><span></span><span></span><span></span></span><span class="nrb-src">HEADLINES FROM THE CURRENT EDITION · REAL NEWS, OUR GROUND</span></div></section>
+<script>
+(function(){
+  var sec=document.currentScript.previousElementSibling;
+  if(!sec||!sec.classList.contains('nrb'))return;
+  var slides=Array.prototype.slice.call(sec.querySelectorAll('.nrb-slide'));
+  var dots=Array.prototype.slice.call(sec.querySelectorAll('.nrb-dots span'));
+  if(slides.length<2)return;
+  var i=0,cycle=0;
+  function show(n){
+    slides.forEach(function(s,k){s.classList.toggle('nrb-on',k===n);});
+    dots.forEach(function(d,k){d.classList.toggle('nrb-on',k===n);});
+    i=n;
+  }
+  show(0);
+  setInterval(function(){
+    cycle++;
+    var next=(i+1)%slides.length;
+    if(slides[0].classList.contains('nrb-alert')&&cycle%3===0)next=0;
+    show(next);
+  },5500);
+})();
+</script>
+<!-- NOCTURNAL-REPORT-BILLBOARD:END -->
 </body>
 </html>
