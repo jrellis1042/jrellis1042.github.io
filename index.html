@@ -1040,6 +1040,42 @@ HTML structure, hs- classes, JS and --bar-accent #ff5e8a unchanged from bars/<sl
   </div>
 </section>
 
+<style>
+/* National Corridors — homepage highlight (Dec 29, 2026, Rashad's order; set of record: files/national-corridors-2026-12-29.md) */
+.corr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+@media(max-width:900px){.corr-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.corr-grid{grid-template-columns:1fr}}
+.corr-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.corr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.corr-name{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;font-size:1.22rem;margin:0;line-height:1.15}
+.corr-rank{color:var(--dim);font-weight:800;font-size:.78rem;letter-spacing:.14em}
+.corr-status{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:5px 10px;border:1px solid var(--teal);color:var(--teal);background:rgba(45,212,191,.12)}
+.corr-status.building{border-color:var(--gold);color:var(--gold);background:rgba(255,184,28,.10)}
+.corr-status.watch{border-color:var(--dim);color:var(--muted);background:rgba(255,255,255,.05)}
+.corr-spine{margin:0;font-weight:700;color:var(--ink);font-size:.95rem;line-height:1.5}
+.corr-note{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+.corr-key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;color:var(--muted);font-size:.85rem}
+.corr-key b{color:var(--ink)}
+</style>
+<section id="corridors" style="background:var(--bg2)">
+  <div class="wrap reveal">
+    <p class="eyebrow">Where The Work Is</p>
+    <h2>The National Corridors.</h2>
+    <p style="max-width:700px">Registration is open in all 50 states. The work itself launches on eight interstate corridors — the spines where the venues, the talent, and the nights already are. Every corridor below is built from the house&rsquo;s own records, ranked by the strength of its verified base.</p>
+    <div class="corr-grid">
+      <article class="corr-card"><div class="corr-top"><h3 class="corr-name">I-95 Atlantic</h3><span class="corr-status building">Building</span></div><p class="corr-rank">CORRIDOR 01</p><p class="corr-spine">Jacksonville → Daytona → Savannah → Miami → West Palm Beach</p><p class="corr-note">The strongest verified-owner bank in the country — two gate metros deep on one spine, and the launch build is on.</p></article>
+      <article class="corr-card"><div class="corr-top"><h3 class="corr-name">I-4</h3><span class="corr-status live">Live</span></div><p class="corr-rank">CORRIDOR 02</p><p class="corr-spine">Tampa Bay → Polk → Orlando</p><p class="corr-note">The anchor corridor. Launched first, outreach running now — the Florida blueprint runs the length of it.</p></article>
+      <article class="corr-card"><div class="corr-top"><h3 class="corr-name">I-75 Great Lakes — Detroit</h3><span class="corr-status building">Building</span></div><p class="corr-rank">CORRIDOR 03</p><p class="corr-spine">Detroit → Ann Arbor</p><p class="corr-note">Home to the nation&rsquo;s #1 gate metro. Readiness is built; the launch is next.</p></article>
+      <article class="corr-card"><div class="corr-top"><h3 class="corr-name">I-10 Gulf</h3><span class="corr-status building">Building</span></div><p class="corr-rank">CORRIDOR 04</p><p class="corr-spine">New Orleans → Baton Rouge → Lafayette → Houston → San Antonio</p><p class="corr-note">The largest record bank of any corridor — two strong ends, New Orleans and Houston, with the middle building.</p></article>
+      <article class="corr-card"><div class="corr-top"><h3 class="corr-name">I-94 Great Lakes West</h3><span class="corr-status watch">On Watch</span></div><p class="corr-rank">CORRIDOR 05</p><p class="corr-spine">Chicago → Milwaukee → Appleton</p><p class="corr-note">Contact-rich and owner-thin. On watch while the owner proof builds.</p></article>
+      <article class="corr-card"><div class="corr-top"><h3 class="corr-name">I-95 Northeast</h3><span class="corr-status building">Building</span></div><p class="corr-rank">CORRIDOR 06</p><p class="corr-spine">New York City → Philadelphia → Baltimore → Washington, DC → Richmond</p><p class="corr-note">The widest map in the set — and Northern Virginia is already working.</p></article>
+      <article class="corr-card"><div class="corr-top"><h3 class="corr-name">I-85 Southeast Inland</h3><span class="corr-status building">Building</span></div><p class="corr-rank">CORRIDOR 07</p><p class="corr-spine">Atlanta → Charlotte → Columbia → Birmingham → Montgomery</p><p class="corr-note">Readiness stands in Columbia and Birmingham. Charlotte is the next build.</p></article>
+      <article class="corr-card"><div class="corr-top"><h3 class="corr-name">I-5 / CA-91 California</h3><span class="corr-status live">Live</span></div><p class="corr-rank">CORRIDOR 08</p><p class="corr-spine">Orange County → LA Basin → San Diego → Inland Empire → Coachella Valley</p><p class="corr-note">The deepest deal book in the house — outreach runs daily up and down this spine.</p></article>
+    </div>
+    <div class="corr-key"><span><b>Live</b> — launched, outreach running</span><span><b>Building</b> — the base is strong, the launch is being built</span><span><b>On Watch</b> — on the board, proof still building</span></div>
+  </div>
+</section>
+
 <!-- 3. TWO PRIMARY ACTIONS -->
 <section id="fill">
   <div class="wrap reveal">
